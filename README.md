@@ -9,5 +9,5 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 - `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.
 - `docs/screenshots/` — QA renders (desktop, tablet, iPhone, dialog).
 
-Characters are neutral illustrated versions (no photos were available for likeness); Gleb keeps his green oversized hoodie.
+Characters are illustrated from owner-supplied reference photos (the photos themselves are not stored here): Gleb — green hoodie with the hood up over a washed grey cap, grin and wink; Sude — long dark hair with a caramel ombre, nose ring, black coat over a purple knit, wink and finger heart.
 Art direction kit: `docs/art-direction/`. An earlier generic landing brief is in `BRIEF.md`.
