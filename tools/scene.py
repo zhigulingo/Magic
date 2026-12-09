@@ -12,6 +12,8 @@ Coordinates: Room.P(u, v, d) maps room space to the canvas.
 import math
 import random
 
+import pixel
+
 OUT = "#140f26"        # colored outline
 RED = "#E30A17"        # brand red
 GOLD = "#FFD76A"
@@ -115,157 +117,6 @@ def limb(points, w, color, shade=None, stroke=OUT):
     if shade:
         s += f'<path d="{d}" fill="none" stroke="{shade}" stroke-width="{w * 0.32}" stroke-linecap="round" stroke-linejoin="round" transform="translate({-w * 0.28} {w * 0.22})" opacity=".9"/>'
     return s
-
-
-SKIN = "#f4c8a6"
-SKIN_SH = "#d99a7e"
-SKIN_DK = "#b8746a"
-
-
-def gleb_body(room):
-    """Gleb, seated, 3/4 view facing right: green hoodie with the hood up over a
-    washed grey cap, light-brown hair, wide grin and a wink."""
-    G, Gs, Gl, Gd = "#6f8a45", "#4b5f2e", "#8fab5f", "#3a4a24"
-    CAP, CAPs, CAPl = "#4d4c55", "#35343c", "#6b6a74"
-    HAIR = "#9a7452"
-    s = []
-    # oversized hoodie torso
-    torso = "M -124 30 C -132 -40 -128 -104 -102 -136 C -82 -160 -44 -170 0 -170 C 46 -170 86 -162 106 -138 C 130 -108 134 -40 128 30 Z"
-    s.append(cel(room, torso, G, Gs, 16, -4, 3.6))
-    for d_ in ["M -102 -134 C -110 -100 -114 -60 -112 -20", "M 106 -136 C 116 -100 118 -64 118 -24",
-               "M -62 -96 C -54 -70 -60 -40 -68 -10", "M 58 -112 C 70 -84 64 -50 70 -16",
-               "M -20 -60 C -6 -52 10 -52 24 -62"]:
-        s.append(path(d_, stroke=Gd, sw=2.4))
-    s.append(path("M -96 -126 C -100 -96 -104 -60 -104 -30", stroke=Gl, sw=3, extra='opacity=".55"'))
-    # hood up: back mass framing the head, falling onto the shoulders
-    hood = ("M -64 -236 C -74 -312 -28 -352 16 -350 C 64 -350 100 -310 94 -250 "
-            "C 92 -214 86 -184 76 -156 C 40 -146 -40 -146 -76 -154 C -70 -184 -64 -210 -64 -236 Z")
-    s.append(cel(room, hood, G, Gs, 12, -2, 3.4))
-    s.append(path("M -40 -160 C -20 -150 22 -150 44 -160 C 24 -170 -20 -170 -40 -160 Z", fill=Gd))
-    # neck
-    s.append(path("M -14 -196 L -13 -160 C -4 -152 10 -152 19 -160 L 20 -196 Z", fill=SKIN_SH, stroke=OUT, sw=2.6))
-    # drawstrings
-    s.append(path("M -12 -156 C -16 -136 -12 -120 -15 -98", stroke="#e8d29a", sw=4))
-    s.append(path("M 16 -156 C 20 -136 16 -122 19 -96", stroke="#e8d29a", sw=4))
-    s.append('<rect x="-19" y="-100" width="8" height="12" rx="2" fill="#c9b27a" stroke="#140f26" stroke-width="1.6"/>')
-    s.append('<rect x="15" y="-98" width="8" height="12" rx="2" fill="#c9b27a" stroke="#140f26" stroke-width="1.6"/>')
-    # face (slimmer jaw, defined nose)
-    face = ("M -30 -258 C -32 -292 -4 -306 22 -304 C 52 -302 70 -282 68 -252 C 67 -234 64 -220 57 -208 "
-            "C 47 -192 31 -184 14 -184 C -6 -184 -22 -196 -28 -216 C -32 -230 -31 -244 -30 -258 Z")
-    s.append(cel(room, face, SKIN, SKIN_SH, 12, -2, 3.2))
-    # light-brown hair peeking under the cap
-    s.append(path("M -26 -262 C -20 -274 -6 -276 4 -270 C 10 -280 26 -280 34 -270 L 36 -262 C 24 -266 8 -262 -4 -258 C -12 -262 -20 -262 -26 -256 Z",
-                  fill=HAIR, stroke=OUT, sw=2.4))
-    # washed grey cap, brim to the front-right
-    crown = "M -34 -268 C -36 -314 0 -334 28 -332 C 58 -330 78 -306 76 -272 C 50 -278 -6 -278 -34 -268 Z"
-    s.append(cel(room, crown, CAP, CAPs, 8, 4, 3.2))
-    for d_ in ["M -14 -320 C -10 -300 -10 -286 -12 -276", "M 30 -330 C 32 -310 32 -292 30 -278",
-               "M -26 -296 C -10 -300 6 -302 20 -300"]:
-        s.append(path(d_, stroke=CAPl, sw=2, extra='opacity=".7"'))
-    s.append(path("M 34 -300 C 40 -304 46 -298 52 -302 C 58 -306 62 -300 68 -302", stroke=RED, sw=3.2))  # embroidery, unreadable
-    s.append(f'<circle cx="22" cy="-333" r="4" fill="{CAPs}" stroke="{OUT}" stroke-width="1.6"/>')
-    brim = "M 40 -278 C 70 -284 104 -280 118 -268 C 106 -256 72 -258 42 -262 Z"
-    s.append(cel(room, brim, CAPs, "#25242b", 0, 4, 3))
-    s.append(path("M 48 -272 C 76 -276 100 -272 110 -266", stroke=CAPl, sw=1.8, extra='opacity=".7"'))
-    # hood rim over the cap
-    s.append(path("M -58 -226 C -70 -300 -24 -344 18 -342 C 56 -342 84 -318 90 -288", stroke=OUT, sw=17))
-    s.append(path("M -58 -226 C -70 -300 -24 -344 18 -342 C 56 -342 84 -318 90 -288", stroke=Gl, sw=11))
-    s.append(path("M -50 -240 C -58 -290 -24 -330 16 -332", stroke=G, sw=4, extra='opacity=".8"'))
-    # face: wide grin, winking at Sude
-    s.append(path("M 8 -258 C 14 -264 24 -264 31 -259", stroke="#5a4030", sw=3.6))
-    s.append(path("M 42 -260 C 48 -264 55 -263 60 -258", stroke="#5a4030", sw=3.4))
-    s.append(path("M 13 -244 Q 21 -251 29 -244", stroke="#1d1520", sw=3.2))           # wink
-    s.append(path("M 14 -241 L 11 -238 M 28 -241 L 31 -238", stroke="#1d1520", sw=1.8))
-    s.append('<ellipse cx="51" cy="-245" rx="3.8" ry="5.2" fill="#3b2a22"/><circle cx="52.4" cy="-247" r="1.3" fill="#fff"/>')
-    s.append(path("M 55 -242 C 63 -230 62 -222 53 -219", stroke=SKIN_DK, sw=2.6))
-    s.append(path("M 22 -212 C 28 -194 50 -192 58 -210 C 46 -206 34 -206 22 -212 Z", fill="#7a2a33", stroke=OUT, sw=2.4))
-    s.append(path("M 25 -211 C 35 -207 47 -207 56 -210 L 54 -204 C 45 -202 34 -202 27 -206 Z", fill="#fff"))
-    s.append(path("M 18 -214 C 16 -218 17 -222 20 -224 M 60 -212 C 63 -216 62 -220 60 -222", stroke=SKIN_DK, sw=2))
-    s.append('<ellipse cx="12" cy="-224" rx="9" ry="4.5" fill="#e88a80" opacity=".45"/>')
-    s.append('<ellipse cx="60" cy="-226" rx="5" ry="3" fill="#e88a80" opacity=".35"/>')
-    # cool rim light from the laptop screen
-    return "".join(s)
-
-
-def gleb_arms(room):
-    G, Gs = "#6f8a45", "#4b5f2e"
-    s = []
-    s.append(limb([(-108, -120), (-130, -60), (-112, -8), (-30, 6)], 44, G, Gs))
-    s.append(limb([(100, -128), (130, -64), (132, -20), (196, -12)], 44, G, Gs))
-    s.append(path("M -40 -14 L -34 26", stroke=Gs, sw=4))
-    s.append(path("M 186 -36 L 190 6", stroke=Gs, sw=4))
-    s.append(f'<ellipse cx="-14" cy="8" rx="17" ry="12" fill="{SKIN}" stroke="{OUT}" stroke-width="2.8"/>')
-    s.append(f'<ellipse cx="210" cy="-8" rx="17" ry="12" fill="{SKIN}" stroke="{OUT}" stroke-width="2.8"/>')
-    s.append(path("M 202 -16 L 214 -16 M 204 -9 L 218 -9", stroke=SKIN_SH, sw=2))
-    return "".join(s)
-
-
-def sude_body(room):
-    """Sude, standing behind the desk, 3/4 view facing left: long dark hair with a
-    caramel ombre and middle part, nose ring, black coat over a purple knit,
-    winking and making a finger heart."""
-    COAT, COATs, COATl = "#2d2836", "#1a1620", "#4a4258"
-    KNIT, KNITs = "#6b3a9c", "#4c2873"
-    gid = room.uid("hair")
-    s = [f'<defs><linearGradient id="{gid}" x1="0" y1="0" x2="0" y2="1">'
-         f'<stop offset="0" stop-color="#33201c"/><stop offset=".5" stop-color="#3d241d"/>'
-         f'<stop offset=".8" stop-color="#8a4f30"/><stop offset="1" stop-color="#b9794a"/></linearGradient></defs>']
-    HAIR, HAIRs = f"url(#{gid})", "#1e120f"
-    # long hair, back mass (ombre ends)
-    back = ("M -76 -290 C -92 -350 -40 -392 8 -390 C 62 -390 98 -350 90 -292 C 88 -230 100 -150 84 -60 "
-            "C 56 -48 24 -54 4 -62 L -46 -62 C -70 -58 -86 -74 -84 -116 C -82 -170 -72 -232 -76 -290 Z")
-    s.append(cel(room, back, HAIR, HAIRs, -10, 0, 3.2))
-    # open black coat
-    torso = "M -102 30 C -108 -50 -104 -134 -88 -176 C -76 -204 -44 -214 0 -214 C 44 -214 78 -204 90 -178 C 106 -138 110 -50 104 30 Z"
-    s.append(cel(room, torso, COAT, COATs, -16, -4, 3.6))
-    # purple knit V-neck under the coat
-    s.append(path("M -40 -210 L 40 -210 L 28 30 L -28 30 Z", fill=KNIT, stroke=OUT, sw=2.6))
-    for x in (-24, -8, 8, 24):
-        s.append(path(f"M {x} -150 L {x * 1.1:.0f} 20", stroke=KNITs, sw=2, extra='opacity=".7"'))
-    s.append(path("M -16 -250 L -15 -206 C -6 -198 8 -198 16 -206 L 17 -250 Z", fill=SKIN_SH, stroke=OUT, sw=2.6))
-    s.append(path("M -26 -212 L 0 -160 L 26 -212 Z", fill=SKIN, stroke=OUT, sw=2.4))
-    s.append(path("M -26 -212 L 0 -160 L 26 -212", stroke=KNITs, sw=5))
-    # coat lapels, rim light
-    s.append(path("M -44 -210 L -16 -120 L -20 -40 L -70 -160 Z", fill=COATl, stroke=OUT, sw=2.6))
-    s.append(path("M 44 -210 L 16 -120 L 20 -40 L 70 -160 Z", fill=COATs, stroke=OUT, sw=2.6))
-    s.append(path("M -90 -168 C -98 -120 -100 -60 -98 0", stroke="#8a7ab8", sw=3, extra='opacity=".55"'))
-    # head
-    face = ("M 32 -306 C 34 -342 8 -360 -18 -358 C -48 -356 -66 -334 -64 -304 C -63 -286 -58 -272 -50 -262 "
-            "C -40 -248 -26 -242 -10 -242 C 8 -242 24 -252 30 -270 C 34 -282 33 -294 32 -306 Z")
-    s.append(cel(room, face, SKIN, SKIN_SH, -12, -2, 3.2))
-    # middle part: two curtains
-    left = ("M -12 -378 C -50 -376 -78 -346 -74 -302 C -72 -286 -70 -270 -66 -256 "
-            "C -62 -288 -50 -320 -22 -342 C -18 -354 -15 -366 -12 -378 Z")
-    right = ("M -12 -378 C 26 -380 50 -346 46 -300 C 44 -258 50 -196 60 -124 "
-             "C 72 -166 72 -232 64 -272 C 58 -304 40 -334 -6 -346 Z")
-    s.append(cel(room, right, HAIR, HAIRs, -8, 4, 3))
-    s.append(cel(room, left, HAIR, HAIRs, 6, 4, 3))
-    s.append(path("M -70 -280 C -82 -236 -82 -186 -72 -132 C -62 -150 -60 -214 -62 -262 Z", fill=HAIR, stroke=OUT, sw=2.6))
-    s.append(path("M -12 -376 C 10 -372 30 -356 38 -330 M -16 -372 C -40 -366 -60 -344 -64 -316", stroke="#6a4232", sw=2.2))
-    s.append(f'<circle cx="31" cy="-258" r="5" fill="none" stroke="#d8d8e4" stroke-width="2.4"/>')
-    # face: wink and a small smile
-    s.append(path("M -22 -306 C -14 -311 -5 -310 2 -305", stroke=HAIRs, sw=4))
-    s.append(path("M -54 -304 C -49 -308 -43 -308 -38 -304", stroke=HAIRs, sw=3.6))
-    s.append(path("M -18 -291 Q -10 -297 -2 -291", stroke="#1d1520", sw=3.2))        # wink
-    s.append(path("M -18 -289 L -21 -286 M -2 -289 L 1 -286", stroke="#1d1520", sw=1.8))
-    s.append('<ellipse cx="-43" cy="-291" rx="3.8" ry="5.2" fill="#2a1a16"/><circle cx="-44.4" cy="-293" r="1.3" fill="#fff"/>')
-    s.append(path("M -46 -297 L -52 -300", stroke="#1d1520", sw=2))
-    s.append(path("M -48 -286 C -56 -276 -55 -270 -47 -268", stroke=SKIN_DK, sw=2.6))
-    s.append(f'<circle cx="-50" cy="-268" r="3.2" fill="none" stroke="#e6e6ee" stroke-width="1.8"/>')   # nose ring
-    s.append(path("M -20 -257 C -28 -251 -38 -252 -42 -258", stroke="#a8404e", sw=3))
-    s.append(path("M -18 -260 C -16 -257 -16 -254 -18 -252", stroke=SKIN_DK, sw=2))
-    s.append('<ellipse cx="-4" cy="-270" rx="9" ry="4.5" fill="#e88a80" opacity=".42"/>')
-    # warm rim light from the desk lamp
-    # far arm resting down towards the desk
-    s.append(limb([(84, -176), (96, -96), (70, -20)], 38, COAT, COATs))
-    s.append(f'<ellipse cx="70" cy="-14" rx="14" ry="11" fill="{SKIN}" stroke="{OUT}" stroke-width="2.8"/>')
-    # near arm: finger heart at chest height
-    s.append(limb([(-86, -178), (-106, -100), (-58, -138)], 38, COAT, COATs))
-    s.append(f'<path d="M -58 -126 C -72 -128 -74 -146 -62 -152 C -52 -158 -40 -152 -40 -140 C -40 -128 -48 -124 -58 -126 Z" fill="{SKIN}" stroke="{OUT}" stroke-width="2.8"/>')
-    s.append(f'<path d="M -54 -150 L -46 -172 M -44 -152 L -54 -170" stroke="{OUT}" stroke-width="8" stroke-linecap="round"/>'
-             f'<path d="M -54 -150 L -46 -172 M -44 -152 L -54 -170" stroke="{SKIN}" stroke-width="4.4" stroke-linecap="round"/>')
-    s.append(f'<path class="heart" d="M -50 -186 C -58 -194 -68 -188 -64 -180 L -50 -168 L -36 -180 C -32 -188 -42 -194 -50 -186 Z" fill="{RED}" stroke="{OUT}" stroke-width="2.2"/>')
-    return "".join(s)
 
 
 # ---------------------------------------------------------------------------
@@ -798,8 +649,10 @@ def scene(sid, lang, lay):
     gx, gy, gk_ = lay["gleb"]
     sx, sy, sk = lay["sude"]
     desk_back = P(0, lay["desk"][4], lay["desk"][3])[1]
-    s.append(f'<g class="ch ch-sude" transform="translate({f(sx)} {f(desk_back)}) scale({f(sk)})">{sude_body(room)}</g>')
-    s.append(f'<g class="ch ch-gleb" transform="translate({f(gx)} {f(desk_back)}) scale({f(gk_)})">{gleb_body(room)}</g>')
+    # pixel-art busts (Girco avatar style); the desk top hides their lowest rows
+    for (cx, _, px_size), fn, cls in ((lay["sude"], pixel.sude, "ch ch-sude"), (lay["gleb"], pixel.gleb, "ch ch-gleb")):
+        top = desk_back - (pixel.H - lay["hide_rows"]) * px_size
+        s.append(pixel.to_svg_group(fn(), cx - pixel.W * px_size / 2, top, px_size, cls))
     # mic arm clamped at the back edge, between them
     if lay.get("mic"):
         mx, mk = lay["mic"]
@@ -816,7 +669,6 @@ def scene(sid, lang, lay):
     s.append(desk_svg)
     # props on the desk top
     topy = (P(0, lay["desk"][4], lay["desk"][2])[1] + desk_back) / 2
-    s.append(f'<g transform="translate({f(gx)} {f(desk_back)}) scale({f(gk_)})">{gleb_arms(room)}</g>')
     lx, lk = lay["laptop"]
     s.append(laptop(room, lx, topy + 6, lk))
     for (mxx, mk_, col) in lay["mugs"]:
@@ -864,7 +716,7 @@ DESKTOP = dict(
     disp_x=(.12, .88), disp_y=(.12, .74),
     digit_fs=112, label_fs=17,
     plates=[-.7, .5], plate_w=118, plate_fs=22,
-    gleb=(400, 0, 1.0), sude=(892, 0, 1.0),
+    gleb=(410, 0, 7.0), sude=(890, 0, 7.0), hide_rows=4,
     mic=(640, .92),
     laptop=(640, 1.0),
     mugs=[(200, .95, "#f3e3c8"), (1110, .9, RED)],
@@ -892,7 +744,7 @@ MOBILE = dict(
     disp_x=(.115, .885), disp_y=(.1, .74),
     digit_fs=108, label_fs=19,
     plates=[-.72, .62], plate_w=120, plate_fs=26,
-    gleb=(232, 0, 1.12), sude=(664, 0, 1.12),
+    gleb=(236, 0, 7.6), sude=(664, 0, 7.6), hide_rows=4,
     mic=None,
     laptop=(452, 1.04),
     mugs=[(818, .95, RED)],
