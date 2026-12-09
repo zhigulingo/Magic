@@ -1,4 +1,13 @@
-# Magic — сайт компании
+# Yaratıcı Ekip — countdown page (redesigned hero)
 
-Работа начинается с [BRIEF.md](BRIEF.md): полный бриф на лендинг (структура, сцены, дизайн-система, техника, приёмка).
-Визуальный стиль: [docs/art-direction/](docs/art-direction/START_HERE.md). Манифест ассетов: [docs/assets-manifest.csv](docs/assets-manifest.csv).
+Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`.
+
+- `index.html`, `en/index.html` — generated, do not edit by hand.
+- `tools/scene.py` — the authored vector studio scene (room, Gleb, Sude, desk with the countdown display). Two directed compositions: desktop (1300×1080) and mobile (900×1180).
+- `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
+- `assets/site.css`, `assets/site.js` — layout and the live countdown to 1 Jan 2027 00:00 Istanbul (`Date.UTC(2026, 11, 31, 21)`).
+- `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.
+- `docs/screenshots/` — QA renders (desktop, tablet, iPhone, dialog).
+
+Characters are neutral illustrated versions (no photos were available for likeness); Gleb keeps his green oversized hoodie.
+Art direction kit: `docs/art-direction/`. An earlier generic landing brief is in `BRIEF.md`.
