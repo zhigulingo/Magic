@@ -3,7 +3,7 @@
 Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`.
 
 - `index.html`, `en/index.html` — generated, do not edit by hand.
-- `tools/pixelscene.py` — the whole studio as one pixel-art canvas (room, window with the city, shelf, board, desk with the countdown display, Gleb and Sude), rendered by the build to `assets/scene-desktop.png` (200×166 px, ×6) and `assets/scene-mobile.png` (120×158 px, ×7). Countdown digits, unit labels and name plates are live SVG text over the image in the same coordinates.
+- `tools/pixelscene.py` — the whole studio as one pixel-art canvas (warm night palette, panoramic window onto the Bosphorus at night, board, desk with the countdown display, Gleb and Sude), rendered by the build to `assets/scene-desktop.png` (200×166 px, ×6) and `assets/scene-mobile.png` (120×158 px, ×7). Countdown digits, unit labels and name plates are live SVG text over the image in the same coordinates.
 - `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
 - `assets/site.css`, `assets/site.js` — layout and the live countdown to 1 Jan 2027 00:00 Istanbul (`Date.UTC(2026, 11, 31, 21)`).
 - `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.

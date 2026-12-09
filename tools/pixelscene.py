@@ -10,13 +10,12 @@ from PIL import Image, ImageDraw
 
 OUT = "#15121c"
 PAL = dict(
-    bg="#0f0e17", ceil="#1b1e31", back="#2a2f4c", back2="#262a45", lwall="#22263d", rwall="#1f2238",
-    floor="#2f2a3c", plank="#27233a", trim="#181a2c",
-    wood="#6b4a3a", wood_hi="#8a6048", wood_dk="#4e3529", desk="#1c1a2b", desk2="#232036", red="#e30a17",
-    red_dk="#9a0a14", glass="#0b0a10", cream="#efe4cf", paper="#f3ead8", gold="#ffd76a", peach="#ff9566",
-    pink="#f16b9a", lav="#9864df", leaf="#3f8f4c", leaf_dk="#2c6a38", pot="#b8653f", grey="#8f8aa8",
-    grey_hi="#b8b3cc", sky1="#191b38", sky2="#262760", sky3="#3d3384", sky4="#6a4796", city="#141428",
-    water="#12122a",
+    bg="#0a0908", ceil="#141010", back="#1b1512", back2="#1d1713", lwall="#1c1714", rwall="#181311",
+    floor="#231a15", plank="#1a130f", trim="#0b0908",
+    wood="#6b4a3a", wood_hi="#8a6048", wood_dk="#3e2a20", desk="#151112", desk2="#1d1819", red="#e30a17",
+    red_dk="#9a0a14", glass="#080707", cream="#e9dcc2", paper="#efe2c8", gold="#ffc46b", peach="#e8913a",
+    pink="#ffdd99", lav="#c98a3c", leaf="#4f7a3a", leaf_dk="#34552a", pot="#9a5634", grey="#8a8276",
+    grey_hi="#b4ab9c", city="#0d0b0a", water="#090808",
 )
 
 
@@ -174,6 +173,116 @@ def sude_sprite():
 
 
 # --- room -------------------------------------------------------------------
+def panorama(c, win, rnd):
+    """Night Bosphorus: crescent, warm-lit clouds, mosque, tower, bridge, reflections."""
+    x0, y0, x1, y1 = win
+    W, H = x1 - x0, y1 - y0
+    hz = y0 + round(H * .72)
+    sky = ["#0a090d", "#0e0c10", "#141013", "#1d1512", "#2a1d14"]
+    for y in range(y0, hz + 1):
+        t = (y - y0) / max(1, hz - y0) * (len(sky) - 1)
+        k = int(t)
+        nxt = min(k + 1, len(sky) - 1)
+        for x in range(x0, x1 + 1):
+            # ordered dither between neighbouring bands
+            c.px(x, y, sky[nxt] if (t - k) > (.25 if (x + y) % 2 else .75) else sky[k])
+    for _ in range(W * H // 160):
+        c.px(rnd.randint(x0 + 1, x1 - 1), rnd.randint(y0 + 1, y0 + H // 2), rnd.choice(["#e9e2d0", "#7a7064", "#7a7064"]))
+    # crescent and star
+    mx, my, r = x0 + round(W * .26), y0 + round(H * .2), max(4, W // 13)
+    c.d.ellipse((mx - r, my - r, mx + r, my + r), fill=c.c("#e8dcc0"))
+    c.d.ellipse((mx - r + r // 2 + 1, my - r, mx + r + r // 2 + 1, my + r - 1), fill=c.c(sky[0]))
+    sx, sy = mx + r + 2, my
+    for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)):
+        c.px(sx + dx, sy + dy, "#e8dcc0")
+    # clouds lit from below by the city
+    for _ in range(4):
+        cx = rnd.randint(x0 - 6, x1 - 4)
+        cy = rnd.randint(y0 + H // 6, y0 + H * 2 // 5)
+        w = rnd.randint(W // 5, W // 3)
+        c.rect(max(x0, cx + 3), cy - 2, min(x1, cx + w - 5), cy - 2, "#1d1613")
+        c.rect(max(x0, cx + 1), cy - 1, min(x1, cx + w - 2), cy, "#261d17")
+        c.rect(max(x0, cx), cy + 1, min(x1, cx + w), cy + 1, "#3a2b1f")
+        c.rect(max(x0, cx + 2), cy + 2, min(x1, cx + w - 2), cy + 2, "#5e4428")
+    # hill covered with houses and lit windows
+    for x in range(x0, x1 + 1):
+        t = (x - x0) / W
+        top = hz - round(5 + 4 * (1 - abs(t - .35) * 2.2) + 2 * (t > .7))
+        top = min(top, hz - 3)
+        c.rect(x, top, x, hz, "#120e0c")
+    x = x0
+    while x < x1:
+        bw = rnd.randint(2, 3)
+        t = (x - x0) / W
+        hill = round(5 + 4 * (1 - abs(t - .35) * 2.2))
+        for yy in range(hz - max(3, hill), hz + 1, 2):
+            if rnd.random() < .5:
+                c.rect(x, yy, min(x1, x + bw - 2), yy, rnd.choice(["#2a2018", "#33261b"]))
+            if rnd.random() < .3:
+                c.px(x, yy, rnd.choice(["#ffc46b", "#e8913a", "#ffdd99"]))
+        x += bw
+    # mosque: central dome, half domes, four minarets, lit warm
+    mq = x0 + round(W * .3)
+    base = hz - 8
+    lit, lit2, dk = "#9a7442", "#c49a58", "#5a4128"
+    c.rect(mq - 9, base - 3, mq + 9, base, dk)
+    for (dx, rr) in ((-6, 3), (6, 3)):
+        c.d.ellipse((mq + dx - rr, base - 3 - rr, mq + dx + rr, base - 3 + rr), fill=c.c(lit))
+    c.d.ellipse((mq - 5, base - 11, mq + 5, base - 2), fill=c.c(lit))
+    c.rect(mq - 3, base - 10, mq - 2, base - 7, lit2)
+    c.rect(mq, base - 14, mq, base - 11, lit2)
+    for dx, h in ((-12, 17), (-9, 14), (9, 14), (12, 17)):
+        c.rect(mq + dx, base - h, mq + dx, base, lit2)
+        c.px(mq + dx, base - h - 1, "#e8dcc0")
+        c.px(mq + dx - 1, base - h + 4, lit)
+        c.px(mq + dx + 1, base - h + 4, lit)
+    for i in range(-8, 9, 2):
+        c.px(mq + i, base - 1, "#ffc46b")
+    # tower on the right hill
+    gt = x0 + round(W * .78)
+    c.rect(gt - 2, hz - 19, gt + 2, hz - 4, "#6a4f30")
+    c.rect(gt + 1, hz - 19, gt + 2, hz - 4, "#4a3622")
+    c.poly([(gt - 3, hz - 19), (gt + 3, hz - 19), (gt, hz - 24)], "#2a1f17")
+    c.rect(gt - 2, hz - 18, gt + 2, hz - 18, "#ffc46b")
+    for yy in range(hz - 15, hz - 5, 3):
+        c.px(gt, yy, "#ffc46b")
+    # shoreline houses with warm windows
+    x = x0
+    while x < x1:
+        bw, bh = rnd.randint(2, 4), rnd.randint(2, 5)
+        c.rect(x, hz - bh, min(x1, x + bw - 1), hz, rnd.choice(["#2a2018", "#33261b", "#1f1812"]))
+        if rnd.random() < .8:
+            c.px(rnd.randint(x, min(x1, x + bw - 1)), hz - rnd.randint(1, bh), rnd.choice(["#ffc46b", "#ffdd99", "#e8913a"]))
+        x += bw
+    # suspension bridge across the strait
+    deck = hz - 1
+    ta, tb = x0 + 3, x1 - 3
+    top = deck - max(9, H // 5)
+    for tx in (ta, tb):
+        c.rect(tx - 1, top, tx, deck + 3, "#b4ab9c")
+        c.rect(tx - 1, top + 3, tx, top + 3, "#5a5048")
+    span = tb - ta
+    for x in range(ta, tb + 1):
+        t = (x - ta) / span
+        cy = round(top + (deck - 2 - top) * (1 - (2 * t - 1) ** 2))
+        c.px(x, cy, "#8a8276")
+        if (x - ta) % 3 == 0 and cy < deck - 1:
+            c.rect(x, cy + 1, x, deck - 1, "#3a332d")
+    c.rect(x0, deck, x1, deck, "#3a2f25")
+    for x in range(x0 + 1, x1, 2):
+        c.px(x, deck, "#ffc46b")
+    # water: broken vertical streaks under the shore and bridge lights
+    c.rect(x0, hz + 1, x1, y1, "water")
+    for x in range(x0 + 1, x1, 2):
+        if rnd.random() < .55:
+            continue
+        for yy in range(hz + 2, y1 + 1):
+            fade = (yy - hz) / max(1, y1 - hz)
+            if rnd.random() < .55 - .35 * fade:
+                c.rect(x, yy, min(x1, x + (1 if rnd.random() < .3 else 0)), yy, rnd.choice(["#c98a3c", "#7a5428", "#ffc46b"] if fade < .4 else ["#7a5428", "#4a3220"]))
+    c.d.rectangle((x0 - 1, y0 - 1, x1 + 1, y1 + 1), outline=c.c(OUT))
+
+
 def scene(L):
     W, Hh = L["size"]
     c = Canvas(W, Hh)
@@ -202,72 +311,9 @@ def scene(L):
         c.line([a, b], OUT)
     c.d.rectangle((bx0, by0, bx1, by1), outline=c.c(OUT))
 
-    # window with the night city
-    wx0, wy0, wx1, wy1 = L["window"]
-    bands = ["sky1", "sky2", "sky3", "sky4"]
-    hgt = wy1 - wy0
-    for y in range(wy0, wy1 + 1):
-        k = min(3, int((y - wy0) / hgt * 4.2))
-        c.rect(wx0, y, wx1, y, bands[k])
-    for _ in range((wx1 - wx0) * hgt // 40):
-        c.px(rnd.randint(wx0 + 1, wx1 - 1), rnd.randint(wy0 + 1, wy0 + hgt // 2), rnd.choice(["#f6eaff", "gold", "#c9c3ff"]))
-    hz = wy1 - hgt // 4
-    x = wx0
-    while x < wx1:
-        bw = rnd.randint(3, 6)
-        bh = rnd.randint(2, hgt // 4)
-        c.rect(x, hz - bh, min(wx1, x + bw - 1), hz, "city")
-        for _ in range(rnd.randint(0, 2)):
-            c.px(rnd.randint(x, min(wx1, x + bw - 1)), rnd.randint(hz - bh + 1, hz), rnd.choice(["gold", "peach"]))
-        x += bw
-    dome = wx0 + (wx1 - wx0) * 2 // 3
-    c.d.ellipse((dome - 4, hz - hgt // 4 - 3, dome + 4, hz - hgt // 4 + 5), fill=c.c("city"))
-    c.rect(dome - 4, hz - hgt // 4 + 1, dome + 4, hz, "city")
-    for mx in (dome - 7, dome + 7):
-        c.rect(mx, hz - hgt // 4 - 6, mx, hz, "city")
-    c.rect(wx0, hz + 1, wx1, wy1, "water")
-    for i in range(wx0 + 1, wx1, 3):
-        c.px(i, hz + 2, "gold")
-    for _ in range(6):
-        rx = rnd.randint(wx0 + 1, wx1 - 4)
-        ry = rnd.randint(hz + 4, wy1 - 1)
-        c.rect(rx, ry, rx + 2, ry, rnd.choice(["pink", "lav"]))
-    c.d.rectangle((wx0 - 1, wy0 - 1, wx1 + 1, wy1 + 1), outline=c.c(OUT))
-    mx = (wx0 + wx1) // 2
-    c.rect(mx, wy0, mx, wy1, "trim")
-    c.rect(wx0, wy0 + hgt // 3, wx1, wy0 + hgt // 3, "trim")
-    c.rect(wx0 - 2, wy1 + 2, wx1 + 2, wy1 + 3, "#3a2f5e")
-
-    # shelf with books
-    if L.get("shelf"):
-        sx0, sy0, sx1, sy1 = L["shelf"]
-        c.rect(sx0, sy0, sx1, sy1, "back2", OUT)
-        rows = 3
-        step = (sy1 - sy0) // rows
-        for r in range(rows):
-            yb = sy0 + (r + 1) * step
-            c.rect(sx0 - 1, yb - 1, sx1 + 1, yb, "wood")
-            x = sx0 + 1
-            while x < sx1 - 1:
-                if r == 1 and rnd.random() < .18:
-                    c.rect(x, yb - 4, x + 2, yb - 2, "pot")
-                    c.px(x, yb - 5, "leaf")
-                    c.px(x + 2, yb - 5, "leaf")
-                    c.px(x + 1, yb - 6, "leaf")
-                    x += 4
-                    continue
-                bw = rnd.choice([1, 2])
-                bh = rnd.randint(step - 4, step - 2)
-                c.rect(x, yb - 1 - bh, x + bw - 1, yb - 2, rnd.choice(["#7a2a3a", "#2b4d6e", "#c98a3c", "#4b5f2e", "#5d4a86", "#d9c7a4", "red"]))
-                x += bw + (1 if rnd.random() < .2 else 0)
-
-    # neon speech bubble (no text)
-    if L.get("neon"):
-        nx, ny = L["neon"]
-        pts = [(nx, ny), (nx + 12, ny), (nx + 12, ny + 7), (nx + 4, ny + 7), (nx + 2, ny + 9), (nx + 2, ny + 7), (nx, ny + 7)]
-        c.d.polygon(pts, outline=c.c("#ff4a55"))
-        for i in (3, 6, 9):
-            c.px(nx + i, ny + 4, "#ffd2d5")
+    # panoramic window: Istanbul at night
+    panorama(c, L["window"], rnd)
+    c.rect(L["window"][0] - 2, L["window"][3] + 2, L["window"][2] + 2, L["window"][3] + 3, "wood_dk")
 
     # left wall: content board with cards
     bx_a, bx_b, top_a, top_b, bot_a, bot_b = L["board"]
@@ -286,12 +332,15 @@ def scene(L):
     # right wall: door + poster
     if L.get("door"):
         dxa, dxb, dta, dtb, dba, dbb = L["door"]
-        c.poly([(dxa, dta), (dxb, dtb), (dxb, dbb), (dxa, dba)], "#2f2546", OUT)
+        c.poly([(dxa, dta), (dxb, dtb), (dxb, dbb), (dxa, dba)], "#2a1e18", OUT)
         c.px(dxa + 2, (dta + dba) // 2, "gold")
     if L.get("poster"):
         pxa, pxb, pta, ptb, pba, pbb = L["poster"]
         c.poly([(pxa, pta), (pxb, ptb), (pxb, pbb), (pxa, pba)], "paper", OUT)
-        c.poly([(pxa + 1, pta + 2), (pxb - 1, ptb + 2), (pxb - 1, pbb - 2), (pxa + 1, pba - 2)], "#5835a6")
+        c.poly([(pxa + 1, pta + 2), (pxb - 1, ptb + 2), (pxb - 1, pbb - 2), (pxa + 1, pba - 2)], "red")
+        mx_, my_ = (pxa + pxb) // 2, (pta + pba) // 2
+        c.d.ellipse((mx_ - 3, my_ - 3, mx_ + 2, my_ + 2), fill=c.c("paper"))
+        c.d.ellipse((mx_ - 2, my_ - 3, mx_ + 3, my_ + 2), fill=c.c("red"))
 
     # string lights along the top of both side walls
     for (a, b) in [((fx0, fy0), (bx0, by0)), ((fx1, fy0), (bx1, by0))]:
@@ -312,7 +361,7 @@ def scene(L):
     for y in range(gy0, gy1):
         for x in range(gx0, gx1):
             if (x + y) % 2 == 0 and c.im.getpixel((x, y)) == c.c("back"):
-                c.px(x, y, "#3a3352")
+                c.px(x, y, "#241a14")
 
     # plant in the corner
     if L.get("plant"):
@@ -338,13 +387,13 @@ def scene(L):
     c.rect(ex0 - 2, ey0 - 2, ex1 + 2, ey1 + 2, "glass", "red")
     c.rect(ex0, ey0, ex1, ey1, "glass")
     for y in range(ey0 + 1, ey1, 3):
-        c.rect(ex0 + 1, y, ex1 - 1, y, "#120f1a")
+        c.rect(ex0 + 1, y, ex1 - 1, y, "#110d0c")
     # speakers on the panel sides
     for sx in (dx0 + (ex0 - dx0) // 2, dx1 - (dx1 - ex1) // 2):
         sy = (ey0 + ey1) // 2
         r = max(2, min(5, (ex0 - dx0) // 2 - 2))
-        c.d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=c.c("#171226"), outline=c.c(OUT))
-        c.px(sx, sy, "#4a4070")
+        c.d.ellipse((sx - r, sy - r, sx + r, sy + r), fill=c.c("#1d1614"), outline=c.c(OUT))
+        c.px(sx, sy, "#5a4128")
     # props on the desk
     lpx = L["laptop"]
     c.poly([(lpx, dtop - 1), (lpx + 1, dtop - 10), (lpx + 13, dtop - 11), (lpx + 13, dtop - 1)], "grey_hi", OUT)
@@ -364,7 +413,7 @@ def scene(L):
         c.px(mx_ - 7, dtop - 10, "red")
     # name plates (text added as live SVG)
     for (px_, w_) in L["plates"]:
-        c.rect(px_ - w_ // 2, dtop - 5, px_ + w_ // 2, dtop - 1, "#110d1d", OUT)
+        c.rect(px_ - w_ // 2, dtop - 5, px_ + w_ // 2, dtop - 1, "#120e0d", OUT)
         c.rect(px_ - w_ // 2 + 1, dtop - 5, px_ + w_ // 2 - 1, dtop - 5, "red")
 
     # front cut of the diorama
@@ -375,9 +424,9 @@ def scene(L):
 
 DESKTOP = dict(
     size=(200, 166), front=(3, 4, 196, 162), back=(58, 36, 141, 104), seed=3, scale=6,
-    window=(64, 42, 100, 80), shelf=(110, 52, 135, 86), neon=(116, 40),
+    window=(61, 39, 138, 99), shelf=None, neon=None,
     board=(14, 40, 26, 33, 74, 72), door=(170, 184, 52, 44, 140, 120), poster=(152, 164, 44, 38, 70, 66),
-    lamp=(100, 34), glow=(62, 82, 138, 104), plant=(9, 148),
+    lamp=(100, 30), glow=(62, 100, 138, 104), plant=(9, 148),
     desk_top=108, desk_x=(28, 171), desk_bottom=160, display=(46, 120, 153, 151),
     gleb=74, sude=126, hide=2, laptop=93, mugs=[(31, "#efe4cf"), (165, "red")], mic=None,
     plates=[(48, 18), (152, 18)],
@@ -386,9 +435,9 @@ DESKTOP = dict(
 
 MOBILE = dict(
     size=(120, 158), front=(2, 3, 117, 154), back=(30, 34, 89, 96), seed=4, scale=7,
-    window=(34, 40, 64, 74), shelf=None, neon=(70, 46),
+    window=(33, 37, 86, 90), shelf=None, neon=None,
     board=(6, 22, 26, 34, 70, 62), door=None, poster=(100, 112, 36, 40, 66, 62),
-    lamp=(60, 30), glow=(34, 76, 88, 96), plant=None,
+    lamp=(60, 27), glow=(32, 91, 88, 96), plant=None,
     desk_top=106, desk_x=(5, 114), desk_bottom=152, display=(14, 117, 105, 146),
     gleb=36, sude=84, hide=2, laptop=53, mugs=[], mic=None,
     plates=[(14, 14), (106, 14)],

@@ -118,7 +118,7 @@ def page(lang, css_url, js_url, img):
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{esc(t['title'])}</title>
 <meta name="description" content="{esc(t['desc'])}">
-<meta name="theme-color" content="#0a0b10">
+<meta name="theme-color" content="#0a0908">
 <link rel="alternate" hreflang="tr" href="{p}./">
 <link rel="alternate" hreflang="en" href="{p}en/">
 <link rel="preload" href="{p}assets/fonts/pixelify-700.woff2" as="font" type="font/woff2" crossorigin>
