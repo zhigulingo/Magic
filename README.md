@@ -9,5 +9,5 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 - `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.
 - `docs/screenshots/` — QA renders (desktop, tablet, iPhone, dialog).
 
-Characters are pixel-art busts in the Girco avatar style (`tools/pixel.py`), drawn from owner-supplied reference photos that are not stored here: Gleb — green hoodie with the hood up over a washed grey cap, grin and wink; Sude — long dark hair with a caramel ombre, nose ring, black coat over a purple knit, wink and finger heart.
+Characters are 64×72 pixel-art busts in the Girco avatar style (realistic proportions, 4–5 tone ramps, `tools/pixel.py`), drawn from owner-supplied reference photos that are not stored here: Gleb — green hoodie with the hood up over a washed grey cap and a smile; Sude — long dark hair with a caramel ombre, nose ring, black coat over a purple knit, soft smile.
 Art direction kit: `docs/art-direction/`. An earlier generic landing brief is in `BRIEF.md`.
