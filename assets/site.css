@@ -1,7 +1,6 @@
 @font-face{font-family:"Pixelify Sans";font-weight:400;font-display:swap;src:url("fonts/pixelify-400.woff2") format("woff2")}
 @font-face{font-family:"Pixelify Sans";font-weight:700;font-display:swap;src:url("fonts/pixelify-700.woff2") format("woff2")}
 @font-face{font-family:Poppins;font-weight:800;font-display:swap;src:url("fonts/poppins-800.woff2") format("woff2")}
-@font-face{font-family:"Chakra Petch";font-weight:700;font-display:swap;src:url("fonts/chakra-700.woff2") format("woff2")}
 @font-face{font-family:Inter;font-weight:400;font-display:swap;src:url("fonts/inter-400.woff2") format("woff2")}
 @font-face{font-family:Inter;font-weight:700;font-display:swap;src:url("fonts/inter-700.woff2") format("woff2")}
 
@@ -55,11 +54,11 @@ h1 em{font-style:normal;color:var(--red-hi)}
 .caret{display:inline-block;width:.12em;height:.92em;margin-left:.08em;vertical-align:-.1em;background:var(--ink);animation:blink 1s steps(1) infinite}
 .live{margin:14px 0 0;font:700 15px var(--pixel);color:var(--gold)}
 
-.scene{display:block;width:100%;height:auto;border-radius:6px}
-.scene-d{display:none;aspect-ratio:1300/1080}
-.scene-m{aspect-ratio:900/1180;max-width:560px}
-.cd-num{font-family:"Chakra Petch",var(--pixel),sans-serif;font-weight:700;fill:#fff4e6}
-.cd-label{font-family:var(--pixel);font-weight:700;fill:#ff6a72;letter-spacing:.14em}
+.scene{display:block;width:100%;height:auto;border-radius:6px;image-rendering:pixelated}
+.scene-d{display:none;aspect-ratio:200/166}
+.scene-m{aspect-ratio:120/158;max-width:560px}
+.cd-num{font-family:var(--pixel),sans-serif;font-weight:700;fill:#fff4e6}
+.cd-label{font-family:var(--pixel);font-weight:700;fill:#ff6a72;letter-spacing:.08em}
 .plate-name{font-family:var(--pixel);font-weight:700;fill:#fff4e6}
 
 .hook{margin:0 0 14px;font:700 clamp(17px,2.2vw,21px)/1.3 var(--pixel)}
@@ -91,7 +90,7 @@ a.soc:hover{background:#1a1a24;transform:translate(-1px,-1px);box-shadow:4px 4px
 /* ≥ 700px: the wide composition */
 @media (min-width:700px){
   .scene-m{display:none}
-  .scene-d{display:block;width:min(100%,calc((100vh - 150px) * 1.2037));width:min(100%,calc((100svh - 150px) * 1.2037))}
+  .scene-d{display:block;width:min(100%,calc((100vh - 150px) * 1.2048));width:min(100%,calc((100svh - 150px) * 1.2048))}
   .socials{max-width:560px;margin:0 auto}
   .soc{padding:10px 14px}
   h1{max-width:22ch}
