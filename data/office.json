@@ -1,0 +1,32 @@
+{
+ "updated": "2026-12-09T21:10:00Z",
+ "tasks": [
+  {"id": "t1", "title": {"tr": "Geri sayım sayfası", "en": "Countdown page"}, "status": "done", "owner": "gleb"},
+  {"id": "t2", "title": {"tr": "Gleb ve Sude karakterleri", "en": "Gleb and Sude characters"}, "status": "done", "owner": "sude"},
+  {"id": "t3", "title": {"tr": "Proje ofisi sahnesi", "en": "Project office scene"}, "status": "doing", "owner": "gleb"},
+  {"id": "t4", "title": {"tr": "Ajanla canlı senkron", "en": "Live sync with the agent"}, "status": "doing", "owner": "agent"}
+ ],
+ "docs": [
+  {"id": "d1", "title": {"tr": "Sanat yönetimi", "en": "Art direction"}, "kind": "design", "owner": "gleb"},
+  {"id": "d2", "title": {"tr": "Karakter referansları", "en": "Character references"}, "kind": "research", "owner": "sude"}
+ ],
+ "milestones": [
+  {"id": "m1", "title": {"tr": "Karakterler hazır", "en": "Characters ready"}, "date": "2026-12-09", "done": true},
+  {"id": "m2", "title": {"tr": "Sayfa yayında", "en": "Page live"}, "date": null, "done": false}
+ ],
+ "events": [
+  {"id": "e1", "at": "2026-12-09T18:40:00Z", "type": "task_added", "who": "gleb", "ref": "t1"},
+  {"id": "e2", "at": "2026-12-09T18:45:00Z", "type": "doc_added", "who": "gleb", "ref": "d1"},
+  {"id": "e3", "at": "2026-12-09T19:20:00Z", "type": "doc_added", "who": "sude", "ref": "d2"},
+  {"id": "e4", "at": "2026-12-09T19:25:00Z", "type": "task_added", "who": "sude", "ref": "t2"},
+  {"id": "e5", "at": "2026-12-09T20:30:00Z", "type": "milestone_added", "who": "gleb", "ref": "m1"},
+  {"id": "e6", "at": "2026-12-09T20:31:00Z", "type": "milestone_done", "who": "sude", "ref": "m1"},
+  {"id": "e7", "at": "2026-12-09T20:32:00Z", "type": "milestone_added", "who": "gleb", "ref": "m2"},
+  {"id": "e8", "at": "2026-12-09T21:00:00Z", "type": "task_added", "who": "gleb", "ref": "t3"},
+  {"id": "e9", "at": "2026-12-09T21:05:00Z", "type": "task_added", "who": "agent", "ref": "t4"}
+ ],
+ "presence": {
+  "gleb": {"zone": "table", "doing": {"tr": "Ofis sahnesini kuruyor", "en": "Building the office scene"}},
+  "sude": {"zone": "table", "doing": {"tr": "Karakterleri kontrol ediyor", "en": "Reviewing the characters"}}
+ }
+}

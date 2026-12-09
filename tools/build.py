@@ -13,7 +13,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-import pixelscene  # noqa: E402
+import office  # noqa: E402
 
 LAUNCH_UTC = "Date.UTC(2026, 11, 31, 21, 0, 0)"  # 1 Jan 2027 00:00, Istanbul
 
@@ -103,14 +103,15 @@ def social(t):
     return "".join(out)
 
 
-def page(lang, css_url, js_url, img):
+def page(lang, css_url, js_url, office_url, data):
     t = T[lang]
     p = t["prefix"]
     h1 = "".join(f"<em>{esc(x)}</em>" if em else esc(x) for x, em in t["h1"])
     chat = CHAT[lang]
-    desktop = pixelscene.svg("d", lang, pixelscene.DESKTOP, p + img["d"])
-    mobile = pixelscene.svg("m", lang, pixelscene.MOBILE, p + img["m"])
-    cfg = json.dumps({"units": t["units"], "timer": t["timer"], "chat": CHAT}, ensure_ascii=False).replace("</", "<\\/")
+    desktop = office.svg("d", lang)
+    mobile = office.svg("m", lang)
+    cfg = json.dumps({"units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
+                      "layouts": office.LAYOUTS, "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{t['html_lang']}">
 <head>
@@ -122,8 +123,6 @@ def page(lang, css_url, js_url, img):
 <link rel="alternate" hreflang="tr" href="{p}./">
 <link rel="alternate" hreflang="en" href="{p}en/">
 <link rel="preload" href="{p}assets/fonts/pixelify-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{p}{img['d']}" as="image" media="(min-width: 700px)">
-<link rel="preload" href="{p}{img['m']}" as="image" media="(max-width: 699.98px)">
 <link rel="stylesheet" href="{p}{css_url}">
 </head>
 <body>
@@ -144,6 +143,7 @@ def page(lang, css_url, js_url, img):
   <figure class="stage">
     {desktop}
     {mobile}
+    {office.feed(lang, data)}
     <figcaption class="sr-only"><span role="timer" aria-live="off" data-timer-text>{esc(t['timer'])}</span></figcaption>
   </figure>
   <div class="follow">
@@ -173,6 +173,7 @@ def page(lang, css_url, js_url, img):
 </dialog>
 <script>window.__YE=Object.assign({{launch:{LAUNCH_UTC}}},{cfg});</script>
 <script src="{p}{js_url}" defer></script>
+<script src="{p}{office_url}" defer></script>
 </body>
 </html>
 """
@@ -181,12 +182,11 @@ def page(lang, css_url, js_url, img):
 def main():
     css_url = stamp("assets/site.css")
     js_url = stamp("assets/site.js")
-    pixelscene.render_png(pixelscene.DESKTOP, ROOT / "assets/scene-desktop.png")
-    pixelscene.render_png(pixelscene.MOBILE, ROOT / "assets/scene-mobile.png")
-    img = {"d": stamp("assets/scene-desktop.png"), "m": stamp("assets/scene-mobile.png")}
-    (ROOT / "index.html").write_text(page("tr", css_url, js_url, img), encoding="utf-8")
+    office_url = stamp("assets/office.js")
+    data = office.load()
+    (ROOT / "index.html").write_text(page("tr", css_url, js_url, office_url, data), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)
-    (ROOT / "en" / "index.html").write_text(page("en", css_url, js_url, img), encoding="utf-8")
+    (ROOT / "en" / "index.html").write_text(page("en", css_url, js_url, office_url, data), encoding="utf-8")
     print("built", css_url, js_url)
 
 
