@@ -1,0 +1,8 @@
+id,section,master_size,export_sizes,format,focal_point,file_path,prompt_ref,reference_ids,model_settings_seed,rights_status,approval_status
+CS-A,Character sheet Ника,4096x2304,,PNG,,,BRIEF.md#13,,,,not_started
+CS-B,Character sheet Тим,4096x2304,,PNG,,,BRIEF.md#13,,,,not_started
+CS-C,Character sheet Искра,2048x2048,,PNG,,,BRIEF.md#13,,,,not_started
+ENV-1,Environment sheet,4096x2304,,PNG,,,BRIEF.md#13,,,,not_started
+S1-D,Hero desktop,3840x2160,2880x1620,AVIF/WebP,"64%,58%",,BRIEF.md#13,CS-A;CS-B;CS-C;ENV-1,,,first_for_approval
+S1-M,Hero mobile,1440x2560,1080x1920,AVIF/WebP,"50%,30%",,BRIEF.md#13,S1-D,,,first_for_approval
+S1-L,Hero loop,,1920x1080;1080x1920 6s,WebM/MP4,,,BRIEF.md#5.2,S1-D;S1-M,,,blocked_by_S1
