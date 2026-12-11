@@ -190,9 +190,24 @@
     R(x, '#00000055', t.x0 + 3, t.bottom, w - 6, 3);
     B(x, '#8a6048', t.x0, t.top, w, t.surf); R(x, '#a8795a', t.x0 + 1, t.top + 1, w - 2, 1);
     R(x, '#e30a17', t.x0, t.top + t.surf, w, 1);
-    B(x, '#151112', t.x0 + 2, t.top + t.surf + 1, w - 4, t.bottom - t.top - t.surf - 1);
-    const d = t.display; B(x, '#080707', d.x - 2, d.y - 2, d.w + 4, d.h + 4, '#e30a17');
-    for (let yy = d.y + 1; yy < d.y + d.h; yy += 3) R(x, '#110d0c', d.x, yy, d.w, 1);
+    B(x, '#2a1f19', t.x0 + 2, t.top + t.surf + 1, w - 4, t.bottom - t.top - t.surf - 5);
+    for (let xx = t.x0 + 14; xx < t.x1 - 8; xx += 24) R(x, '#231a15', xx, t.top + t.surf + 2, 1, t.bottom - t.top - t.surf - 7);
+    // legs under the modesty panel, a brass name plate
+    R(x, '#3e2a20', t.x0 + 3, t.bottom - 4, 4, 4); R(x, '#3e2a20', t.x1 - 7, t.bottom - 4, 4, 4);
+    const pl = t.plate; B(x, '#c49a58', pl.x, pl.y, pl.w, pl.h, '#5a4128'); R(x, '#e0bd7a', pl.x + 1, pl.y + 1, pl.w - 2, 1);
+    // flip clock standing on the desk: the countdown
+    const ck = t.clock;
+    R(x, '#00000055', ck.x + 2, ck.y + ck.h, ck.w - 2, 1);
+    B(x, '#2a2522', ck.x, ck.y, ck.w, ck.h); R(x, '#3a3330', ck.x + 1, ck.y + 1, ck.w - 2, 1);
+    R(x, OUT, ck.x + 3, ck.y + ck.h, 3, 1); R(x, OUT, ck.x + ck.w - 6, ck.y + ck.h, 3, 1);
+    R(x, '#e30a17', ck.x + ck.w - 4, ck.y + 1, 2, 1);
+    for (let i = 0; i < 4; i++) {
+      const cx = ck.x + 2 + i * (ck.card + ck.gap), cy = ck.y + 2, half = Math.floor(ck.ch / 2);
+      B(x, '#1d1819', cx, cy, ck.card, ck.ch);
+      R(x, '#151112', cx + 1, cy + half, ck.card - 2, ck.ch - half - 1);
+      R(x, '#060505', cx, cy + half, ck.card, 1);
+      R(x, '#5a5048', cx - 1, cy + half - 1, 1, 3); R(x, '#5a5048', cx + ck.card, cy + half - 1, 1, 3);
+    }
     for (const p of L.props) drawProp(x, p, t.top);
     for (const p of L.plants) drawPlant(x, p.x, p.y);
     return c;

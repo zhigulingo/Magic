@@ -33,10 +33,10 @@ STATUSES = ("todo", "doing", "done")
 KINDS = ("brief", "research", "script", "design", "other")
 MAX_EVENTS = 200
 
-# Native-pixel layouts. d: >=700px wide (cross-section 256x146), m: phones (168x196).
+# Native-pixel layouts. d: >=700px wide (cross-section 256x128), m: phones (168x168).
 LAYOUTS = {
     "d": dict(
-        W=256, H=146, ceil=8, wall=92, feet=100,
+        W=256, H=128, ceil=8, wall=92, feet=100,
         zones=dict(
             lounge=dict(x=3, y=62, w=30, h=30, stand=18),
             plan=dict(x=37, y=16, w=56, h=60, stand=64),
@@ -45,31 +45,34 @@ LAYOUTS = {
             archive=dict(x=217, y=16, w=36, h=76, stand=228),
         ),
         neon=dict(x=116, y=61), poster=dict(x=165, y=57, w=14, h=20),
-        plants=[dict(x=44, y=140), dict(x=204, y=140)],
+        plants=[dict(x=30, y=126), dict(x=220, y=126)],
         dock=dict(x=150, y=62),
-        table=dict(x0=68, x1=188, top=96, surf=8, bottom=141, display=dict(x=80, y=109, w=96, h=28)),
-        seats=dict(gleb=106, sude=150),
-        props=[["notebook", 71, "#c0392b"], ["bottle", 81], ["laptop", 87], ["mug", 114, "#e9dcc2"],
-               ["books", 120], ["magazines", 132], ["laptop", 157], ["mug", 174, "#e30a17"], ["bottle", 181]],
-        fs=dict(digits=17, unit=3.8, label=4.2, tag=4, bubble=4),
+        table=dict(x0=46, x1=210, top=96, surf=8, bottom=124,
+                   clock=dict(x=93, y=76, w=70, h=24, card=15, gap=2, ch=14),
+                   plate=dict(x=106, y=110, w=44, h=8)),
+        seats=dict(gleb=84, sude=172),
+        props=[["books", 48], ["laptop", 62], ["notebook", 96, "#c0392b"], ["papers", 109], ["magazines", 139],
+               ["notebook", 151, "#2b6e8a"], ["laptop", 181], ["mug", 199, "#e30a17"], ["bottle", 205]],
+        fs=dict(digits=11, unit=3.1, label=4.2, tag=4, bubble=4, plate=3.8),
     ),
     "m": dict(
-        W=168, H=196, ceil=6, wall=128, feet=136,
+        W=168, H=168, ceil=6, wall=128, feet=136,
         zones=dict(
             plan=dict(x=4, y=13, w=78, h=52, stand=43),
             archive=dict(x=88, y=13, w=76, h=52, stand=126),
             window=dict(x=4, y=72, w=50, h=38, stand=30),
             roadmap=dict(x=62, y=76, w=102, h=26, stand=113),
-            lounge=dict(x=70, y=106, w=40, h=22, stand=88),
+            lounge=dict(x=142, y=106, w=22, h=22, stand=150),
         ),
         neon=None, poster=None, plants=[],
-        dock=dict(x=150, y=112),
-        table=dict(x0=4, x1=164, top=132, surf=8, bottom=193, display=dict(x=12, y=147, w=144, h=40)),
-        seats=dict(gleb=56, sude=112),
-        props=[["notebook", 6, "#c0392b"], ["bottle", 17], ["laptop", 33], ["mug", 65, "#e9dcc2"],
-               ["books", 71], ["magazines", 84], ["laptop", 121], ["bottle", 139],
-               ["notebook", 145, "#2b6e8a"], ["plant", 157]],
-        fs=dict(digits=22, unit=4.8, label=5.2, tag=5, bubble=5),
+        dock=dict(x=58, y=68),
+        table=dict(x0=4, x1=164, top=132, surf=8, bottom=162,
+                   clock=dict(x=45, y=108, w=78, h=28, card=17, gap=2, ch=17),
+                   plate=dict(x=56, y=146, w=56, h=9)),
+        seats=dict(gleb=34, sude=134),
+        props=[["laptop", 11], ["bottle", 41], ["notebook", 50, "#c0392b"], ["magazines", 104],
+               ["mug", 124, "#e30a17"], ["laptop", 144]],
+        fs=dict(digits=13, unit=3.5, label=5.2, tag=5, bubble=5, plate=4.6),
     ),
 }
 
@@ -89,6 +92,7 @@ EVENT_TEXT = {
                doc_added="added a doc to the archive: {t}", milestone_added="added to the roadmap: {t}",
                milestone_done="completed a milestone: {t}", note="{t}"),
 }
+PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
 FEED_HEAD = {"tr": ("OFİSTE ŞİMDİ", "Ofis henüz boş."), "en": ("IN THE OFFICE NOW", "The office is still empty.")}
 
 
@@ -152,17 +156,22 @@ def event_line(d, ev, lang):
 def svg(sid, lang):
     L = LAYOUTS[sid]
     W, H, fs = L["W"], L["H"], L["fs"]
-    d = L["table"]["display"]
+    c = L["table"]["clock"]
     out = [f'<svg class="office-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{sid}-t"><title id="{sid}-t">{html.escape(TITLES[lang])}</title>']
-    cy = d["y"] + d["h"] * .62
+    # the countdown lives on the flip clock standing on the shared desk
+    top = c["y"] + 2
+    cy = top + c["ch"] * .5 + fs["digits"] * .36
     for i in range(4):
-        cx = d["x"] + d["w"] * (i + .5) / 4
+        x0 = c["x"] + 2 + i * (c["card"] + c["gap"])
+        cx = x0 + c["card"] / 2
         out.append(f'<text class="cd-num" data-cd="{i}" x="{cx:.1f}" y="{cy:.1f}" font-size="{fs["digits"]}" text-anchor="middle">--</text>')
-        out.append(f'<text class="cd-label" x="{cx:.1f}" y="{d["y"] + d["h"] - 2.2:.1f}" font-size="{fs["unit"]}" text-anchor="middle">{UNITS[lang][i]}</text>')
+        out.append(f'<text class="cd-label" x="{cx:.1f}" y="{c["y"] + c["h"] - 2.2:.1f}" font-size="{fs["unit"]}" text-anchor="middle">{UNITS[lang][i]}</text>')
         if i < 3:
-            sx = d["x"] + d["w"] * (i + 1) / 4
-            for yy in (cy - fs["digits"] * .5, cy - fs["digits"] * .2):
-                out.append(f'<rect class="cd-colon" x="{sx - 1:.1f}" y="{yy:.1f}" width="2" height="2" fill="#e30a17"/>')
+            sx = x0 + c["card"] + c["gap"] / 2
+            for yy in (top + c["ch"] * .32, top + c["ch"] * .62):
+                out.append(f'<rect class="cd-colon" x="{sx - .6:.1f}" y="{yy:.1f}" width="1.2" height="1.2" fill="#e30a17"/>')
+    pl = L["table"]["plate"]
+    out.append(f'<text class="plate-name" x="{pl["x"] + pl["w"] / 2:.1f}" y="{pl["y"] + pl["h"] / 2 + fs["plate"] * .36:.1f}" font-size="{fs["plate"]}" text-anchor="middle">{PLATE[lang]}</text>')
     for z, label in ZONE_LABELS[lang].items():
         zz = L["zones"][z]
         out.append(f'<text class="zone-label" x="{zz["x"] + 1}" y="{zz["y"] - 1.6}" font-size="{fs["label"]}">{label} <tspan data-count="{z}"></tspan></text>')

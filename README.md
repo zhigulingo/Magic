@@ -13,7 +13,7 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 
 ## The office
 
-A cross-section of the team office at night. The shared open-space desk is in the middle (laptops, diaries, magazines, books, mugs, water bottles) with the countdown on its front panel. Around it are the parts of the office that fill up with the project: the **plan** board (a sticky note per task, in todo / doing / done), the **archive** shelf (a binder per doc, coloured by kind), the **roadmap** (a flag per milestone up to the launch star), a tea corner, and a window onto the Bosphorus. Hovering a note, binder or flag shows its title. The feed under the scene lists the latest events.
+A cross-section of the team office at night. The shared open-space desk is in the middle (laptops, diaries, magazines, books, mugs, water bottles); the countdown is a flip clock standing on it between Gleb and Sude, and the desk front carries a brass team plate. Around it are the parts of the office that fill up with the project: the **plan** board (a sticky note per task, in todo / doing / done), the **archive** shelf (a binder per doc, coloured by kind), the **roadmap** (a flag per milestone up to the launch star), a tea corner, and a window onto the Bosphorus. Hovering a note, binder or flag shows its title. The feed under the scene lists the latest events.
 
 Gleb and Sude sit at the desk, get up for tea, the plan or the shelf, and say what they are doing. When a new event arrives, its owner walks to the zone and the note/binder/flag appears when they get there. Events by the agent are played by a small drone. With reduced motion the characters move without walking animation.
 
