@@ -181,19 +181,34 @@ for y in range(0, 60):
     for yy, cc in sky:
         if y >= yy: c = cc
     rect(0, y, DOOR - 1, y, c, tgt=EL)
-for (cy, x0, x1, c) in ((8, 0, 70, '#4a5268'), (15, 20, 95, '#56607a'), (24, 0, 60, '#626c84'), (33, 40, 95, '#868ea2')):
-    rect(x0, cy, x1, cy + 1, c, tgt=EL); rect(x0 + 6, cy - 1, x1 - 10, cy - 1, c, tgt=EL)
-for x in range(0, DOOR):                                       # Sinai mountains
-    top = 40 + int(5 * abs(((x * 5) % 37) - 18) / 18) - int(7 * max(0, 1 - abs(x - 24) / 26)) + int(7 * max(0, (x - 60) / 36))
-    rect(x, top, x, 54, '#6e4a4a', tgt=EL); px([(x, top)], '#8a5e58', tgt=EL)
+for (cx, cy, w, c, hi) in ((26, 9, 44, '#454d62', '#6a7488'), (70, 16, 40, '#505a72', '#7a849a'), (20, 26, 34, '#5c667e', '#8a92a6'), (66, 33, 36, '#7a8296', '#a8aebc')):
+    for (dx, dy, rx, ry) in ((-w // 3, 1, w // 4, 3), (0, -1, w // 3, 4), (w // 3, 1, w // 4, 3)):
+        part(lambda d, a=(cx + dx - rx, cy + dy - ry, cx + dx + rx, cy + dy + ry): d.ellipse(a), c, line=False, shade=False, tgt=EL)
+    rect(cx - w // 2 + 3, cy + 3, cx + w // 2 - 3, cy + 3, hi, tgt=EL)
+def ridge(x, peaks):
+    return min(54, min(base - int(h * max(0, 1 - abs(x - px_) / w)) for (px_, base, h, w) in peaks))
+FAR = [(10, 49, 6, 14), (40, 49, 7, 16), (78, 49, 6, 18)]
+NEAR = [(22, 54, 13, 20), (52, 54, 7, 14), (74, 54, 10, 18), (92, 54, 6, 10)]
+for x in range(0, DOOR):                                       # far range, hazy purple
+    top = ridge(x, FAR) + (x * 7) % 3 // 2
+    rect(x, top, x, 54, '#8a7486', tgt=EL)
+for x in range(0, DOOR):                                       # Sinai mountains, reddish-brown, lit from the left
+    top = ridge(x, NEAR) + ((x * 5) % 4 == 0)
+    if top >= 54: continue
+    lit = ridge(x + 1, NEAR) >= ridge(x - 1, NEAR)             # left-facing slope catches the light
+    rect(x, top, x, 54, '#7a5050' if lit else '#583840', tgt=EL)
+    px([(x, top)], '#a8705e' if lit else '#6a4448', tgt=EL)
+    if x % 4 == 0: px([(x, top + 3)], '#5a3a3e', tgt=EL)
 rect(0, 53, DOOR - 1, 56, '#4e6e86', tgt=EL)                   # Gulf of Aqaba
-for x in range(2, DOOR, 5): px([(x, 54)], '#8ab0c8', tgt=EL)
+for x in range(2, DOOR, 4): px([(x, 54 + (x // 4) % 2)], R.choice(['#8ab0c8', '#b0d0e0', '#6a90a8']), tgt=EL)
 rect(0, 57, DOOR - 1, 70, '#d8d2c4', tgt=EL)                   # town
 for _ in range(22):
     x, y, w, h = R.randrange(0, DOOR - 6), R.randrange(57, 68), R.randint(5, 10), R.randint(3, 5)
     rect(x, y, min(DOOR - 1, x + w), y + h, R.choice(['#f2efe8', '#e6e0d4', '#ece6da']), tgt=EL)
     rect(min(DOOR - 1, x + w), y, min(DOOR - 1, x + w), y + h, '#b8b0a0', tgt=EL)
-    if R.random() < .5: px([(x + 2, y + 2)], '#6a6a72', tgt=EL)
+    for wx in range(x + 1, min(DOOR - 2, x + w - 1), 3): px([(wx, y + 2)], R.choice(['#6a6a72', '#4a5a6a', '#8a7a5a']), tgt=EL)
+    if R.random() < .5: rect(x + 1, y - 2, x + 3, y - 1, '#9aa0a8', tgt=EL)                          # rooftop water tank
+    elif R.random() < .4: px([(x + w - 2, y - 1), (x + w - 3, y - 2)], '#c9ccd2', tgt=EL)              # satellite dish
 part(lambda d: d.chord((12, 50, 26, 64), 180, 360), '#e0b640', line=False, shade=False, tgt=EL)    # gold dome
 rect(12, 57, 26, 62, '#ece6da', tgt=EL)
 rect(72, 40, 74, 60, '#f4f2ee', tgt=EL); px([(73, 38), (73, 39)], '#f4f2ee', tgt=EL); rect(71, 45, 75, 46, '#d8d2c4', tgt=EL)   # white minaret
@@ -225,6 +240,8 @@ for (x0, flip) in ((2, 1), (50, -1)):
     part(lambda d, x0=x0: d.polygon([(x0, 100), (x0 + 2, 100), (x0 + 10, 122), (x0 + 8, 122)]), WOOD, tgt=EL)
     part(lambda d, x0=x0: d.polygon([(x0 + 8, 100), (x0 + 10, 100), (x0 + 2, 122), (x0, 122)]), WOOD, tgt=EL)
 box(34, 91, 37, 98, '#e88a20', tgt=EL); rect(34, 89, 36, 90, '#f4f4f4', tgt=EL)
+for (x0, x1, y) in ((12, 46, 123), (0, 14, 123), (48, 62, 123)):
+    rect(x0, y, x1, y + 1, '#b4aea2', tgt=EL)
 # palm fronds hanging in from the top-left corner (depth)
 for (x, y) in ((0, 0), (6, 4), (12, 2), (2, 9), (18, 6), (9, 12)):
     part(lambda d, x=x, y=y: d.ellipse((x - 4, y - 2, x + 8, y + 4)), '#2f5a30', line=False, shade=False, tgt=EL)
@@ -263,6 +280,7 @@ box(60, 141, 74, 149, '#f2a6b8'); box(64, 142, 70, 147, '#f8f8fa')              
 part(lambda d: d.polygon([(78, 124), (96, 124), (98, 140), (80, 140)]), '#2a2a30')                     # iPad on its keyboard
 box(78, 140, 99, 143, '#2a2a30')
 box(100, 126, 120, 140, '#1c1c22'); box(98, 140, 122, 143, '#2a2a30'); px([(109, 132), (110, 132)], '#c9ccd2')   # black MacBook
+rect(113, 129, 118, 132, '#e30a17'); px([(114, 130), (116, 130), (115, 131)], '#fff3dc')                      # ERRRKEEEK! sticker
 part(lambda d: d.polygon([(38, 155), (52, 153), (56, 158), (40, 160)]), '#1a1a20')                    # XR glasses + cable
 eline([(56, 157), (66, 160), (76, 156)], '#1a1a20', front); P = front.load()
 box(62, 151, 67, 156, '#f4f4f6')                                                                       # charger
@@ -286,6 +304,11 @@ part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 
 rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
 part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
 box(266, 146, 273, 155, '#e9e2d6'); px([(274, 149), (274, 150)], '#1a1016')
+rect(204, 128, 208, 132, '#ffe066'); rect(205, 130, 207, 130, '#8a7a40')                                      # 'Önce MVP' sticky note
+part(lambda d: d.polygon([(240, 124), (254, 124), (256, 140), (242, 140)]), '#2a2a30')                        # iPad on a stand
+box(244, 140, 256, 143, '#3a3a44'); rect(258, 128, 258, 141, '#f4f4f6'); px([(258, 127)], '#9a9aa8')           # stylus
+box(258, 130, 264, 142, '#1a1a20'); box(257, 142, 265, 144, '#3a3a44')                                        # phone on a stand
+box(146, 167, 174, 171, '#e30a17'); [px([(x, 169)], '#fff3dc') for x in range(149, 172, 3)]                     # Girco partner plaque
 # flip clock on the cut
 CX0, CY0, CX1, CY1 = 126, 108, 192, 142
 box(CX0, CY0, CX1, CY1, '#2a2522'); rect(CX0 + 1, CY0 + 1, CX1 - 1, CY0 + 1, '#4a423c')
@@ -461,6 +484,14 @@ for y in range(126, 139):                                                    # i
     for x in range(81, 96):
         if (x - 81) % 4 != 3 and (y - 126) % 4 != 3: px([(x, y)], R.choice(['#e8a0b0', '#7a9ad8', '#f0d080', '#5a5a6a', '#a0d0a0', '#d08060']), tgt=E2)
 rect(MID + 1, TF + 6, TX1 - 1, TF + 6, '#ff3a4a', tgt=E2)
+for y in range(126, 139):                                                    # Sude's iPad: a sketch in progress
+    for x in range(243, 254):
+        px([(x, y)], '#f4eef6', tgt=E2)
+for (x, y) in ((245, 129), (246, 130), (247, 130), (248, 131), (249, 131), (250, 132), (246, 134), (247, 135), (248, 135), (249, 134), (251, 136)):
+    px([(x, y)], R.choice(['#c0407a', '#7a44b0']), tgt=E2)
+for y in range(132, 141):                                                    # phone: Instagram gradient, 30K
+    for x in range(259, 264): px([(x, y)], ['#f8b04a', '#e8406a', '#b03ab0', '#6a44c8'][min(3, (y - 132) // 2)], tgt=E2)
+rect(260, 136, 262, 136, '#ffffff', tgt=E2)
 
 # ================= the two panels, cut by a comic gutter =================
 left = baseL.copy(); left.alpha_composite(emisL)
@@ -517,6 +548,11 @@ if '--site' in sys.argv:
             dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
             dict(id='badge', r=[175, 149, 189, 161], tr='Hackathon yaka kartı', en='Hackathon badge'),
             dict(id='duck', r=[251, 143, 264, 157], tr='Hata ayıklama ördeği', en='Debugging duck'),
+            dict(id='mvp', r=[203, 127, 209, 133], tr='"Önce MVP, sonra gerisi."', en='"MVP first, the rest later."'),
+            dict(id='ipad', r=[239, 123, 259, 144], tr='Sude\'nin iPad\'i · eskiz', en='Sude\'s iPad · a sketch'),
+            dict(id='phone', r=[256, 129, 266, 145], tr='Instagram · 30K+ takipçi', en='Instagram · 30K+ followers'),
+            dict(id='errrkeeek', r=[112, 128, 119, 133], tr='"ERRRKEEEK!"', en='"ERRRKEEEK!"'),
+            dict(id='partner', r=[145, 166, 175, 172], tr='Partner · Girişimciler Company', en='Partner · Girişimciler Company'),
             dict(id='pennant', r=[301, 43, 319, 57], tr='Sude\'nin üniversite flaması', en='Sude\'s university pennant'),
             dict(id='bunting', r=[174, 6, 258, 14], tr='Üniversite bayrakları', en='University bunting'),
             dict(id='coldbrew', r=[269, 81, 275, 98], tr='Cold brew', en='Cold brew'),

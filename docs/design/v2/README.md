@@ -22,6 +22,14 @@ A comic split-screen call. Gleb works from **Dahab** and Sude from **Istanbul**.
 
     The colours are placeholders (navy and white) until we know her university.
 
+Founder details from the first site:
+- Sude co-leads content and community. She has a creator setup: an iPad with a stylus and a sketch, and a phone on a stand showing Instagram with 30K+ followers. A note reading "Önce MVP" sits on her laptop.
+- Gleb's MacBook has an "ERRRKEEEK!" sticker.
+- The desk front carries a red "Partner · Girişimciler Company" plaque.
+- Gleb and Sude take turns saying their lines from the first site ("Merhaba kanka!", "Runway uzun, kahve bol.", …).
+
+The Dahab view has puffy clouds lit from below, two mountain ranges with light and shadow, a glinting sea and houses with windows, water tanks and satellite dishes. The terrace furniture casts shadows.
+
 On the site, comic caption boxes show the live local time in each city: `DAHAB 15:55` and `İSTANBUL 16:55`.
 
 Render: `python3 tools/art/office_v2.py` (this file) and `python3 tools/art/office_v2.py --site` (`assets/office-v2.webp` and `.json`).

@@ -89,17 +89,35 @@
     });
   }
 
-  /* Gleb and Sude say what they are doing, one at a time */
+  /* Gleb and Sude talk, one at a time: their lines from the first site, sometimes what they are doing */
+  const LINES = {
+    tr: {
+      gleb: ['Merhaba kanka!', 'Sağol kanka, çok sağol!', 'Kafa dengi çıktık valla!', 'ERRRKEEEK!', 'Kanka, bu iş tamam!', 'Kafa dengi ekip, kanka.', 'Sağol kanka, çay söylüyorum.', 'Ooo kanka, hoş geldin!'],
+      sude: ['Önce MVP, sonra gerisi.', 'Pivot mu? Hazırım.', 'Traction geliyor!', 'Runway uzun, kahve bol.', 'Ship it!', 'Product-market fit arıyoruz.', 'Growth için önce hikâye.', 'Bugün deploy, yarın büyüme!'],
+    },
+    en: {
+      gleb: ['Hello kanka!', 'Thanks kanka, thanks a lot!', 'We are kafa dengi, for real!', 'ERRRKEEEK!', 'Kanka, this one is done!', 'Kafa dengi team, kanka.', 'Sağol kanka, ordering us a tea.', 'Ooo kanka, welcome!'],
+      sude: ['MVP first, the rest later.', 'Pivot? I am ready.', 'Traction is coming!', 'Long runway, plenty of coffee.', 'Ship it!', 'We are hunting product-market fit.', 'For growth, story first.', 'Deploy today, growth tomorrow!'],
+    },
+  }[lang];
   let turn = 0;
+  const said = { gleb: -1, sude: -1 };
   function chatter() {
     const who = ['gleb', 'sude'][turn++ % 2];
     const doing = data.presence && data.presence[who] && data.presence[who].doing;
-    const b = root.querySelector(`[data-bubble="${who}"]`);
-    if (doing && b) {
-      b.hidden = false;
-      type(b.querySelector('span'), doing[lang] || doing.tr, () => setTimeout(() => { b.hidden = true; }, 3500));
+    let text;
+    if (doing && Math.random() < .3) text = doing[lang] || doing.tr;
+    else {
+      let i;
+      do { i = Math.floor(Math.random() * LINES[who].length); } while (i === said[who] && LINES[who].length > 1);
+      said[who] = i; text = LINES[who][i];
     }
-    setTimeout(chatter, 9000 + Math.random() * 6000);
+    const b = root.querySelector(`[data-bubble="${who}"]`);
+    if (b) {
+      b.hidden = false;
+      type(b.querySelector('span'), text, () => setTimeout(() => { b.hidden = true; }, 3500));
+    }
+    setTimeout(chatter, 8000 + Math.random() * 5000);
   }
 
   /* feed under the scene */
