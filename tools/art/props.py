@@ -245,9 +245,12 @@ def tactical_backpack():
         s.d.rounded_rectangle((x0, 10, x1, 62), 3, fill=hexc(NAVY) + (255,), outline=OUTL + (255,))
         s.line([(x0 + 1, 12), (x0 + 1, 60)], NAVY_HI)
     s.d.arc((22, 0, 34, 10), 180, 360, fill=hexc(NAVY) + (255,), width=2)
-    # orange side gusset (we see a sliver of the right side)
-    s.d.polygon([(47, 18), (53, 21), (53, 76), (47, 78)], fill=hexc(ORG) + (255,), outline=OUTL + (255,))
-    s.line([(49, 22), (49, 75)], ORG_SH); s.line([(52, 23), (52, 74)], ORG_SH)
+    # orange side gusset: slouchy and baggy, bulging out with soft folds
+    s.d.polygon([(46, 17), (51, 19), (55, 26), (56, 38), (55, 50), (56, 62), (54, 72), (50, 78), (46, 78)], fill=hexc(ORG) + (255,), outline=OUTL + (255,))
+    for (pts, c) in (([(48, 22), (52, 30), (53, 40)], ORG_SH), ([(48, 44), (53, 52), (54, 60)], ORG_SH), ([(48, 64), (52, 70), (51, 76)], ORG_SH),
+                     ([(49, 20), (53, 27)], '#ff9a5a'), ([(49, 41), (54, 47)], '#ff9a5a'), ([(49, 61), (54, 66)], '#ff9a5a')):
+        s.line(pts, c)
+    s.px([(55, 37), (55, 38), (55, 61), (55, 62)], ORG_SH)                                  # sag at the bulges
     # main body: yellow tarp with navy binding
     s.d.rounded_rectangle((8, 16, 48, 78), 4, fill=hexc(YEL) + (255,), outline=OUTL + (255,))
     # magenta block: horizontal top edge, diagonal cut to the lower right (yellow wedge stays bottom-right)

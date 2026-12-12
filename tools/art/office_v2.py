@@ -171,6 +171,11 @@ part(lambda d: d.ellipse((119, 43, 144, 48)), '#e30a17')
 part(lambda d: d.polygon([(143, 36), (153, 36), (151, 41), (145, 41)]), '#e0b33a'); box(147, 41, 149, 44, '#e0b33a'); box(144, 44, 152, 46, '#6a4a36')   # trophy
 box(116, 174, 150, 198, '#3a3a40'); rect(120, 178, 146, 194, '#2a2a30'); rect(118, 172, 148, 173, '#8a8a92')   # quartz heater (inside)
 
+# soft shadow under the desk where Gleb's bag stands
+part(lambda d: d.ellipse((58, 193, 92, 199)), '#b8b2a8', line=False, shade=False)
+for x in range(46, 116):
+    for y in range(173, 200):
+        if (x + y) % 2 == 0: px([(x, y)], '#cfc9be')
 # ---- greenery in the room ----
 LEAF, LEAF2, LEAFHI = '#3f9a4a', '#2c7a3c', '#7ac85e'
 # monstera in a white ceramic pot between the door and the wardrobe
@@ -432,7 +437,7 @@ light(133, 186, 56, (1.0, .45, .15), 1.0)                      # heater
 light(100, 116, 40, (.6, .7, 1.0), .35)
 light(159, 128, 34, (1.0, .35, .30), .3)
 LL = L
-def seam(y): return 170 - 16 * min(y, 112) / 112 if y <= 112 else 154
+def seam(y): return 170 - 16 * min(y, 112) / 112 if y <= 112 else 154 if y < 140 else 160   # under the desk the gutter lines up with the desk's split
 def apply(layer, pick):
     out = layer.load()
     for y in range(AH):
@@ -613,7 +618,10 @@ put(props.study_books(), 262, 71.6)
 put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
 put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
 put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
-put(props.tactical_backpack(), 41.6, 166, tint=(1.0, .84, .72))               # Gleb's custom roll-top backpack on the floor, warm sunset light                   # Sude's cosy book stack with a teacup
+bag = props.tactical_backpack().rotate(-8, resample=Image.NEAREST, expand=True)  # leaning a little to the right
+desk_snap = big.copy()
+put(bag, 60, 164.4, tint=(.74, .60, .54))                                         # under the desk, in its shadow
+big.paste(desk_snap.crop((34 * S, 166 * S, 161 * S, 173 * S)), (34 * S, 166 * S))  # the desk front stays in front of the bag                   # Sude's cosy book stack with a teacup
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
@@ -628,7 +636,7 @@ if '--site' in sys.argv:
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
-            dict(id='backpack', r=[41, 165, 65, 198], tr='Gleb\'in sipariş roll-top çantası · iki laptop için', en='Gleb\'s custom roll-top backpack · fits two laptops'),
+            dict(id='backpack', r=[60, 166, 88, 199], tr='Gleb\'in sipariş roll-top çantası · iki laptop için', en='Gleb\'s custom roll-top backpack · fits two laptops'),
             dict(id='terrace', r=[0, 103, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
             dict(id='lounge', r=[0, 76, 76, 102], tr='Bedevi oturma köşesi · sarı minderler', en='Bedouin lounge · yellow floor cushions'),
             dict(id='tea', r=[59, 91, 82, 106], tr='Bakır tepside çay', en='Tea on a brass tray'),
