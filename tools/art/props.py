@@ -38,50 +38,98 @@ class Sprite:
 
 
 def challenger():
-    """Red Dodge Challenger model in the 'Organic Salep with Protein' wrap, on a display base. 100x30, facing left."""
+    """Red Dodge Challenger (2015+ body) in the 'Organic Salep with Protein' wrap, on a display base. 100x30, facing left.
+
+    Proportions follow the real car (5.0 m long, 2.95 m wheelbase, 1.45 m tall): long flat hood,
+    tall slab sides with a shoulder crease, short black roof, high flat deck with a lip spoiler.
+    """
+    import math
     s = Sprite(100, 30)
-    s.poly([(4, 27), (96, 27), (94, 29), (6, 29)], '#2a2228')                     # display base
-    s.line([(6, 27), (94, 27)], '#5a4a52')
-    body = [(5, 23), (5, 17), (8, 15), (12, 14), (40, 12), (49, 6), (67, 6), (77, 11), (92, 12), (95, 14), (95, 20), (93, 23)]
-    s.poly(body, '#c8141e')
-    s.poly([(43, 12), (49, 6), (67, 6), (76, 11), (76, 12)], '#141318')           # black roof
-    # glossy red: shoulder highlight, darker sill
-    s.line([(9, 15), (40, 13)], '#ff5a5a'); s.line([(78, 12), (92, 13)], '#ff5a5a')
-    s.line([(7, 21), (93, 21)], '#8a0c12'); s.line([(7, 22), (93, 22)], '#5a080c')
-    # hood wrap: cream oval with the salep cup and cinnamon
-    s.poly([(12, 13), (34, 12), (36, 14), (14, 15)], '#f2e2c4', outline=False)
-    s.px([(22, 13), (23, 13), (24, 13)], '#7a3a1e'); s.px([(26, 13), (27, 13)], '#a0602a')
-    # side wrap: cream panel, portrait with curly hair and a cup, 'Salep' lettering, ribbon, leaves
-    s.poly([(45, 13), (86, 13), (88, 20), (47, 20)], '#f2e2c4', outline=False)
-    s.line([(45, 13), (86, 13)], '#d8c09a'); s.line([(47, 20), (88, 20)], '#c8a880')
-    s.ell((46, 13, 53, 20), '#5a3220', outline=False)                            # curly hair
-    for (x, y) in ((46, 14), (47, 13), (52, 14), (53, 16), (46, 18)): s.px([(x, y)], '#7a4a2a')
-    s.px([(49, 15), (50, 15), (49, 16), (50, 16), (49, 17), (50, 17)], '#e8b090')   # face
-    s.px([(52, 18), (53, 18), (52, 19)], '#f4f2ee')                                 # cup
-    for i, x in enumerate(range(57, 75, 3)):                                        # 'Salep' in script
-        s.px([(x, 15), (x + 1, 14 + (i % 2)), (x + 1, 16), (x + 2, 15)], '#6a2418')
-    s.line([(57, 18), (75, 18)], '#8a2a1e'); s.px([(62, 18), (68, 18)], '#f2e2c4')  # 'with Protein' ribbon
-    s.px([(78, 15), (79, 14), (80, 15), (79, 16)], '#4a8a3a'); s.px([(82, 16), (83, 15)], '#c89a5a')   # leaf, cinnamon
-    # windows: tinted glass with a reflection, B-pillar, mirror
-    s.poly([(44, 12), (50, 7), (66, 7), (74, 11)], '#26303e')
-    s.line([(52, 8), (48, 11)], '#6a7a92'); s.line([(56, 8), (52, 11)], '#4a5a72')
-    s.line([(60, 7), (60, 11)], '#0d0d12')
-    s.rect(42, 11, 44, 12, '#c8141e')
-    s.line([(44, 13), (44, 20)], '#8a0c12')
-    s.poly([(22, 12), (30, 11), (31, 13), (22, 14)], '#141318')                    # black hood scoop
-    # front: black grille, amber halo headlight, '34 SLP 34' plate; rear: tail-light bar
-    s.rect(4, 16, 6, 21, '#0a0a0e')
-    s.px([(5, 16), (6, 16), (4, 17)], '#ffb030'); s.px([(5, 17)], '#fff0c0')
-    s.rect(3, 19, 5, 20, '#f4f4f6'); s.px([(3, 19)], '#2a5ac8')
-    s.rect(94, 14, 95, 16, '#ff2a2a'); s.px([(95, 15)], '#ffb0a0')
-    # wheels: arches, tyres, black rims with dark spokes
-    for cx in (20, 79):
-        s.ell((cx - 7, 16, cx + 7, 30), '#0a0a0e', outline=False)
-        s.ell((cx - 6, 17, cx + 6, 29), '#121216')
-        s.ell((cx - 4, 19, cx + 4, 27), '#24242c', outline=False)
-        s.ell((cx - 2, 21, cx + 2, 25), '#3a3a44', outline=False)
-        for dx, dy in ((0, -3), (3, 0), (0, 3), (-3, 0)): s.px([(cx + dx, 23 + dy)], '#5a5a66')
-        s.px([(cx - 3, 20), (cx - 2, 19)], '#6a6a78')
+    P = s.P
+    GROUND, FX, RX, CY = 27, 20, 77, 20          # tyre contact line, front/rear axle x, wheel centre y
+    # display base + soft contact shadow
+    s.poly([(2, 27), (98, 27), (96, 29), (4, 29)], '#2a2228')
+    s.line([(4, 27), (96, 27)], '#5a4a52')
+    s.d.ellipse((8, 25, 92, 28), fill=(14, 10, 16, 255))
+    # ---- body silhouette (outline drawn last) ----
+    body = [(3, 22), (2, 19), (2, 13), (4, 11), (8, 10.5), (36, 9), (38, 9), (49, 3), (52, 1.5), (63, 1.5),
+            (67, 3), (79, 7.5), (95, 7.5), (97.5, 6.5), (98, 8), (98.5, 19), (97, 22.5), (4, 23)]
+    mask = Image.new('L', (100, 30), 0)
+    ImageDraw.Draw(mask).polygon(body, fill=255)
+    M = mask.load()
+    def band(y):                                 # vertical shading of the glossy red paint
+        if y <= 9: return '#f04a4e'              # top surfaces catching the studio light
+        if y == 10: return '#e02a32'
+        if y == 11: return '#ff8a86'             # shoulder crease highlight
+        if y <= 16: return '#c8141e'
+        if y <= 18: return '#a80f18'
+        if y <= 20: return '#860b12'
+        return '#4a070c'                         # rocker in shadow
+    for y in range(30):
+        for x in range(100):
+            if M[x, y]: P[x, y] = hexc(band(y)) + (255,)
+    # rear haunch: the crease kicks up over the rear wheel, lighter flank behind it
+    s.line([(64, 11), (80, 10), (97, 10)], '#ff8a86')
+    s.line([(66, 12), (96, 11)], '#e02a32')
+    # ---- 'Organic Salep with Protein' wrap: cream panel along the door and rear quarter ----
+    wrap = [(41, 12), (90, 11), (93, 13), (93, 18), (41, 19)]
+    s.poly(wrap, '#f2e2c4', outline=False)
+    s.line([(41, 18), (93, 18)], '#d8c09a'); s.line([(41, 19), (93, 19)], '#b89870')
+    s.line([(42, 12), (89, 11)], '#fff4dc')
+    s.ell((43, 12, 50, 19), '#5a3220', outline=False)                            # portrait: curly hair
+    for (x, y) in ((43, 13), (44, 12), (49, 13), (50, 15), (43, 17), (45, 18)): s.px([(x, y)], '#7a4a2a')
+    s.px([(46, 14), (47, 14), (46, 15), (47, 15), (46, 16), (47, 16)], '#e8b090')   # face
+    s.px([(49, 17), (50, 17), (49, 18)], '#f4f2ee')                                 # cup
+    for i, x in enumerate(range(53, 67, 3)):                                       # 'Salep' in script
+        s.px([(x, 14), (x + 1, 13 + (i % 2)), (x + 1, 15), (x + 2, 14)], '#6a2418')
+    s.line([(53, 17), (66, 17)], '#8a2a1e'); s.px([(57, 17), (62, 17)], '#f2e2c4')  # 'with Protein' ribbon
+    s.px([(88, 14), (89, 13), (90, 14), (89, 15)], '#4a8a3a'); s.px([(91, 15), (92, 14)], '#c89a5a')
+    # hood: cream wrap panel with the salep cup, raised power bulge with a black scoop
+    s.poly([(9, 10.5), (33, 9.2), (33, 10), (9, 11.5)], '#f2e2c4', outline=False)
+    s.px([(19, 10), (20, 10)], '#7a3a1e'); s.px([(22, 10)], '#a0602a')
+    s.line([(15, 9), (27, 8.5)], '#ff8a86')                                        # power-bulge ridge
+    s.line([(15, 10), (17, 10)], '#0a0a0e'); s.px([(15, 9)], '#0a0a0e')             # scoop opening
+    # ---- black roof, pillars and glass ----
+    s.poly([(37, 9), (49, 3), (52, 1.5), (63, 1.5), (67, 3), (79, 7.5), (76, 9), (40, 9.5)], '#141318', outline=False)
+    glass = [(41, 9), (50, 3.5), (63, 3), (66, 4), (75, 8.5)]
+    s.poly(glass, '#2a3446', outline=False)
+    s.line([(46, 7), (50, 4)], '#7a8aa6'); s.line([(50, 8), (53, 4)], '#4a5a76')   # reflections
+    s.line([(64, 3), (64, 8)], '#0d0d12')                                           # door frame / quarter glass split
+    s.line([(66, 5), (73, 8)], '#3a465e')
+    s.line([(38, 9), (79, 8)], '#0a0a0e')                                           # window belt trim
+    s.poly([(40, 8), (43, 7.5), (44, 9.5), (41, 10)], '#141318', outline=False)     # mirror
+    s.px([(41, 8)], '#4a4a56')
+    s.line([(48, 1.5), (64, 1.2)], '#3a3a46')                                       # roof sheen
+    # ---- panel lines, handle, markers ----
+    s.line([(38, 10), (38, 21)], '#5a080c')                                         # door front gap
+    s.line([(65, 10), (66, 21)], '#5a080c')                                         # door rear gap
+    s.rect(59, 12, 61, 12, '#2a0608'); s.px([(59, 11)], '#ffb0a8')                  # door handle
+    s.px([(5, 15), (6, 15)], '#ff9a1a')                                             # amber side marker
+    s.px([(95, 12), (96, 12)], '#ff2a2a')                                           # red side marker
+    # front: recessed black grille with the quad halo headlamps, splitter; rear: racetrack tail lamp, lip, exhaust
+    s.poly([(1, 12), (4, 12), (4, 17), (1, 17)], '#0a0a0e', outline=False)
+    s.px([(2, 13), (3, 14), (2, 15)], '#d8ecff'); s.px([(3, 13)], '#ffffff')
+    s.line([(1, 22), (12, 22.5)], '#0a0a0e'); s.px([(2, 20), (3, 20)], '#2a2a30')
+    s.rect(97, 9, 98, 11, '#ff2a2a'); s.px([(98, 10)], '#ffc0b0')
+    s.line([(93, 7), (97, 6)], '#0a0a0e')
+    s.rect(93, 22, 96, 22, '#c8ccd4'); s.px([(96, 22)], '#3a3a44')
+    # outline of the whole car
+    s.d.polygon(body, outline=OUTL + (255,))
+    # ---- wheels: deep arches, low-profile tyres, 5 split-spoke black rims, red Brembo calipers ----
+    for cx in (FX, RX):
+        s.d.ellipse((cx - 8, CY - 8, cx + 8, CY + 8), fill=(10, 6, 10, 255))      # wheel well
+        s.d.ellipse((cx - 7, CY - 7, cx + 7, GROUND), fill=hexc('#141216') + (255,), outline=OUTL + (255,))
+        s.d.ellipse((cx - 5, CY - 5, cx + 5, CY + 5), fill=hexc('#2a2a32') + (255,))
+        s.px([(cx - 3, CY - 4), (cx - 4, CY - 3)], '#c8141e'); s.px([(cx - 4, CY - 4)], '#ff4a4a')  # caliper
+        for k in range(5):
+            a = math.radians(-90 + 72 * k)
+            for r in (2, 3, 4):
+                s.px([(round(cx + r * math.cos(a)), round(CY + r * math.sin(a)))], '#6a6a78')
+        s.px([(cx, CY)], '#c8ccd4'); s.px([(cx - 4, CY - 1), (cx - 3, CY - 3)], '#8a8a98')   # hub, rim lip sheen
+        s.line([(cx - 6, CY + 4), (cx - 4, CY + 6)], '#2a2a32')                   # tyre sidewall sheen
+    # arch lips over the tyres (body colour)
+    for cx in (FX, RX):
+        s.d.arc((cx - 8, CY - 8, cx + 8, CY + 8), 190, 350, fill=hexc('#3a060a') + (255,))
     return s.img
 
 
