@@ -367,13 +367,7 @@ part(lambda d: d.polygon([(70, 160), (78, 155), (84, 157), (76, 162)]), '#c8e832
 box(88, 151, 97, 158, '#e30a17'); [px([(x, y)], '#a80a14') for x in (90, 93, 96) for y in (153, 156)]                  # Samsung SSD
 for i, c in enumerate(('#e0306a', '#ffd03a', '#2b6ed8', '#3f9a3a', '#c9ccd2')): rect(100 + i, 161 - i, 114 + i, 161 - i, c)   # glitter pens
 part(lambda d: d.ellipse((116, 151, 124, 159)), '#1a1a20'); px([(118, 154), (120, 154), (119, 156), (121, 155)], '#e30a17')  # Girco pin
-# Gleb's green tactical backpack with the I<3SG tag, on the floor by the desk
-part(lambda d: d.rounded_rectangle((44, 170, 66, 197), 4), '#5a663c')
-part(lambda d: d.rounded_rectangle((47, 166, 52, 176), 2), '#4a542f'); part(lambda d: d.rounded_rectangle((58, 166, 63, 176), 2), '#4a542f')   # straps
-rect(64, 172, 64, 195, '#8a7a5a')                                                                     # zipper
-rect(47, 186, 63, 186, '#4a542f'); px([(55, 188)], '#3a3a2a')
-box(49, 176, 57, 187, '#1e3a8a'); px([(51, 178), (53, 178), (54, 178), (52, 180), (53, 180), (51, 183), (52, 183), (54, 183), (55, 183), (51, 184), (54, 185)], '#ffffff')   # I<3SG tag
-rect(52, 173, 53, 175, '#c9ccd2')
+# Gleb's green tactical backpack: hi-res sprite (props.tactical_backpack), composited after the bloom
 # Sude's desk (Istanbul)
 box(196, 126, 216, 140, '#a4a8b0'); box(194, 140, 218, 143, '#7a808a')
 px([(200, 129), (201, 129), (200, 130), (201, 130)], '#e30a17'); px([(210, 132), (211, 132), (211, 133)], '#ffd03a')
@@ -618,7 +612,8 @@ put(props.redbull_trophy(), 308, 70)
 put(props.study_books(), 262, 71.6)
 put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
 put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
-put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))                   # Sude's cosy book stack with a teacup
+put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
+put(props.tactical_backpack(), 41.6, 166, tint=(1.0, .84, .72))               # Gleb's tactical backpack on the floor, warm sunset light                   # Sude's cosy book stack with a teacup
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
@@ -633,7 +628,7 @@ if '--site' in sys.argv:
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
-            dict(id='backpack', r=[43, 165, 67, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
+            dict(id='backpack', r=[41, 165, 65, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
             dict(id='terrace', r=[0, 103, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
             dict(id='lounge', r=[0, 76, 76, 102], tr='Bedevi oturma köşesi · sarı minderler', en='Bedouin lounge · yellow floor cushions'),
             dict(id='tea', r=[59, 91, 82, 106], tr='Bakır tepside çay', en='Tea on a brass tray'),

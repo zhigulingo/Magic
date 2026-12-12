@@ -231,6 +231,54 @@ def challenger_card():
 
 
 
+def tactical_backpack():
+    """Gleb's olive-green tactical backpack with the I<3SG velcro patch, standing on the floor. 56x80, lit from the left."""
+    s = Sprite(56, 80)
+    OL, OL_HI, OL_SH, OL_DK = '#66773e', '#8a9c56', '#4e5c2e', '#36401f'
+    WEB, BLK = '#56652f', '#1a1a1c'
+    # shoulder straps peeking out at the sides, grab handle on top
+    for (x0, x1) in ((2, 8), (48, 54)):
+        s.d.rounded_rectangle((x0, 14, x1, 70), 3, fill=hexc(OL_DK) + (255,), outline=OUTL + (255,))
+    s.d.arc((19, 1, 37, 15), 180, 360, fill=OUTL + (255,), width=4)
+    s.d.arc((20, 2, 36, 14), 180, 360, fill=hexc(OL_SH) + (255,), width=2)
+    # main body: rounded top, flat base
+    s.d.rounded_rectangle((6, 7, 50, 78), 9, fill=hexc(OL) + (255,), outline=OUTL + (255,))
+    s.rect(8, 12, 10, 72, OL_HI); s.rect(46, 12, 48, 74, OL_SH)                 # left lit edge, right shade
+    s.line([(12, 8), (44, 8)], OL_HI)
+    s.d.rectangle((7, 72, 49, 77), fill=hexc(OL_DK) + (255,))                   # reinforced base
+    s.line([(7, 72), (49, 72)], '#141014')
+    # main zipper arcing over the top, with pulls
+    s.d.arc((10, 9, 46, 40), 200, 340, fill=hexc('#2a2a2a') + (255,), width=1)
+    s.px([(14, 16), (42, 16)], '#c9ccd2'); s.rect(13, 17, 14, 21, BLK); s.rect(42, 17, 43, 21, BLK)
+    # upper admin pocket with the velcro I<3SG patch
+    s.d.rounded_rectangle((13, 19, 43, 38), 3, fill=hexc(OL) + (255,), outline=OUTL + (255,))
+    s.line([(14, 20), (42, 20)], OL_HI); s.line([(14, 37), (42, 37)], OL_SH)
+    s.d.rectangle((16, 23, 40, 34), fill=hexc('#5a6838') + (255,))           # velcro field
+    s.d.rectangle((18, 24, 38, 33), fill=hexc('#1e3a8a') + (255,), outline=hexc('#f4f2ee') + (255,))   # navy patch, white border
+    s.rect(21, 26, 21, 31, '#ffffff')                                        # I
+    s.px([(24, 27), (25, 26), (26, 27), (27, 26), (28, 27), (24, 28), (28, 28), (25, 29), (27, 29), (26, 30)], '#ff3a4a')   # heart
+    s.px([(25, 27), (26, 28), (27, 27), (25, 28), (27, 28), (26, 29)], '#ff3a4a')
+    for (x, y) in ((30, 26), (31, 26), (32, 26), (30, 27), (30, 28), (31, 28), (32, 28), (32, 29), (30, 30), (31, 30), (32, 30)): s.px([(x, y)], '#ffffff')   # S
+    for (x, y) in ((35, 26), (36, 26), (37, 26), (34, 27), (34, 28), (34, 29), (35, 30), (36, 30), (37, 30), (37, 29), (37, 28), (36, 28)): s.px([(x, y)], '#ffffff')   # G
+    # lower front pocket covered in MOLLE webbing
+    s.d.rounded_rectangle((11, 41, 45, 71), 4, fill=hexc(OL) + (255,), outline=OUTL + (255,))
+    s.line([(12, 42), (44, 42)], OL_HI); s.line([(44, 43), (44, 70)], OL_SH)
+    for y in (46, 52, 58, 64):
+        s.rect(12, y, 44, y + 2, WEB); s.line([(12, y), (44, y)], OL_HI); s.line([(12, y + 3), (44, y + 3)], OL_DK)
+        for x in range(15, 44, 6): s.rect(x, y, x, y + 2, OL_DK)                 # bar-tack stitches
+    s.d.arc((13, 40, 43, 50), 180, 360, fill=hexc('#2a2a2a') + (255,))         # pocket zipper
+    s.rect(27, 41, 28, 45, BLK)
+    # side compression straps with black side-release buckles
+    for y in (30, 58):
+        s.rect(5, y, 10, y + 2, WEB); s.rect(46, y, 51, y + 2, WEB)
+        s.rect(3, y - 1, 6, y + 3, BLK); s.rect(50, y - 1, 53, y + 3, BLK)
+        s.px([(4, y), (51, y)], '#4a4a50')
+    # a carabiner and a short paracord loop for character
+    s.d.ellipse((41, 46, 46, 54), outline=hexc('#c9ccd2') + (255,))
+    s.line([(9, 44), (9, 54)], '#d8c090'); s.px([(10, 54), (10, 55)], '#d8c090')
+    return s.img
+
+
 def hamster_face(s, cx, cy):
     """Tiny hamster face (7x5) for spine labels."""
     s.px([(cx - 3, cy - 2), (cx + 3, cy - 2)], '#f0a8b0')
