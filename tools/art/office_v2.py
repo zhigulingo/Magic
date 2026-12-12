@@ -613,7 +613,7 @@ put(props.study_books(), 262, 71.6)
 put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
 put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
 put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
-put(props.tactical_backpack(), 41.6, 166, tint=(1.0, .84, .72))               # Gleb's tactical backpack on the floor, warm sunset light                   # Sude's cosy book stack with a teacup
+put(props.tactical_backpack(), 41.6, 166, tint=(1.0, .84, .72))               # Gleb's custom roll-top backpack on the floor, warm sunset light                   # Sude's cosy book stack with a teacup
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
@@ -628,7 +628,7 @@ if '--site' in sys.argv:
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
-            dict(id='backpack', r=[41, 165, 65, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
+            dict(id='backpack', r=[41, 165, 65, 198], tr='Gleb\'in sipariş roll-top çantası · iki laptop için', en='Gleb\'s custom roll-top backpack · fits two laptops'),
             dict(id='terrace', r=[0, 103, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
             dict(id='lounge', r=[0, 76, 76, 102], tr='Bedevi oturma köşesi · sarı minderler', en='Bedouin lounge · yellow floor cushions'),
             dict(id='tea', r=[59, 91, 82, 106], tr='Bakır tepside çay', en='Tea on a brass tray'),
