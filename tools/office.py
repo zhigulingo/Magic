@@ -1,14 +1,14 @@
 """The project office: layouts, the live-text overlay, and the agent's update CLI.
 
-The page draws the office on a <canvas> (assets/office.js) from two inputs:
-  * LAYOUTS below: where every zone, seat and prop sits, in native pixels;
-  * data/office.json: what the project holds right now (tasks, docs,
-    milestones, events, who is doing what).
+The page shows the office scene v1 (assets/office-v1.webp, rendered by
+tools/art/office_v1.py --site) with live text on top, and reads
+data/office.json: what the project holds right now (tasks, docs, milestones,
+events, who is doing what).
 
 The agent (or a person) changes the office only through data/office.json,
-using this CLI, then commits it. Open pages re-read the file every 30 s and
-play the new events: Gleb, Sude or the agent's drone walks/flies to the zone
-and the new sticky note, binder or flag appears.
+using this CLI, then commits it. Open pages re-read the file every 30 s,
+update the zone counters and the feed, and pop a card over the zone for every
+new event.
 
     python3 tools/office.py task add "Başlık" "Title" --by sude [--status todo]
     python3 tools/office.py task move t3 done --by gleb
@@ -32,49 +32,6 @@ WHO = ("gleb", "sude", "agent")
 STATUSES = ("todo", "doing", "done")
 KINDS = ("brief", "research", "script", "design", "other")
 MAX_EVENTS = 200
-
-# Native-pixel layouts. d: >=700px wide (cross-section 256x128), m: phones (168x168).
-LAYOUTS = {
-    "d": dict(
-        W=256, H=128, ceil=8, wall=92, feet=100,
-        zones=dict(
-            lounge=dict(x=3, y=62, w=30, h=30, stand=18),
-            plan=dict(x=37, y=16, w=56, h=60, stand=64),
-            window=dict(x=101, y=15, w=44, h=38, stand=122),
-            roadmap=dict(x=152, y=20, w=58, h=30, stand=181),
-            archive=dict(x=217, y=16, w=36, h=76, stand=228),
-        ),
-        neon=dict(x=116, y=61), poster=dict(x=165, y=57, w=14, h=20),
-        plants=[dict(x=30, y=126), dict(x=220, y=126)],
-        dock=dict(x=150, y=62),
-        table=dict(x0=46, x1=210, top=96, surf=8, bottom=124,
-                   clock=dict(x=93, y=76, w=70, h=24, card=15, gap=2, ch=14),
-                   plate=dict(x=106, y=110, w=44, h=8)),
-        seats=dict(gleb=84, sude=172),
-        props=[["books", 48], ["laptop", 62], ["notebook", 96, "#c0392b"], ["papers", 109], ["magazines", 139],
-               ["notebook", 151, "#2b6e8a"], ["laptop", 181], ["mug", 199, "#e30a17"], ["bottle", 205]],
-        fs=dict(digits=11, unit=3.1, label=4.2, tag=4, bubble=4, plate=3.8),
-    ),
-    "m": dict(
-        W=168, H=168, ceil=6, wall=128, feet=136,
-        zones=dict(
-            plan=dict(x=4, y=13, w=78, h=52, stand=43),
-            archive=dict(x=88, y=13, w=76, h=52, stand=126),
-            window=dict(x=4, y=72, w=50, h=38, stand=30),
-            roadmap=dict(x=62, y=76, w=102, h=26, stand=113),
-            lounge=dict(x=142, y=106, w=22, h=22, stand=150),
-        ),
-        neon=None, poster=None, plants=[],
-        dock=dict(x=58, y=68),
-        table=dict(x0=4, x1=164, top=132, surf=8, bottom=162,
-                   clock=dict(x=45, y=108, w=78, h=28, card=17, gap=2, ch=17),
-                   plate=dict(x=56, y=146, w=56, h=9)),
-        seats=dict(gleb=34, sude=134),
-        props=[["laptop", 11], ["bottle", 41], ["notebook", 50, "#c0392b"], ["magazines", 104],
-               ["mug", 124, "#e30a17"], ["laptop", 144]],
-        fs=dict(digits=13, unit=3.5, label=5.2, tag=5, bubble=5, plate=4.6),
-    ),
-}
 
 UNITS = {"tr": ["GÜN", "SAAT", "DAKİKA", "SANİYE"], "en": ["DAYS", "HOURS", "MINUTES", "SECONDS"]}
 ZONE_LABELS = {"tr": dict(plan="PLAN", archive="ARŞİV", roadmap="YOL HARİTASI"),
@@ -153,39 +110,48 @@ def event_line(d, ev, lang):
 
 
 # --- markup -----------------------------------------------------------------
-def svg(sid, lang):
-    L = LAYOUTS[sid]
-    W, H, fs = L["W"], L["H"], L["fs"]
-    c = L["table"]["clock"]
-    out = [f'<svg class="office-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="{sid}-t"><title id="{sid}-t">{html.escape(TITLES[lang])}</title>']
-    # the countdown lives on the flip clock standing on the shared desk
-    top = c["y"] + 2
-    cy = top + c["ch"] * .5 + fs["digits"] * .36
-    for i in range(4):
-        x0 = c["x"] + 2 + i * (c["card"] + c["gap"])
-        cx = x0 + c["card"] / 2
-        out.append(f'<text class="cd-num" data-cd="{i}" x="{cx:.1f}" y="{cy:.1f}" font-size="{fs["digits"]}" text-anchor="middle">--</text>')
-        out.append(f'<text class="cd-label" x="{cx:.1f}" y="{c["y"] + c["h"] - 2.2:.1f}" font-size="{fs["unit"]}" text-anchor="middle">{UNITS[lang][i]}</text>')
+SCENE_META = ROOT / "assets" / "office-v1.json"
+
+
+def scene(lang, img_url):
+    """Office v1 on the page: the lit scene as one image, live text and motion on top.
+
+    The frame spans the whole 320x200 art; phones crop to the centre with CSS.
+    Every overlay is positioned in art pixels (--x, --y) inside the frame.
+    """
+    m = json.loads(SCENE_META.read_text(encoding="utf-8"))
+    W, H = m["size"]
+    o = [f'<svg class="v1-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="v1-t"><title id="v1-t">{html.escape(TITLES[lang])}</title>']
+    for i, (x0, y0, x1, y1) in enumerate(m["cards"]):
+        cx = (x0 + x1 + 1) / 2
+        o.append(f'<text class="cd-num" data-cd="{i}" x="{cx}" y="{y0 + 14.6}" font-size="10" text-anchor="middle">--</text>')
+        o.append(f'<text class="cd-label" x="{cx}" y="{m["clock"][3] - 1.6}" font-size="3.2" text-anchor="middle">{UNITS[lang][i]}</text>')
         if i < 3:
-            sx = x0 + c["card"] + c["gap"] / 2
-            for yy in (top + c["ch"] * .32, top + c["ch"] * .62):
-                out.append(f'<rect class="cd-colon" x="{sx - .6:.1f}" y="{yy:.1f}" width="1.2" height="1.2" fill="#e30a17"/>')
-    pl = L["table"]["plate"]
-    out.append(f'<text class="plate-name" x="{pl["x"] + pl["w"] / 2:.1f}" y="{pl["y"] + pl["h"] / 2 + fs["plate"] * .36:.1f}" font-size="{fs["plate"]}" text-anchor="middle">{PLATE[lang]}</text>')
-    for z, label in ZONE_LABELS[lang].items():
-        zz = L["zones"][z]
-        out.append(f'<text class="zone-label" x="{zz["x"] + 1}" y="{zz["y"] - 1.6}" font-size="{fs["label"]}">{label} <tspan data-count="{z}"></tspan></text>')
-    out.append('<g class="hits"></g>')
-    for who in ("gleb", "sude"):
-        out.append(f'<g class="tag" data-tag="{who}"><text font-size="{fs["tag"]}" text-anchor="middle">{NAMES[who]}</text></g>')
-    out.append(f'<g class="tag tag-bot" data-tag="agent"><text font-size="{fs["tag"] * .85:.2f}" text-anchor="middle">AI</text></g>')
-    for who in WHO:
-        out.append(f'<g class="bubble" data-bubble="{who}" visibility="hidden"><rect rx="1"/><path/><text font-size="{fs["bubble"]}"></text></g>')
-    for who in ("gleb", "sude"):
-        out.append(f'<rect class="ch ch-{who}" x="0" y="0" width="12" height="24" fill="none"/>')
-    out.append("</svg>")
-    return (f'<div class="office office-{sid}" data-layout="{sid}" style="aspect-ratio:{W}/{H}">'
-            f'<canvas class="office-cv" width="{W}" height="{H}" aria-hidden="true"></canvas>' + "".join(out) + "</div>")
+            for yy in (y0 + 6, y0 + 14):
+                o.append(f'<rect class="cd-colon" x="{x1 + .3}" y="{yy}" width="1.1" height="1.1"/>')
+    for k, (x, y) in enumerate(m["stars"]):
+        o.append(f'<rect class="tw tw-star" style="--d:{(k * 0.37) % 3:.2f}s" x="{x}" y="{y}" width="1" height="1"/>')
+    for k, (x, y) in enumerate(m["pins"]):
+        o.append(f'<rect class="tw tw-pin" style="--d:{(k * 0.53) % 2.4:.2f}s" x="{x}" y="{y - 1}" width="1" height="2"/>')
+    for (x0, y0, x1, y1) in m["leds"]:
+        o.append(f'<rect class="led" x="{x0}" y="{y0 - .5}" width="{x1 - x0}" height="1.6"/>')
+    for e in m["eggs"]:
+        x0, y0, x1, y1 = e["r"]
+        o.append(f'<g class="egg" tabindex="0" role="img" aria-label="{html.escape(e[lang])}"><title>{html.escape(e[lang])}</title>'
+                 f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="1"/></g>')
+    for who, (x, y) in m["chips"].items():                      # invisible boxes used by tests
+        o.append(f'<rect class="ch ch-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
+    o.append("</svg>")
+    for who, (x, y) in m["chips"].items():
+        o.append(f'<span class="v1-chip v1-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
+        o.append(f'<p class="v1-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
+    for z, (x, y) in m["tags"].items():
+        o.append(f'<span class="v1-tag" style="--x:{x};--y:{y}"><b>{ZONE_LABELS[lang][z]}</b> <i data-count="{z}"></i></span>')
+    o.append('<div class="v1-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>CANLI</em></span></div>'
+             if lang == "tr" else
+             '<div class="v1-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>LIVE</em></span></div>')
+    return (f'<div class="v1"><div class="v1-frame"><img class="v1-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
+            + "".join(o) + "</div></div>")
 
 
 def feed(lang, d):

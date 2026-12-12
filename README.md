@@ -4,7 +4,8 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 
 - `index.html`, `en/index.html` — generated, do not edit by hand.
 - `tools/office.py` — the project office: native-pixel layouts (desktop 256×146, phone 168×196), the live SVG text over the canvas (countdown, zone labels, name tags, speech bubbles), the event feed, and the CLI the agent uses to update the office.
-- `assets/office.js` — draws the office on a pixel canvas from the layout + `data/office.json`, moves Gleb, Sude and the agent's drone, and re-reads the data every 30 s.
+- `assets/office-v1.webp` + `assets/office-v1.json` — the office scene v1 rendered by `python3 tools/art/office_v1.py --site` (no text in the image) and the positions of its live parts.
+- `assets/office-v1.js` — the live layer over the scene: zone counters and the feed from `data/office.json` (re-read every 30 s), a card over the zone for each new event, Gleb and Sude saying what they are doing (typewriter).
 - `data/office.json` — the project state: `tasks` (plan board, todo/doing/done), `docs` (archive binders), `milestones` (roadmap flags up to 01.01.2027), `events` (what happened, by whom), `presence` (what Gleb and Sude are doing).
 - `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
 - `assets/site.css`, `assets/site.js` — layout and the live countdown to 1 Jan 2027 00:00 Istanbul (`Date.UTC(2026, 11, 31, 21)`).

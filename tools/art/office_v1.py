@@ -321,6 +321,38 @@ glow_src = emis.resize((AW * S, AH * S), Image.NEAREST).convert('RGB')
 for r, k in ((14, .55), (48, .45)):
     b = glow_src.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: int(v * k))
     big = ImageChops.add(big, b)
+if '--site' in sys.argv:
+    # site export: the lit scene without any text; live text and motion are added by the page
+    import json
+    site = ROOT / 'assets'
+    big.save(site / 'office-v1.webp', 'WEBP', quality=90, method=6)
+    meta = dict(
+        size=[AW, AH],
+        cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
+        chips=dict(gleb=[100, 92], sude=[212, 92]),
+        tags=dict(plan=[68, 101], archive=[6, 113], roadmap=[262, 44]),
+        pins=[[96, 58], [134, 56], [168, 60], [205, 55], [236, 59], [150, 63], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
+        stars=[[x, y] for x, y in ((80, 12), (130, 20), (150, 9), (176, 16), (200, 11), (226, 19), (244, 8), (118, 30), (188, 24), (238, 28))],
+        leds=[[5, 33, 59, 33], [263, 61, 315, 61], [TX0 + 1, TF + 6, TX1 - 1, TF + 6]],
+        eggs=[
+            dict(id='cap', r=[30, 14, 58, 30], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),
+            dict(id='lambo', r=[8, 42, 35, 52], tr='Lamborghini modeli', en='Lamborghini model'),
+            dict(id='trophy', r=[40, 37, 56, 52], tr='Hackathon kupası', en='Hackathon trophy'),
+            dict(id='challenger', r=[265, 47, 301, 60], tr='Dodge Challenger · siyah-kırmızı', en='Dodge Challenger · black and red'),
+            dict(id='yacht', r=[269, 61, 307, 85], tr='Yat modeli', en='Yacht model'),
+            dict(id='pizza', r=[62, 146, 84, 162], tr='Gece yarısı pizzası', en='Midnight pizza'),
+            dict(id='cans', r=[88, 146, 98, 157], tr='Enerji içecekleri', en='Energy drinks'),
+            dict(id='badge', r=[162, 144, 174, 160], tr='Hackathon yaka kartı', en='Hackathon badge'),
+            dict(id='duck', r=[228, 144, 240, 156], tr='Hata ayıklama ördeği', en='Debugging duck'),
+            dict(id='tea', r=[177, 147, 183, 157], tr='İnce belli çay bardağı', en='Turkish tea glass'),
+            dict(id='nazar', r=[65, 20, 75, 31], tr='Nazar boncuğu', en='Evil eye charm'),
+            dict(id='vinyl', r=[301, 85, 317, 101], tr='Plak', en='Vinyl record'),
+            dict(id='lamp', r=[43, 57, 57, 71], tr='Küre lamba', en='Globe lamp'),
+        ],
+    )
+    (site / 'office-v1.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    print('site export:', (site / 'office-v1.webp').stat().st_size, 'bytes')
+    sys.exit(0)
 D = ImageDraw.Draw(big)
 F7 = lambda n: font('pixelify-700.woff2', n)
 secs = int((dt.datetime(2026, 12, 31, 21, tzinfo=dt.timezone.utc) - dt.datetime.now(dt.timezone.utc)).total_seconds())

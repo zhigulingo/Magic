@@ -103,15 +103,14 @@ def social(t):
     return "".join(out)
 
 
-def page(lang, css_url, js_url, office_url, data):
+def page(lang, css_url, js_url, office_url, img_url, data):
     t = T[lang]
     p = t["prefix"]
     h1 = "".join(f"<em>{esc(x)}</em>" if em else esc(x) for x, em in t["h1"])
     chat = CHAT[lang]
-    desktop = office.svg("d", lang)
-    mobile = office.svg("m", lang)
+    scene = office.scene(lang, p + img_url)
     cfg = json.dumps({"units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
-                      "layouts": office.LAYOUTS, "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+                      "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{t['html_lang']}">
 <head>
@@ -123,6 +122,7 @@ def page(lang, css_url, js_url, office_url, data):
 <link rel="alternate" hreflang="tr" href="{p}./">
 <link rel="alternate" hreflang="en" href="{p}en/">
 <link rel="preload" href="{p}assets/fonts/pixelify-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}{img_url}" as="image" type="image/webp">
 <link rel="stylesheet" href="{p}{css_url}">
 </head>
 <body>
@@ -141,8 +141,7 @@ def page(lang, css_url, js_url, office_url, data):
     <p class="live" hidden>{esc(t['live'])}</p>
   </div>
   <figure class="stage">
-    {desktop}
-    {mobile}
+    {scene}
     {office.feed(lang, data)}
     <figcaption class="sr-only"><span role="timer" aria-live="off" data-timer-text>{esc(t['timer'])}</span></figcaption>
   </figure>
@@ -182,11 +181,12 @@ def page(lang, css_url, js_url, office_url, data):
 def main():
     css_url = stamp("assets/site.css")
     js_url = stamp("assets/site.js")
-    office_url = stamp("assets/office.js")
+    office_url = stamp("assets/office-v1.js")
+    img_url = stamp("assets/office-v1.webp")
     data = office.load()
-    (ROOT / "index.html").write_text(page("tr", css_url, js_url, office_url, data), encoding="utf-8")
+    (ROOT / "index.html").write_text(page("tr", css_url, js_url, office_url, img_url, data), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)
-    (ROOT / "en" / "index.html").write_text(page("en", css_url, js_url, office_url, data), encoding="utf-8")
+    (ROOT / "en" / "index.html").write_text(page("en", css_url, js_url, office_url, img_url, data), encoding="utf-8")
     print("built", css_url, js_url)
 
 
