@@ -610,8 +610,9 @@ def put(sprite, ax, ay, tint=(.78, .72, .86)):
 # sude-interior: kilim -> shadow -> ottoman -> Boğaziçi jacket, then the shelf and desk props
 put(props.kilim_rug(), 287, 113)
 sh = Image.new('RGBA', (120, 10), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((0, 0, 119, 9), fill=(10, 6, 12, 120)); big.alpha_composite(sh, (int(293 * S), int(115.5 * S)))
-put(props.ottoman(), 295, 100)
-put(props.bogazici_jacket(), 295, 99.6)
+# original ChatGPT asset (design-assets chatgpt/office-scene 80a415e, mustard_cube_pouf.png), resampled to its native pixel grid
+put(Image.open(ROOT / 'tools/art/sprites/mustard_cube_pouf.png').convert('RGBA'), 295.6, 97.0, tint=(.88, .82, .94))
+put(props.bogazici_jacket(), 295.4, 96.0)
 put(props.torii(), 305, 50.8)
 put(props.redbull_trophy(), 308, 70)
 put(props.study_books(), 262, 71.6)
