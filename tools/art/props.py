@@ -280,6 +280,42 @@ def tactical_backpack():
     return s.img
 
 
+def redbull_sugarfree():
+    """Slim Red Bull Sugarfree can: silver/light-blue checkers on top, blue body, red bulls and a yellow sun. 11x27."""
+    s = Sprite(11, 27)
+    s.d.rounded_rectangle((0, 2, 10, 26), 2, fill=hexc('#1d3f8f') + (255,), outline=OUTL + (255,))
+    for y in range(3, 13):                                           # checker pattern
+        for x in range(1, 10):
+            s.px([(x, y)], '#dfe8f2' if (x // 2 + y // 2) % 2 else '#8ec0ea')
+    s.line([(1, 13), (9, 13)], '#a8d8f8')                            # 'Sugarfree' light-blue band
+    s.line([(1, 14), (9, 14)], '#5aa8e8')
+    s.d.ellipse((3, 16, 7, 20), fill=hexc('#ffd21e') + (255,))       # yellow sun
+    s.px([(2, 19), (3, 18), (1, 20)], '#e3182d'); s.px([(8, 19), (7, 18), (9, 20)], '#e3182d')   # two red bulls
+    s.line([(2, 22), (8, 22)], '#c9ccd2')                            # 'Red Bull' lettering
+    s.rect(1, 3, 1, 25, '#ffffff'); s.rect(9, 3, 9, 25, '#0e2250')   # cylinder light and shade
+    for y in range(3, 13): s.px([(9, y)], '#6a8aaa')
+    s.d.rectangle((1, 0, 9, 2), fill=hexc('#c9ccd2') + (255,), outline=OUTL + (255,))   # silver lid
+    s.px([(2, 1), (3, 1)], '#ffffff'); s.line([(1, 25), (9, 25)], '#8a8e96')
+    return s.img
+
+
+def monster_ultra_white():
+    """Monster Energy Zero Ultra: white can with the silver claw mark. 14x33."""
+    s = Sprite(14, 33)
+    s.d.rounded_rectangle((0, 2, 13, 32), 2, fill=hexc('#f4f4f2') + (255,), outline=OUTL + (255,))
+    s.rect(1, 3, 2, 31, '#ffffff'); s.rect(10, 3, 12, 31, '#d4d6da'); s.rect(12, 3, 12, 31, '#b4b8c0')   # cylinder shading
+    jag = (0, 0, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0, 0, 1)
+    for (x0, top, bot) in ((3, 7, 23), (6, 5, 25), (9, 7, 23)):           # the claw: three thin ragged strokes
+        for i, y in enumerate(range(top, bot)):
+            s.px([(x0 + jag[(i + x0) % len(jag)], y)], '#6e7682')
+        s.px([(x0, top - 1), (x0 + 1, bot)], '#b4bac4')                     # tapered tips
+    s.line([(2, 27), (11, 27)], '#3a3a40')                           # 'ZERO ULTRA' text band
+    s.px([(4, 29), (6, 29), (8, 29)], '#9aa0aa')
+    s.d.rectangle((1, 0, 12, 2), fill=hexc('#c9ccd2') + (255,), outline=OUTL + (255,))   # silver lid
+    s.px([(3, 1), (4, 1)], '#ffffff')
+    return s.img
+
+
 def hamster_face(s, cx, cy):
     """Tiny hamster face (7x5) for spine labels."""
     s.px([(cx - 3, cy - 2), (cx + 3, cy - 2)], '#f0a8b0')

@@ -618,6 +618,8 @@ put(props.study_books(), 262, 71.6)
 put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
 put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
 put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
+put(props.monster_ultra_white(), 126.6, 139.6, tint=(1.0, .9, .8))                # Gleb's Monster Zero Ultra (white)
+put(props.redbull_sugarfree(), 132.4, 143.6, tint=(1.0, .9, .8))                  # and a Red Bull Sugarfree in front of it
 bag = props.tactical_backpack().rotate(-8, resample=Image.NEAREST, expand=True)  # leaning a little to the right
 desk_snap = big.copy()
 put(bag, 60, 164.4, tint=(.74, .60, .54))                                         # under the desk, in its shadow
@@ -673,6 +675,8 @@ if '--site' in sys.argv:
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
             dict(id='girconote', r=[192, 155, 203, 159], tr='Girişimciler Co. defteri', en='Girişimciler Co. notebook'),
             dict(id='bookstack', r=[160, 138, 192, 160], tr='Hamster çay partisi kitapları', en='Hamster tea-party books'),
+            dict(id='monster', r=[126, 139, 132, 153], tr='Monster Energy Zero Ultra', en='Monster Energy Zero Ultra'),
+            dict(id='redbull-sf', r=[132, 143, 137, 155], tr='Red Bull Sugarfree', en='Red Bull Sugarfree'),
             dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )
