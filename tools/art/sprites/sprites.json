@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "62849037fd3e9bff032dcf0e92f01f5cd4a8d467",
+ "source_commit": "3e48624a4f15de0cc2d7270d2e5e0caccd7960ec",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -107,6 +107,21 @@
     27
    ],
    "scene_width": 8.5
+  },
+  "backpack_closed": {
+   "source": "projects/office-scene/backpack/backpack_closed.png",
+   "blob_sha": "204152c8df8b3422774500e10986ec2052814c4a",
+   "crop": [
+    0,
+    0,
+    59,
+    70
+   ],
+   "size": [
+    59,
+    70
+   ],
+   "native": true
   }
  }
 }

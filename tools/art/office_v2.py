@@ -628,10 +628,12 @@ put_hi('challenger_card', 209.6, 156.5, tint=(.84, .8, .94))
 put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
 put(props.monster_ultra_white(), 126.6, 139.6, tint=(1.0, .9, .8))                # Gleb's Monster Zero Ultra (white)
 put(props.redbull_sugarfree(), 132.4, 143.6, tint=(1.0, .9, .8))                  # and a Red Bull Sugarfree in front of it
-bag = props.tactical_backpack().rotate(-8, resample=Image.NEAREST, expand=True)  # leaning a little to the right
+bag = Image.open(ROOT / 'tools/art/sprites/backpack_closed.png').convert('RGBA')   # original ChatGPT roll-top (design-assets 3e48624)
+bag = bag.rotate(-7, resample=Image.NEAREST, expand=True)                          # leaning a little to the right
 desk_snap = big.copy()
-put(bag, 60, 164.4, tint=(.74, .60, .54))                                         # under the desk, in its shadow
-big.paste(desk_snap.crop((34 * S, 166 * S, 161 * S, 173 * S)), (34 * S, 166 * S))  # the desk front stays in front of the bag                   # Sude's cosy book stack with a teacup
+BAG_CX, BAG_FLOOR = 73.5, 198.6                                                   # bottom-centre anchor under the desk
+put(bag, BAG_CX - bag.width * .2, BAG_FLOOR - bag.height * .4, tint=(.80, .66, .60))   # in the desk's shadow
+big.paste(desk_snap.crop((34 * S, 166 * S, 161 * S, 173 * S)), (34 * S, 166 * S))  # the desk front stays in front of the bag
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json

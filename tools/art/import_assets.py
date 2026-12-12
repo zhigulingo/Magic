@@ -27,6 +27,8 @@ SPRITES = {
     'study_books': ('projects/sude-interior/source/study_books_shelf.png', (210, 346, 720, 812), 10.5, 1.0),   # the four books only
     'girco_notebook': ('projects/sude-interior/source/girco_notebook.png', None, 5.5, 1.0),
     'challenger_card': ('projects/sude-interior/source/challenger_card.png', None, 8.5, 1.0),
+    # native pixel art: copied 1:1 and scaled in the scene with nearest-neighbour (width None)
+    'backpack_closed': ('projects/office-scene/backpack/backpack_closed.png', None, None, 1.0),
 }
 
 
@@ -49,6 +51,12 @@ def main():
         if box is None:
             box = im.split()[3].point(lambda v: 255 if v > 32 else 0).getbbox()
         im = im.crop(box)
+        if w_scene is None:                                         # native pixel art: keep every pixel as delivered
+            im.save(OUT / f'{sid}.png')
+            meta['sprites'][sid] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'crop': list(box),
+                                    'size': list(im.size), 'native': True}
+            print(f'{sid}: {path} -> {im.size[0]}x{im.size[1]} (native)')
+            continue
         w = round(w_scene * S)
         h = max(1, round(im.height * w / im.width * squash))
         sp = im.resize((w, h), Image.LANCZOS)
