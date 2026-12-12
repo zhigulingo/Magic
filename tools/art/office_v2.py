@@ -173,32 +173,39 @@ box(116, 174, 150, 198, '#3a3a40'); rect(120, 178, 146, 194, '#2a2a30'); rect(11
 
 # ---- outside, self-lit daylight: the terrace and the view ----
 P = base.load()
-sky = [(0, '#56607a'), (10, '#626c84'), (20, '#747e94'), (30, '#8c94a8'), (40, '#a8aebc'), (48, '#c0c4cc')]
+sky = [(0, '#2a2656'), (7, '#3e2f6a'), (14, '#5e3a78'), (21, '#8a4278'), (27, '#b64e72'), (33, '#dc6862'),
+       (38, '#f08a52'), (43, '#fbab52'), (47, '#ffc866'), (51, '#ffe08e')]                          # golden-hour sunset
 for y in range(0, 60):
-    c = sky[0][1]
-    for yy, cc in sky:
-        if y >= yy: c = cc
-    rect(0, y, DOOR - 1, y, c, tgt=EL)
-for (cx, cy, w, c, hi) in ((26, 9, 44, '#454d62', '#6a7488'), (70, 16, 40, '#505a72', '#7a849a'), (20, 26, 34, '#5c667e', '#8a92a6'), (66, 33, 36, '#7a8296', '#a8aebc')):
+    i = max(k for k, (yy, _) in enumerate(sky) if y >= yy)
+    for x in range(0, DOOR):
+        c = sky[i][1]
+        if i + 1 < len(sky) and y == sky[i + 1][0] - 1 and (x + y) % 2: c = sky[i + 1][1]            # dithered band edge
+        px([(x, y)], c, tgt=EL)
+SUNX, SUNY = 58, 47
+for r, c in ((11, '#ffb85a'), (8, '#ffd27a')): part(lambda d, r=r: d.ellipse((SUNX - r, SUNY - r, SUNX + r, SUNY + r)), c, line=False, shade=False, tgt=EL)
+part(lambda d: d.ellipse((SUNX - 6, SUNY - 6, SUNX + 6, SUNY + 6)), '#fff4c8', line=False, shade=False, tgt=EL)   # low sun
+for (cx, cy, w, c, hi) in ((26, 9, 44, '#4a3270', '#e87a7a'), (70, 16, 40, '#6a3a78', '#ff9a72'), (20, 26, 34, '#8e4676', '#ffae72'), (80, 33, 30, '#b4566e', '#ffc47a')):
     for (dx, dy, rx, ry) in ((-w // 3, 1, w // 4, 3), (0, -1, w // 3, 4), (w // 3, 1, w // 4, 3)):
         part(lambda d, a=(cx + dx - rx, cy + dy - ry, cx + dx + rx, cy + dy + ry): d.ellipse(a), c, line=False, shade=False, tgt=EL)
-    rect(cx - w // 2 + 3, cy + 3, cx + w // 2 - 3, cy + 3, hi, tgt=EL)
+    rect(cx - w // 2 + 3, cy + 3, cx + w // 2 - 3, cy + 4, hi, tgt=EL)                              # undersides lit by the sun
 def ridge(x, peaks):
     return min(54, min(base - int(h * max(0, 1 - abs(x - px_) / w)) for (px_, base, h, w) in peaks))
 FAR = [(10, 49, 6, 14), (40, 49, 7, 16), (78, 49, 6, 18)]
 NEAR = [(22, 54, 13, 20), (52, 54, 7, 14), (74, 54, 10, 18), (92, 54, 6, 10)]
 for x in range(0, DOOR):                                       # far range, hazy purple
     top = ridge(x, FAR) + (x * 7) % 3 // 2
-    rect(x, top, x, 54, '#8a7486', tgt=EL)
+    rect(x, top, x, 54, '#b0607a', tgt=EL)
 for x in range(0, DOOR):                                       # Sinai mountains, reddish-brown, lit from the left
     top = ridge(x, NEAR) + ((x * 5) % 4 == 0)
     if top >= 54: continue
     lit = ridge(x + 1, NEAR) >= ridge(x - 1, NEAR)             # left-facing slope catches the light
-    rect(x, top, x, 54, '#7a5050' if lit else '#583840', tgt=EL)
-    px([(x, top)], '#a8705e' if lit else '#6a4448', tgt=EL)
-    if x % 4 == 0: px([(x, top + 3)], '#5a3a3e', tgt=EL)
-rect(0, 53, DOOR - 1, 56, '#4e6e86', tgt=EL)                   # Gulf of Aqaba
-for x in range(2, DOOR, 4): px([(x, 54 + (x // 4) % 2)], R.choice(['#8ab0c8', '#b0d0e0', '#6a90a8']), tgt=EL)
+    rect(x, top, x, 54, '#6a3450' if lit else '#4a2440', tgt=EL)
+    px([(x, top)], '#ff9a62' if lit else '#8a4458', tgt=EL)          # rim light from the low sun
+    if x % 4 == 0: px([(x, top + 3)], '#3e1c36', tgt=EL)
+rect(0, 53, DOOR - 1, 56, '#b45a66', tgt=EL)                   # Gulf of Aqaba at sunset
+for x in range(2, DOOR, 4): px([(x, 54 + (x // 4) % 2)], R.choice(['#ffb070', '#e88068', '#d06a6a']), tgt=EL)
+for x in range(SUNX - 6, SUNX + 7): px([(x, 54 + (x % 2)), (x + 1, 55 - (x % 2))], R.choice(['#fff0b0', '#ffd27a']), tgt=EL)   # sun glitter
+sunset_snap = emisL.copy()
 rect(0, 57, DOOR - 1, 70, '#d8d2c4', tgt=EL)                   # town
 for _ in range(22):
     x, y, w, h = R.randrange(0, DOOR - 6), R.randrange(57, 68), R.randint(5, 10), R.randint(3, 5)
@@ -242,13 +249,21 @@ for (x0, x1, y) in ((12, 46, 123), (0, 14, 123), (48, 62, 123)):
     rect(x0, y, x1, y + 1, '#b4aea2', tgt=EL)
 # palm fronds hanging in from the top-left corner (depth)
 for (x, y) in ((0, 0), (6, 4), (12, 2), (2, 9), (18, 6), (9, 12)):
-    part(lambda d, x=x, y=y: d.ellipse((x - 4, y - 2, x + 8, y + 4)), '#2f5a30', line=False, shade=False, tgt=EL)
+    part(lambda d, x=x, y=y: d.ellipse((x - 4, y - 2, x + 8, y + 4)), '#2a2a2e', line=False, shade=False, tgt=EL)
 # the doorway: frame + the pine door swung open onto the terrace
 rect(DOOR - 3, 4, DOOR, 112, '#d8cfb4', tgt=EL); rect(0, 3, DOOR, 4, '#d8cfb4', tgt=EL)
 part(lambda d: d.polygon([(DOOR - 4, 6), (DOOR - 16, 12), (DOOR - 16, 104), (DOOR - 4, 110)]), '#d9a45c', tgt=EL)
 part(lambda d: d.polygon([(DOOR - 6, 14), (DOOR - 14, 18), (DOOR - 14, 52), (DOOR - 6, 50)]), '#dcaa64', shade=False, tgt=EL)
 part(lambda d: d.polygon([(DOOR - 6, 60), (DOOR - 14, 62), (DOOR - 14, 98), (DOOR - 6, 100)]), '#dcaa64', shade=False, tgt=EL)
 px([(DOOR - 13, 58), (DOOR - 13, 59)], '#c9a063', tgt=EL)
+# golden-hour grade on everything in front of the view: warm, with long low-sun contrast
+SP, EP = sunset_snap.load(), emisL.load()
+for y in range(AH):
+    for x in range(DOOR + 1):
+        c = EP[x, y]
+        if c[3] and c != SP[x, y]:
+            k = 1.0 if y < 90 else .9
+            EP[x, y] = (min(255, int((c[0] * 1.0 + 16) * k)), int(c[1] * .74 * k), int(c[2] * .56 * k), 255)
 # heater bars (self-lit)
 for y in (180, 185, 190): rect(122, y, 144, y + 2, '#ff6a2a', tgt=EL); rect(122, y + 1, 144, y + 1, '#ffb070', tgt=EL)
 for x in range(122, 145, 3): rect(x, 178, x, 194, '#6a6a72', tgt=EL)
@@ -349,11 +364,12 @@ light(220, 112, 70, (1.0, .82, .86), .42, ry=.6)
 light(274, 140, 66, (1.0, .74, .42), 1.0, cone=lambda x, y: y > 112 and abs(x - 272) < (y - 108) * 1.1)
 light(159, 128, 34, (1.0, .35, .30), .35)
 LR = L
-L = newL((.70, .68, .72))                                      # Dahab, overcast afternoon
-light(70, 100, 130, (.9, .92, 1.0), .45, ry=.8)                # daylight through the open door
+L = newL((.56, .44, .50))                                      # Dahab, golden hour
+light(40, 92, 180, (1.0, .58, .26), .62, ry=.75)               # low sun pouring in through the open door
+light(112, 72, 34, (1.0, .66, .32), .55, ry=1.6)              # sun patch on the wall beside the door
+light(80, 150, 90, (1.0, .62, .30), .4, ry=.5)                 # warm bounce on the desk
 light(133, 186, 56, (1.0, .45, .15), 1.0)                      # heater
-light(88, 128, 26, (.7, .8, 1.0), .5)
-light(100, 116, 40, (.6, .78, 1.0), .5)
+light(100, 116, 40, (.6, .7, 1.0), .35)
 light(159, 128, 34, (1.0, .35, .30), .3)
 LL = L
 def seam(y): return 170 - 16 * min(y, 112) / 112 if y <= 112 else 154
@@ -497,7 +513,7 @@ for y in range(AH):
     for x in range(AW):
         if x < sx - 2:
             IP[x, y] = LP[x, y]
-            if 121 <= x <= 145 and 177 <= y <= 195: GP[x, y] = ELp[x, y]    # only the heater glows on the Dahab side
+            if (121 <= x <= 145 and 177 <= y <= 195) or (x - SUNX) ** 2 + (y - SUNY) ** 2 < 100 or (SUNX - 8 <= x <= SUNX + 8 and 53 <= y <= 56): GP[x, y] = ELp[x, y]    # heater, sun, sun glitter
         elif x > sx + 1: IP[x, y] = RP[x, y]; GP[x, y] = ERp[x, y]
         else: IP[x, y] = (12, 8, 14, 255) if x in (int(sx - 2), int(sx + 1)) else (250, 244, 228, 255)
 img.alpha_composite(front); img.alpha_composite(emis2)
