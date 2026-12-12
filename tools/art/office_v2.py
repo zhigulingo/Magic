@@ -139,9 +139,7 @@ rect(267, 102, 268, 111, '#5a3a24'); rect(290, 102, 291, 111, '#5a3a24')
 box(270, 84, 274, 97, '#3a2416'); rect(271, 82, 273, 83, '#1a1a20'); rect(270, 89, 274, 92, '#e9e2d6')   # cold brew bottle
 box(279, 89, 286, 97, '#c9ccd2'); rect(279, 91, 286, 95, '#e8a040'); rect(280, 92, 285, 93, '#fff3dc')     # salep tin
 part(lambda d: d.ellipse((288, 93, 292, 97)), '#e9e2d6')                                                  # cup
-part(lambda d: d.rounded_rectangle((296, 100, 318, 116), 5), '#8a6a8e')                                   # pouf
-part(lambda d: d.rounded_rectangle((298, 95, 316, 104), 2), UNI)                                          # folded uni sweatshirt
-rect(301, 98, 312, 99, UNI2); px([(305, 101), (306, 101), (309, 101)], UNI2)
+# (the ottoman, Boğaziçi jacket and kilim are hi-res sprites composited after the bloom)
 
 # =====================================================================
 # LEFT PANEL: Dahab. Gleb's room on the right, an open door, a big terrace to the left
@@ -520,7 +518,25 @@ for y in range(car.height):
     for x in range(car.width):
         r, g, b, a = cp[x, y]
         if a: cp[x, y] = (int(r * .78), int(g * .72), int(b * .86), a)
-big = big.convert('RGBA'); big.alpha_composite(car.resize((car.width * 2, car.height * 2), Image.NEAREST), (263 * S, 46 * S)); big = big.convert('RGB')
+big = big.convert('RGBA'); big.alpha_composite(car.resize((car.width * 2, car.height * 2), Image.NEAREST), (263 * S, 46 * S))
+def put(sprite, ax, ay, tint=(.78, .72, .86)):
+    sp = sprite.copy(); q = sp.load()
+    for yy in range(sp.height):
+        for xx in range(sp.width):
+            r, g, b2, a = q[xx, yy]
+            if a: q[xx, yy] = (int(r * tint[0]), int(g * tint[1]), int(b2 * tint[2]), a)
+    big.alpha_composite(sp.resize((sp.width * 2, sp.height * 2), Image.NEAREST), (int(ax * S), int(ay * S)))
+# sude-interior: kilim -> shadow -> ottoman -> Boğaziçi jacket, then the shelf and desk props
+put(props.kilim_rug(), 287, 113)
+sh = Image.new('RGBA', (120, 10), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((0, 0, 119, 9), fill=(10, 6, 12, 120)); big.alpha_composite(sh, (int(293 * S), int(115.5 * S)))
+put(props.ottoman(), 295, 100)
+put(props.bogazici_jacket(), 295, 99.6)
+put(props.torii(), 305, 50.8)
+put(props.redbull_trophy(), 308, 70)
+put(props.study_books(), 262, 71.6)
+put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
+put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
+big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
     site = ROOT / 'assets'
@@ -560,7 +576,13 @@ if '--site' in sys.argv:
             dict(id='partner', r=[145, 166, 175, 172], tr='Partner · Girişimciler Company', en='Partner · Girişimciler Company'),
             dict(id='coldbrew', r=[269, 81, 275, 98], tr='Cold brew', en='Cold brew'),
             dict(id='salep', r=[278, 88, 287, 98], tr='Salep', en='Salep'),
-            dict(id='sweatshirt', r=[295, 94, 319, 117], tr='Sude\'nin üniversite sweatshirt\'ü', en='Sude\'s university sweatshirt'),
+            dict(id='jacket', r=[295, 99, 316, 117], tr='Boğaziçi Üniversitesi ceketi · hardal puf', en='Boğaziçi University jacket · mustard ottoman'),
+            dict(id='kilim', r=[287, 113, 319, 119], tr='Kilim', en='Kilim rug'),
+            dict(id='torii', r=[305, 50, 314, 58], tr='Tokyo torii hatırası', en='Tokyo torii souvenir'),
+            dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
+            dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
+            dict(id='girconote', r=[192, 155, 203, 159], tr='Girişimciler Co. defteri', en='Girişimciler Co. notebook'),
+            dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )
     (site / 'office-v2.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
