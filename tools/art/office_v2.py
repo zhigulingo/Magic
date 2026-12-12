@@ -1,10 +1,11 @@
 """Office scene v2: a comic split-screen call. Gleb in Dahab, Sude in Istanbul, one shared desk.
 
 The two rooms are two comic panels cut by a slanted gutter; the desk with the
-countdown clock runs across the cut. Left: Dahab (whitewashed room, pine
-furniture, the Sinai mountains, the Red Sea, a gold dome and a white minaret,
-palms; Gleb's real desk things on a pale Apple-Store-style oak desk, his green
-tactical backpack on the floor). Right: the v1 night glass studio over Istanbul
+countdown clock runs across the cut. Left: Dahab (Gleb's whitewashed room with
+the door open onto a big terrace to the left: white lattice parapet, wooden
+folding chairs, the Sinai mountains, the Gulf of Aqaba, a gold dome, a white
+minaret, palms; his real desk things on a pale Apple-Store-style oak desk, the
+green I<3SG backpack on the floor, a quartz heater). Right: the v1 night glass studio over Istanbul
 (the Challenger, the yacht, the map screen).
 
     python3 tools/art/office_v2.py           # docs/design/v2/office.png
@@ -129,84 +130,113 @@ box(262, 86, 300, 110, '#2e2632'); rect(281, 88, 281, 108, '#1e1826')
 # evil-eye charm hanging by the glass
 rect(70, 6, 70, 22, '#c9c2b6')
 
+# Sude's university corner (Istanbul): pennant on the wall, coffee table with cold brew + salep, pouf with the uni sweatshirt
+UNI, UNI2 = '#1e3a6e', '#f4f2ee'                                # placeholder colours until we know her university
+rect(262, 86, 318, 111, '#3a3044')                              # clear the v1 cabinet and record
+part(lambda d: d.polygon([(302, 44), (318, 47), (302, 56)]), UNI); rect(303, 49, 309, 50, UNI2); rect(302, 44, 302, 56, '#c9a063')
+part(lambda d: d.rectangle((264, 98, 294, 101)), '#7a4e2c')     # low coffee table
+rect(267, 102, 268, 111, '#5a3a24'); rect(290, 102, 291, 111, '#5a3a24')
+box(270, 84, 274, 97, '#3a2416'); rect(271, 82, 273, 83, '#1a1a20'); rect(270, 89, 274, 92, '#e9e2d6')   # cold brew bottle
+box(279, 89, 286, 97, '#c9ccd2'); rect(279, 91, 286, 95, '#e8a040'); rect(280, 92, 285, 93, '#fff3dc')     # salep tin
+part(lambda d: d.ellipse((288, 93, 292, 97)), '#e9e2d6')                                                  # cup
+part(lambda d: d.rounded_rectangle((296, 100, 318, 116), 5), '#8a6a8e')                                   # pouf
+part(lambda d: d.rounded_rectangle((298, 95, 316, 104), 2), UNI)                                          # folded uni sweatshirt
+rect(301, 98, 312, 99, UNI2); px([(305, 101), (306, 101), (309, 101)], UNI2)
+
 # =====================================================================
-# LEFT PANEL: Dahab (own layers, lit by overcast daylight + the heater)
+# LEFT PANEL: Dahab. Gleb's room on the right, an open door, a big terrace to the left
 # =====================================================================
 baseL = Image.new('RGBA', (AW, AH), (0, 0, 0, 255)); emisL = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); EL = emisL.load()
 P = baseL.load()
-rect(0, 0, AW, AH, '#e9e3d8')                                   # whitewashed plaster
-for _ in range(500): px([(R.randrange(0, 170), R.randrange(6, 112))], R.choice(['#e2dccf', '#efe9de']))
-rect(0, 0, 170, 5, '#d6cfc2')
-rect(0, 112, AW, AH, '#eeeae4')                                 # white marble tiles
+DOOR = 96                                                       # x of the doorframe: terrace to the left, room to the right
+rect(0, 0, AW, AH, '#e9e3d8')                                   # whitewashed plaster (room)
+for _ in range(300): px([(R.randrange(DOOR, 170), R.randrange(6, 112))], R.choice(['#e2dccf', '#efe9de']))
+rect(DOOR, 0, 170, 5, '#d6cfc2')
+rect(0, 112, AW, AH, '#eeeae4')                                 # white marble tiles (room floor)
 for y in range(112, AH, 14): rect(0, y, AW, y, '#c9c4bc')
 for i, y in enumerate(range(112, AH, 14)):
     for x in range((i * 11) % 22, AW, 22): rect(x, y, x, y + 13, '#c9c4bc')
-for _ in range(14):
-    x, y = R.randrange(0, 170), R.randrange(114, AH)
-    for k in range(R.randint(5, 12)): px([(x + k, y + (k // 3) * (1 if k % 2 else -1))], '#b8b2aa')
-rect(0, 110, 170, 112, '#cfc8bc')
-box(52, 3, 84, 10, '#f4f2ee'); rect(55, 8, 81, 8, '#c9c4bc'); px([(80, 5)], '#5fae55')      # AC unit
-WX0, WY0, WX1, WY1 = 46, 14, 140, 84
-box(WX0 - 4, WY0 - 4, WX1 + 4, WY1 + 4, '#d8cfb4')
-part(lambda d: d.rectangle((WX1 + 4, 10, WX1 + 14, 92)), '#3e2c26')        # curtain
-for x in range(WX1 + 6, WX1 + 14, 3): rect(x, 12, x, 90, '#2e201c')
-# pine shelf: creatine, Creed Royal Water, ribbed glass bottle, sunglasses
-box(2, 36, 42, 39, '#d9a45c')
-box(6, 28, 14, 35, '#f4f2ee'); rect(7, 30, 13, 33, '#3f8a3a'); rect(7, 31, 13, 31, '#a8d070')        # creatine
-box(17, 30, 22, 35, '#dfe6ea'); box(18, 27, 21, 30, '#c9ccd2'); rect(18, 32, 21, 34, '#b0505a')    # Creed
-box(25, 24, 31, 35, '#8fa6c4'); rect(26, 22, 30, 23, '#c9ccd2'); [rect(x, 26, x, 34, '#7a90b0') for x in (26, 28, 30)]
-part(lambda d: d.ellipse((33, 31, 37, 35)), '#2a2a40'); part(lambda d: d.ellipse((37, 31, 41, 35)), '#2a2a40')   # sunglasses
-# pine wardrobe; the signed hackathon cap and the trophy on top
-box(4, 46, 40, 111, '#d9a45c')
-rect(22, 48, 22, 109, '#b8823e'); box(7, 50, 19, 106, '#dcaa64', shade=False); box(25, 50, 37, 106, '#dcaa64', shade=False)
-for (x, y) in ((10, 60), (30, 72), (14, 90), (33, 96), (27, 58)): px([(x, y), (x + 1, y)], '#9a6a30')
-px([(20, 78), (24, 78)], '#6a4a20')
-part(lambda d: d.chord((8, 34, 26, 50), 180, 360), '#1c1c22'); rect(12, 39, 22, 42, '#e8e4dc')
-px([(13, 41), (14, 40), (15, 41), (16, 40), (17, 41), (18, 40), (19, 41), (20, 40)], '#1c1c22')
-part(lambda d: d.ellipse((5, 43, 30, 48)), '#e30a17')
-part(lambda d: d.polygon([(30, 36), (40, 36), (38, 41), (32, 41)]), '#e0b33a'); box(34, 41, 36, 44, '#e0b33a'); box(31, 44, 39, 46, '#6a4a36')
-# quartz heater on the floor
-box(4, 150, 36, 176, '#3a3a40'); rect(8, 154, 32, 170, '#2a2a30'); rect(6, 148, 34, 149, '#8a8a92')
-# wooden folding ladder-stool by the curtain
-part(lambda d: d.polygon([(146, 96), (152, 96), (160, 132), (154, 132)]), '#d9a45c')
-box(147, 110, 158, 113, '#dcaa64'); box(150, 122, 161, 125, '#dcaa64')
+rect(DOOR, 110, 170, 112, '#cfc8bc')
+box(104, 2, 130, 8, '#f4f2ee'); rect(107, 6, 127, 6, '#c9c4bc'); px([(126, 4)], '#5fae55')               # AC unit
+box(100, 24, 152, 26, '#d9a45c')                                                                         # pine shelf
+box(104, 16, 112, 23, '#f4f2ee'); rect(105, 18, 111, 21, '#3f8a3a'); rect(105, 19, 111, 19, '#a8d070')   # creatine
+box(115, 18, 120, 23, '#dfe6ea'); box(116, 15, 119, 18, '#c9ccd2'); rect(116, 20, 119, 22, '#b0505a')    # Creed
+box(123, 12, 129, 23, '#8fa6c4'); rect(124, 10, 128, 11, '#c9ccd2'); [rect(x, 14, x, 22, '#7a90b0') for x in (124, 126, 128)]
+part(lambda d: d.ellipse((132, 19, 136, 23)), '#2a2a40'); part(lambda d: d.ellipse((136, 19, 140, 23)), '#2a2a40')   # sunglasses
+box(120, 46, 152, 111, '#d9a45c')                                                                         # pine wardrobe
+rect(136, 48, 136, 109, '#b8823e'); box(123, 50, 133, 106, '#dcaa64', shade=False); box(139, 50, 149, 106, '#dcaa64', shade=False)
+for (x, y) in ((126, 60), (144, 72), (128, 90), (146, 96)): px([(x, y), (x + 1, y)], '#9a6a30')
+px([(134, 78), (138, 78)], '#6a4a20')
+part(lambda d: d.chord((122, 34, 140, 50), 180, 360), '#1c1c22'); rect(126, 39, 136, 42, '#e8e4dc')      # signed hackathon cap
+px([(127, 41), (128, 40), (129, 41), (130, 40), (131, 41), (132, 40), (133, 41), (134, 40)], '#1c1c22')
+part(lambda d: d.ellipse((119, 43, 144, 48)), '#e30a17')
+part(lambda d: d.polygon([(143, 36), (153, 36), (151, 41), (145, 41)]), '#e0b33a'); box(147, 41, 149, 44, '#e0b33a'); box(144, 44, 152, 46, '#6a4a36')   # trophy
+box(116, 174, 150, 198, '#3a3a40'); rect(120, 178, 146, 194, '#2a2a30'); rect(118, 172, 148, 173, '#8a8a92')   # quartz heater (inside)
 
-# the Dahab view (self-lit daylight)
+# ---- outside, self-lit daylight: the terrace and the view ----
 P = base.load()
-sky = [(WY0, '#5a6478'), (22, '#6a7488'), (30, '#7e889c'), (38, '#9aa2b4'), (46, '#b4b8c4'), (52, '#c8cad0')]
-for y in range(WY0, WY1 + 1):
+sky = [(0, '#56607a'), (10, '#626c84'), (20, '#747e94'), (30, '#8c94a8'), (40, '#a8aebc'), (48, '#c0c4cc')]
+for y in range(0, 60):
     c = sky[0][1]
     for yy, cc in sky:
         if y >= yy: c = cc
-    rect(WX0, y, WX1, y, c, tgt=EL)
-for (cy, x0, x1, c) in ((20, 46, 120, '#4e566a'), (26, 70, 140, '#59627a'), (33, 46, 100, '#646e84'), (41, 90, 140, '#8a92a6')):
-    rect(x0, cy, x1, cy + 1, c, tgt=EL)
-for x in range(WX0, WX1 + 1):                                  # Sinai mountains
-    t = (x - WX0) / (WX1 - WX0)
-    top = 50 + int(5 * abs(((x * 5) % 37) - 18) / 18) - int(6 * max(0, 1 - abs(t - .25) * 3)) + int(8 * max(0, t - .55))
-    if top < 62: rect(x, top, x, 62, '#6e4a4a', tgt=EL); px([(x, top)], '#8a5e58', tgt=EL)
-rect(WX0, 61, WX1, 63, '#4e6e86', tgt=EL)                     # Gulf of Aqaba
-for x in range(WX0 + 2, WX1, 5): px([(x, 62)], '#8ab0c8', tgt=EL)
-rect(WX0, 64, WX1, WY1, '#d8d2c4', tgt=EL)
-for _ in range(26):
-    x, y, w, h = R.randrange(WX0, WX1 - 6), R.randrange(64, 80), R.randint(5, 10), R.randint(3, 6)
-    rect(x, y, min(WX1, x + w), min(WY1, y + h), R.choice(['#f2efe8', '#e6e0d4', '#ece6da']), tgt=EL)
-    rect(min(WX1, x + w), y, min(WX1, x + w), min(WY1, y + h), '#b8b0a0', tgt=EL)
+    rect(0, y, DOOR - 1, y, c, tgt=EL)
+for (cy, x0, x1, c) in ((8, 0, 70, '#4a5268'), (15, 20, 95, '#56607a'), (24, 0, 60, '#626c84'), (33, 40, 95, '#868ea2')):
+    rect(x0, cy, x1, cy + 1, c, tgt=EL); rect(x0 + 6, cy - 1, x1 - 10, cy - 1, c, tgt=EL)
+for x in range(0, DOOR):                                       # Sinai mountains
+    top = 40 + int(5 * abs(((x * 5) % 37) - 18) / 18) - int(7 * max(0, 1 - abs(x - 24) / 26)) + int(7 * max(0, (x - 60) / 36))
+    rect(x, top, x, 54, '#6e4a4a', tgt=EL); px([(x, top)], '#8a5e58', tgt=EL)
+rect(0, 53, DOOR - 1, 56, '#4e6e86', tgt=EL)                   # Gulf of Aqaba
+for x in range(2, DOOR, 5): px([(x, 54)], '#8ab0c8', tgt=EL)
+rect(0, 57, DOOR - 1, 70, '#d8d2c4', tgt=EL)                   # town
+for _ in range(22):
+    x, y, w, h = R.randrange(0, DOOR - 6), R.randrange(57, 68), R.randint(5, 10), R.randint(3, 5)
+    rect(x, y, min(DOOR - 1, x + w), y + h, R.choice(['#f2efe8', '#e6e0d4', '#ece6da']), tgt=EL)
+    rect(min(DOOR - 1, x + w), y, min(DOOR - 1, x + w), y + h, '#b8b0a0', tgt=EL)
     if R.random() < .5: px([(x + 2, y + 2)], '#6a6a72', tgt=EL)
-part(lambda d: d.chord((50, 58, 62, 70), 180, 360), '#e0b640', line=False, shade=False, tgt=EL)   # gold dome
-rect(50, 64, 62, 70, '#ece6da', tgt=EL)
-rect(124, 50, 126, 68, '#f4f2ee', tgt=EL); px([(125, 48), (125, 49)], '#f4f2ee', tgt=EL); rect(123, 54, 127, 55, '#d8d2c4', tgt=EL)
-part(lambda d: d.chord((114, 60, 124, 70), 180, 360), '#efe8d8', line=False, shade=False, tgt=EL)
-for (x, y) in ((70, 66), (92, 70), (106, 64), (132, 70)):    # palms
+part(lambda d: d.chord((12, 50, 26, 64), 180, 360), '#e0b640', line=False, shade=False, tgt=EL)    # gold dome
+rect(12, 57, 26, 62, '#ece6da', tgt=EL)
+rect(72, 40, 74, 60, '#f4f2ee', tgt=EL); px([(73, 38), (73, 39)], '#f4f2ee', tgt=EL); rect(71, 45, 75, 46, '#d8d2c4', tgt=EL)   # white minaret
+part(lambda d: d.chord((62, 52, 72, 62), 180, 360), '#efe8d8', line=False, shade=False, tgt=EL)
+for (x, y) in ((36, 56), (52, 60), (86, 58)):                 # palms
     rect(x, y, x, y + 12, '#6a5040', tgt=EL)
     for dx, dy in ((-3, -1), (-2, -2), (-1, -2), (1, -2), (2, -2), (3, -1), (-4, 0), (4, 0)): px([(x + dx, y + dy)], '#3f6a3a', tgt=EL)
-for _ in range(10):
-    x, y = R.randrange(WX0, WX1 - 6), R.randrange(70, 82)
+for _ in range(8):
+    x, y = R.randrange(0, DOOR - 8), R.randrange(62, 70)
     part(lambda d, x=x, y=y: d.ellipse((x, y, x + 8, y + 5)), '#4f7a3a', line=False, shade=False, tgt=EL)
-for x in (WX0 + 31, WX0 + 63): rect(x, WY0, x + 1, WY1, '#d8cfb4', tgt=EL)
-rect(WX0, 48, WX1, 48, '#d8cfb4', tgt=EL)
-for y in (156, 161, 166): rect(9, y, 31, y + 2, '#ff6a2a', tgt=EL); rect(9, y + 1, 31, y + 1, '#ffb070', tgt=EL)
-for x in range(9, 32, 3): rect(x, 154, x, 170, '#6a6a72', tgt=EL)
+# white parapet with a lattice band (as on the photo)
+rect(0, 68, DOOR - 1, 84, '#f0ece4', tgt=EL); rect(0, 67, DOOR - 1, 68, '#faf8f2', tgt=EL)
+for x in range(2, DOOR - 2, 6):
+    for k in range(3): px([(x + k, 73 - k), (x + k, 73 + k), (x + 5 - k, 73 - k), (x + 5 - k, 73 + k)], '#cfc8ba', tgt=EL)
+rect(0, 84, DOOR - 1, 85, '#c9c2b4', tgt=EL)
+# concrete terrace floor
+rect(0, 86, DOOR - 1, AH, '#cdc8be', tgt=EL)
+for _ in range(120): px([(R.randrange(0, DOOR), R.randrange(86, AH))], R.choice(['#c2bdb2', '#d6d1c8', '#bab4a8']), tgt=EL)
+for y in range(96, AH, 20): rect(0, y, DOOR - 1, y, '#bfb9ae', tgt=EL)
+# wooden folding table + chairs, the spray bottle
+WOOD = '#cc9450'
+part(lambda d: d.rectangle((14, 98, 44, 104)), WOOD, tgt=EL)
+for x in range(15, 44, 3): rect(x, 99, x, 103, '#b07c3c', tgt=EL)
+part(lambda d: d.polygon([(18, 104), (21, 104), (40, 122), (37, 122)]), WOOD, tgt=EL); part(lambda d: d.polygon([(37, 104), (40, 104), (21, 122), (18, 122)]), WOOD, tgt=EL)
+for (x0, flip) in ((2, 1), (50, -1)):
+    part(lambda d, x0=x0: d.rectangle((x0, 88, x0 + 10, 100)), WOOD, tgt=EL)
+    for y in (90, 93, 96): rect(x0 + 1, y, x0 + 9, y, '#b07c3c', tgt=EL)
+    part(lambda d, x0=x0: d.rectangle((x0, 104, x0 + 10, 107)), WOOD, tgt=EL)
+    part(lambda d, x0=x0: d.polygon([(x0, 100), (x0 + 2, 100), (x0 + 10, 122), (x0 + 8, 122)]), WOOD, tgt=EL)
+    part(lambda d, x0=x0: d.polygon([(x0 + 8, 100), (x0 + 10, 100), (x0 + 2, 122), (x0, 122)]), WOOD, tgt=EL)
+box(34, 91, 37, 98, '#e88a20', tgt=EL); rect(34, 89, 36, 90, '#f4f4f4', tgt=EL)
+# palm fronds hanging in from the top-left corner (depth)
+for (x, y) in ((0, 0), (6, 4), (12, 2), (2, 9), (18, 6), (9, 12)):
+    part(lambda d, x=x, y=y: d.ellipse((x - 4, y - 2, x + 8, y + 4)), '#2f5a30', line=False, shade=False, tgt=EL)
+# the doorway: frame + the pine door swung open onto the terrace
+rect(DOOR - 3, 4, DOOR, 112, '#d8cfb4', tgt=EL); rect(0, 3, DOOR, 4, '#d8cfb4', tgt=EL)
+part(lambda d: d.polygon([(DOOR - 4, 6), (DOOR - 16, 12), (DOOR - 16, 104), (DOOR - 4, 110)]), '#d9a45c', tgt=EL)
+part(lambda d: d.polygon([(DOOR - 6, 14), (DOOR - 14, 18), (DOOR - 14, 52), (DOOR - 6, 50)]), '#dcaa64', shade=False, tgt=EL)
+part(lambda d: d.polygon([(DOOR - 6, 60), (DOOR - 14, 62), (DOOR - 14, 98), (DOOR - 6, 100)]), '#dcaa64', shade=False, tgt=EL)
+px([(DOOR - 13, 58), (DOOR - 13, 59)], '#c9a063', tgt=EL)
+# heater bars (self-lit)
+for y in (180, 185, 190): rect(122, y, 144, y + 2, '#ff6a2a', tgt=EL); rect(122, y + 1, 144, y + 1, '#ffb070', tgt=EL)
+for x in range(122, 145, 3): rect(x, 178, x, 194, '#6a6a72', tgt=EL)
 
 # =====================================================================
 # FRONT: chairs, characters, the shared desk across the cut
@@ -298,9 +328,9 @@ light(220, 112, 70, (1.0, .82, .86), .42, ry=.6)
 light(274, 140, 66, (1.0, .74, .42), 1.0, cone=lambda x, y: y > 112 and abs(x - 272) < (y - 108) * 1.1)
 light(159, 128, 34, (1.0, .35, .30), .35)
 LR = L
-L = newL((.72, .70, .74))                                      # Dahab, overcast afternoon
-light(92, 50, 130, (.85, .9, 1.0), .4, ry=.7)
-light(20, 164, 60, (1.0, .45, .15), 1.0)
+L = newL((.70, .68, .72))                                      # Dahab, overcast afternoon
+light(70, 100, 130, (.9, .92, 1.0), .45, ry=.8)                # daylight through the open door
+light(133, 186, 56, (1.0, .45, .15), 1.0)                      # heater
 light(88, 128, 26, (.7, .8, 1.0), .5)
 light(100, 116, 40, (.6, .78, 1.0), .5)
 light(159, 128, 34, (1.0, .35, .30), .3)
@@ -421,6 +451,10 @@ for dx, dy in ((0, -1), (0, 0), (0, 1), (-1, 0), (1, 0)): px([(307 + dx, 37 + dy
 # red member pins blinking in the city behind the glass
 for (x, y) in ((96, 58), (134, 56), (168, 60), (205, 55), (236, 59), (150, 63)):
     px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff9aa0', tgt=E)
+for i, x in enumerate(range(176, 256, 7)):                                   # uni bunting across the top of the glass
+    c = ['#24386a', '#9c9890'][i % 2]
+    part(lambda d, x=x, c=c: d.polygon([(x, 8), (x + 6, 8), (x + 3, 13)]), c, line=False, shade=False, tgt=E)
+rect(174, 7, 258, 7, '#9a9aa8', tgt=E)
 rect(265, 110, 274, 111, '#fff0c8', tgt=E2)
 rect(198, 126, 214, 126, '#cfe0ff', tgt=E2)
 for y in range(126, 139):                                                    # iPad screen: photo grid
@@ -438,7 +472,7 @@ for y in range(AH):
     for x in range(AW):
         if x < sx - 2:
             IP[x, y] = LP[x, y]
-            if 8 <= x <= 32 and 153 <= y <= 171: GP[x, y] = ELp[x, y]    # only the heater glows on the Dahab side
+            if 121 <= x <= 145 and 177 <= y <= 195: GP[x, y] = ELp[x, y]    # only the heater glows on the Dahab side
         elif x > sx + 1: IP[x, y] = RP[x, y]; GP[x, y] = ERp[x, y]
         else: IP[x, y] = (12, 8, 14, 255) if x in (int(sx - 2), int(sx + 1)) else (250, 244, 228, 255)
 img.alpha_composite(front); img.alpha_composite(emis2)
@@ -459,17 +493,18 @@ if '--site' in sys.argv:
         size=[AW, AH], cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
         chips=dict(gleb=[96, 92], sude=[224, 92]),
         tags=dict(roadmap=[262, 44]),
-        captions=dict(gleb=[60, 16, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
+        captions=dict(gleb=[60, 8, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
         pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
             dict(id='backpack', r=[43, 165, 67, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
-            dict(id='creatine', r=[5, 27, 15, 36], tr='Kreatin', en='Creatine'),
-            dict(id='creed', r=[16, 26, 23, 36], tr='Creed Royal Water', en='Creed Royal Water'),
-            dict(id='cap', r=[5, 33, 30, 49], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),
-            dict(id='trophy', r=[29, 35, 41, 47], tr='Hackathon kupası', en='Hackathon trophy'),
-            dict(id='heater', r=[4, 147, 37, 177], tr='Dahab kışı: kuvars ısıtıcı', en='Dahab winter: quartz heater'),
+            dict(id='terrace', r=[0, 86, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
+            dict(id='creatine', r=[103, 15, 113, 24], tr='Kreatin', en='Creatine'),
+            dict(id='creed', r=[114, 14, 121, 24], tr='Creed Royal Water', en='Creed Royal Water'),
+            dict(id='cap', r=[119, 33, 144, 49], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),
+            dict(id='trophy', r=[142, 35, 154, 47], tr='Hackathon kupası', en='Hackathon trophy'),
+            dict(id='heater', r=[115, 171, 151, 199], tr='Dahab kışı: kuvars ısıtıcı', en='Dahab winter: quartz heater'),
             dict(id='thermos', r=[35, 123, 42, 147], tr='Girişimciler Co. termosu', en='Girişimciler Co. thermos'),
             dict(id='glasses', r=[43, 127, 57, 147], tr='Çay', en='Tea'),
             dict(id='airpods', r=[59, 140, 75, 150], tr='AirPods', en='AirPods'),
@@ -482,7 +517,11 @@ if '--site' in sys.argv:
             dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
             dict(id='badge', r=[175, 149, 189, 161], tr='Hackathon yaka kartı', en='Hackathon badge'),
             dict(id='duck', r=[251, 143, 264, 157], tr='Hata ayıklama ördeği', en='Debugging duck'),
-            dict(id='vinyl', r=[301, 85, 317, 101], tr='Plak', en='Vinyl record'),
+            dict(id='pennant', r=[301, 43, 319, 57], tr='Sude\'nin üniversite flaması', en='Sude\'s university pennant'),
+            dict(id='bunting', r=[174, 6, 258, 14], tr='Üniversite bayrakları', en='University bunting'),
+            dict(id='coldbrew', r=[269, 81, 275, 98], tr='Cold brew', en='Cold brew'),
+            dict(id='salep', r=[278, 88, 287, 98], tr='Salep', en='Salep'),
+            dict(id='sweatshirt', r=[295, 94, 319, 117], tr='Sude\'nin üniversite sweatshirt\'ü', en='Sude\'s university sweatshirt'),
         ],
     )
     (site / 'office-v2.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
