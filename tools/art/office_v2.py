@@ -260,7 +260,7 @@ front = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); P = front.load()
 part(lambda d: d.rounded_rectangle((80, 102, 112, 142), 3), '#d9a45c')        # Gleb: pine slatted folding chair
 for y in range(106, 140, 5): rect(83, y, 109, y + 1, '#b8823e')
 part(lambda d: d.rounded_rectangle((209, 104, 239, 142), 6), '#26222e')       # Sude: mesh chair
-front_chairs = front.copy()                                   # Girco-style busts go in after the upscale, between the chairs and the desk
+front.alpha_composite(chibi.gleb(), (74, 92)); front.alpha_composite(chibi.sude(), (202, 92)); P = front.load()
 TX0, TX1, TT, TF, MID = 34, 286, 140, 166, 160
 box(TX0, TT, MID, TF, '#eadfc8')                                # Dahab half: pale white oak, Apple Store style
 for y in (147, 154, 161): rect(TX0 + 2, y, MID - 1, y, '#ddcfb2')
@@ -321,8 +321,6 @@ eline([(282, 150), (282, 112), (276, 106)], '#2a2232', front); eline([(283, 150)
 box(276, 148, 288, 152, '#2a2232')
 part(lambda d: d.polygon([(264, 104), (276, 102), (278, 110), (266, 114)]), '#2a2232')
 
-# everything drawn after the chairs (desk, laptops, props) stays in front of the busts
-over_mask = ImageChops.difference(front, front_chairs).convert('L').point(lambda v: 255 if v else 0)
 # ================= lighting (one light map per panel) =================
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
 def newL(amb): return [[list(amb) for _ in range(AW)] for _ in range(AH)]
@@ -512,23 +510,6 @@ glow_src = emis.resize((AW * S, AH * S), Image.NEAREST).convert('RGB')
 for r, k in ((14, .55), (48, .45)):
     b = glow_src.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: int(v * k))
     big = ImageChops.add(big, b)
-# Gleb and Sude as Girco-style busts (2.5x the scene's pixel density), tucked behind the desk and its props
-import girco
-snap = big.copy()
-over_mask = ImageChops.lighter(over_mask, emis2.split()[3].point(lambda v: 255 if v else 0))
-big = big.convert('RGBA')
-for fn, cx, top, tint in ((girco.gleb, 96, 96, (.98, .93, .86)), (girco.sude, 224, 96, (.80, .74, .90))):
-    bust = fn(); bw, bh = bust.size
-    tall = Image.new('RGBA', (bw, bh + 30), (0, 0, 0, 0)); tall.alpha_composite(bust)
-    for k in range(30): tall.paste(bust.crop((0, bh - 2, bw, bh - 1)), (0, bh + k))    # torso continues down behind the desk
-    q = tall.load()
-    for yy in range(tall.height):
-        for xx in range(bw):
-            r, g, b2, a = q[xx, yy]
-            if a: q[xx, yy] = (int(r * tint[0]), int(g * tint[1]), int(b2 * tint[2]), a)
-    big.alpha_composite(tall.resize((bw * 2, tall.height * 2), Image.NEAREST), (int(cx * S - bw), top * S))
-big.paste(snap, (0, 0), over_mask.resize((AW * S, AH * S), Image.NEAREST))
-big = big.convert('RGB')
 # hi-res props on top (2.5x the scene's pixel density), lit to match the night studio
 import props
 car = props.challenger()
@@ -562,7 +543,7 @@ if '--site' in sys.argv:
     big.save(site / 'office-v2.webp', 'WEBP', quality=90, method=6)
     meta = dict(
         size=[AW, AH], cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
-        chips=dict(gleb=[96, 96], sude=[224, 96]),
+        chips=dict(gleb=[96, 92], sude=[224, 92]),
         tags=dict(roadmap=[262, 44]),
         captions=dict(gleb=[60, 8, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
         pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],

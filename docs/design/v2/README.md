@@ -34,7 +34,3 @@ On the site, comic caption boxes show the live local time in each city: `DAHAB 1
 
 Render: `python3 tools/art/office_v2.py` (this file) and `python3 tools/art/office_v2.py --site` (`assets/office-v2.webp` and `.json`).
 Characters: `tools/art/chibi.py`. The v1 scene is kept in `docs/design/v1/`.
-
-## Characters (Girco style)
-
-Gleb and Sude are Girco-style busts (`tools/art/girco.py`) in place of the chibi figures: realistic proportions, 5-tone banded volume, warm outline, drawn at 2.5x the scene density and composited after the upscale. Everything drawn after the chairs (desk, laptops, props) is masked back on top, so they sit behind their desks.
