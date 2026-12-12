@@ -230,6 +230,41 @@ def challenger_card():
     return s.img
 
 
+
+def book_stack(k=1.45):
+    """Cosy 'tea party' stack of books for Sude's desk: pastel covers, gold bands, a ribbon bookmark, a teacup on top.
+
+    Drawn from a 36x38 layout scaled by k (vector shapes, so the pixels stay crisp)."""
+    f = lambda v: int(round(v * k))
+    s = Sprite(f(36), f(38))
+    books = ((1, 34, 30, 37, '#d97a8e', '#f2c45a', False, '#f8e4ea'),     # dusty rose, spine out
+             (4, 32, 24, 30, '#8fb89a', '#f2c45a', True, '#d8ecdc'),       # sage, page edges out
+             (2, 30, 18, 24, '#f0e2c4', '#a8643a', False, '#ffffff'),      # cream with brown bands
+             (6, 29, 12, 18, '#b9a0d8', '#f2c45a', True, '#e4d8f4'))       # lavender, page edges out
+    for (x0, x1, y0, y1, c, band, pages, hi) in books:
+        X0, X1, Y0, Y1 = f(x0), f(x1), f(y0), f(y1)
+        s.d.rounded_rectangle((X0, Y0, X1, Y1), 2, fill=hexc(c) + (255,), outline=OUTL + (255,))
+        s.line([(X0 + 2, Y0 + 1), (X1 - 2, Y0 + 1)], hi)
+        s.line([(X0 + 2, Y1 - 1), (X1 - 2, Y1 - 1)], '#5a3a4a')
+        if pages:                                             # cream page block with fine lines
+            s.rect(X0 + 3, Y0 + 2, X1 - 2, Y1 - 2, '#fbf2dc')
+            for yy in range(Y0 + 3, Y1 - 1, 2): s.line([(X0 + 4, yy), (X1 - 3, yy)], '#e6d6b4')
+        else:                                                 # spine: gold bands and a title label
+            for bx in (X0 + f(4), X1 - f(5)): s.rect(bx, Y0 + 1, bx + 1, Y1 - 1, band); s.px([(bx, Y0 + 2)], '#fff0b0')
+            mx, my = (X0 + X1) // 2, (Y0 + Y1) // 2
+            s.rect(mx - f(4), Y0 + 2, mx + f(4), Y1 - 2, '#fbf2dc'); s.line([(mx - f(3), my), (mx + f(3), my)], '#8a5a4a')
+    s.rect(f(24), f(30), f(24) + 1, f(35), '#c8323c'); s.px([(f(24), f(35) + 1), (f(24) + 1, f(35) + 2)], '#c8323c')   # ribbon bookmark
+    # teacup on a saucer, with steam
+    s.d.ellipse((f(9), f(10), f(27), f(12.5)), fill=hexc('#fbf6f0') + (255,), outline=OUTL + (255,))
+    s.d.chord((f(12), f(0), f(24), f(11)), 0, 180, fill=hexc('#fbf6f0') + (255,), outline=OUTL + (255,))
+    s.d.rectangle((f(12), f(5), f(24), f(6)), fill=hexc('#fbf6f0') + (255,))
+    s.d.polygon([(f(12), f(5)), (f(24), f(5)), (f(24), f(6)), (f(12), f(6))], outline=OUTL + (255,))
+    s.rect(f(12) + 1, f(5) + 1, f(24) - 1, f(5) + 1, '#b8703a')                                 # tea
+    for x in (14, 17, 20): s.px([(f(x), f(8)), (f(x) + 1, f(8)), (f(x), f(8) + 1)], '#e88aa0')   # little pink flowers
+    s.d.arc((f(23), f(5.5), f(28), f(10)), 270, 90, fill=OUTL + (255,), width=1)               # handle
+    for (x, y) in ((16, 2), (17, 1), (19, 2), (20, 0)): s.px([(f(x), f(y))], '#ffffff')
+    return s.img
+
 if __name__ == '__main__':
     import sys
     img = challenger()

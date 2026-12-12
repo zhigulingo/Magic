@@ -618,6 +618,7 @@ put(props.redbull_trophy(), 308, 70)
 put(props.study_books(), 262, 71.6)
 put(props.girco_notebook(), 192, 155, tint=(.82, .76, .9))
 put(props.challenger_card(), 210, 150, tint=(.82, .76, .9))
+put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))                   # Sude's cosy book stack with a teacup
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
@@ -668,6 +669,7 @@ if '--site' in sys.argv:
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
             dict(id='girconote', r=[192, 155, 203, 159], tr='Girişimciler Co. defteri', en='Girişimciler Co. notebook'),
+            dict(id='bookstack', r=[160, 138, 181, 160], tr='Kitap yığını ve bir fincan çay', en='A stack of books and a cup of tea'),
             dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )
