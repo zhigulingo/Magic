@@ -378,7 +378,7 @@ rect(52, 173, 53, 175, '#c9ccd2')
 box(196, 126, 216, 140, '#a4a8b0'); box(194, 140, 218, 143, '#7a808a')
 px([(200, 129), (201, 129), (200, 130), (201, 130)], '#e30a17'); px([(210, 132), (211, 132), (211, 133)], '#ffd03a')
 part(lambda d: d.polygon([(204, 146), (208, 146), (207, 149), (208, 154), (204, 154), (205, 149)]), '#b8521c', shade=False)
-box(176, 150, 188, 160, '#f4f4f4'); rect(176, 150, 188, 152, '#e30a17'); rect(179, 155, 185, 155, '#9a9aa8')
+box(224, 141, 236, 150, '#f4f4f4'); rect(224, 141, 236, 143, '#e30a17'); rect(227, 146, 233, 146, '#9a9aa8')
 part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 158)]), '#f2c200')                     # Lamborghini
 rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
 part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
@@ -654,7 +654,7 @@ if '--site' in sys.argv:
             dict(id='challenger', r=[262, 44, 304, 60], tr='Dodge Challenger · Organic Salep giydirmesi', en='Dodge Challenger · Organic Salep wrap'),
             dict(id='yacht', r=[269, 61, 307, 85], tr='Yat modeli', en='Yacht model'),
             dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
-            dict(id='badge', r=[175, 149, 189, 161], tr='Hackathon yaka kartı', en='Hackathon badge'),
+            dict(id='badge', r=[223, 140, 237, 151], tr='Hackathon yaka kartı', en='Hackathon badge'),
             dict(id='duck', r=[251, 143, 264, 157], tr='Hata ayıklama ördeği', en='Debugging duck'),
             dict(id='mvp', r=[203, 127, 209, 133], tr='"Önce MVP, sonra gerisi."', en='"MVP first, the rest later."'),
             dict(id='ipad', r=[239, 123, 259, 144], tr='Sude\'nin iPad\'i · eskiz', en='Sude\'s iPad · a sketch'),
@@ -669,7 +669,7 @@ if '--site' in sys.argv:
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
             dict(id='girconote', r=[192, 155, 203, 159], tr='Girişimciler Co. defteri', en='Girişimciler Co. notebook'),
-            dict(id='bookstack', r=[160, 138, 181, 160], tr='Kitap yığını ve bir fincan çay', en='A stack of books and a cup of tea'),
+            dict(id='bookstack', r=[160, 138, 192, 160], tr='Hamster çay partisi kitapları', en='Hamster tea-party books'),
             dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )

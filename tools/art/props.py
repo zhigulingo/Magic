@@ -231,12 +231,20 @@ def challenger_card():
 
 
 
+def hamster_face(s, cx, cy):
+    """Tiny hamster face (7x5) for spine labels."""
+    s.px([(cx - 3, cy - 2), (cx + 3, cy - 2)], '#f0a8b0')
+    for x in range(cx - 2, cx + 3): s.px([(x, cy - 1)], '#e8a050')
+    for x in range(cx - 3, cx + 4): s.px([(x, cy), (x, cy + 1)], '#e8a050')
+    for x in range(cx - 1, cx + 2): s.px([(x, cy + 1)], '#fff6ea')
+    s.px([(cx - 2, cy), (cx + 2, cy)], '#1a1418'); s.px([(cx, cy + 1)], '#d0607a')
+
 def book_stack(k=1.45):
     """Cosy 'tea party' stack of books for Sude's desk: pastel covers, gold bands, a ribbon bookmark, a teacup on top.
 
     Drawn from a 36x38 layout scaled by k (vector shapes, so the pixels stay crisp)."""
     f = lambda v: int(round(v * k))
-    s = Sprite(f(36), f(38))
+    s = Sprite(f(36) + 26, f(38))
     books = ((1, 34, 30, 37, '#d97a8e', '#f2c45a', False, '#f8e4ea'),     # dusty rose, spine out
              (4, 32, 24, 30, '#8fb89a', '#f2c45a', True, '#d8ecdc'),       # sage, page edges out
              (2, 30, 18, 24, '#f0e2c4', '#a8643a', False, '#ffffff'),      # cream with brown bands
@@ -252,7 +260,8 @@ def book_stack(k=1.45):
         else:                                                 # spine: gold bands and a title label
             for bx in (X0 + f(4), X1 - f(5)): s.rect(bx, Y0 + 1, bx + 1, Y1 - 1, band); s.px([(bx, Y0 + 2)], '#fff0b0')
             mx, my = (X0 + X1) // 2, (Y0 + Y1) // 2
-            s.rect(mx - f(4), Y0 + 2, mx + f(4), Y1 - 2, '#fbf2dc'); s.line([(mx - f(3), my), (mx + f(3), my)], '#8a5a4a')
+            s.rect(mx - f(4), Y0 + 2, mx + f(4), Y1 - 2, '#fbf2dc')
+            hamster_face(s, mx, my + 1)                       # little hamster on the spine label
     s.rect(f(24), f(30), f(24) + 1, f(35), '#c8323c'); s.px([(f(24), f(35) + 1), (f(24) + 1, f(35) + 2)], '#c8323c')   # ribbon bookmark
     # teacup on a saucer, with steam
     s.d.ellipse((f(9), f(10), f(27), f(12.5)), fill=hexc('#fbf6f0') + (255,), outline=OUTL + (255,))
@@ -263,6 +272,29 @@ def book_stack(k=1.45):
     for x in (14, 17, 20): s.px([(f(x), f(8)), (f(x) + 1, f(8)), (f(x), f(8) + 1)], '#e88aa0')   # little pink flowers
     s.d.arc((f(23), f(5.5), f(28), f(10)), 270, 90, fill=OUTL + (255,), width=1)               # handle
     for (x, y) in ((16, 2), (17, 1), (19, 2), (20, 0)): s.px([(f(x), f(y))], '#ffffff')
+    # a hamster picture book standing beside the stack, cover facing out
+    bx0, by1 = f(36) - 1, f(38) - 1
+    bx1, by0 = bx0 + 25, by1 - 33
+    s.d.rounded_rectangle((bx0, by0, bx1, by1), 2, fill=hexc('#f6d27a') + (255,), outline=OUTL + (255,))
+    s.rect(bx0 + 1, by0 + 1, bx0 + 3, by1 - 1, '#d8a040')                                # spine edge
+    s.d.rectangle((bx0 + 5, by0 + 3, bx1 - 2, by0 + 7), fill=hexc('#fbf2dc') + (255,))   # title plate
+    for x in range(bx0 + 7, bx1 - 3, 3): s.px([(x, by0 + 5), (x + 1, by0 + 5)], '#8a4a3a')
+    s.d.rectangle((bx0 + 5, by0 + 9, bx1 - 2, by1 - 3), fill=hexc('#fbe8ee') + (255,))   # illustration panel
+    cx, cy = (bx0 + bx1) // 2 + 2, by1 - 13
+    s.d.ellipse((cx - 8, cy - 4, cx + 8, cy + 9), fill=hexc('#e8a050') + (255,), outline=OUTL + (255,))    # body
+    s.d.ellipse((cx - 5, cy, cx + 5, cy + 8), fill=hexc('#fff6ea') + (255,))                              # belly
+    s.d.ellipse((cx - 7, cy - 11, cx + 7, cy + 1), fill=hexc('#e8a050') + (255,), outline=OUTL + (255,))  # head
+    s.d.ellipse((cx - 5, cy - 7, cx + 5, cy + 1), fill=hexc('#fff6ea') + (255,))                          # face
+    for ex in (cx - 6, cx + 4):                                                                          # ears
+        s.d.ellipse((ex - 1, cy - 13, ex + 3, cy - 9), fill=hexc('#f0a8b0') + (255,), outline=OUTL + (255,))
+    s.px([(cx - 3, cy - 5), (cx + 3, cy - 5)], '#1a1418'); s.px([(cx - 3, cy - 6), (cx + 3, cy - 6)], '#1a1418')   # eyes
+    s.px([(cx - 2, cy - 6), (cx + 4, cy - 6)], '#ffffff')
+    s.px([(cx, cy - 3)], '#d0607a')                                                                      # nose
+    s.px([(cx - 5, cy - 3), (cx - 4, cy - 3), (cx + 4, cy - 3), (cx + 5, cy - 3)], '#f08aa0')             # cheeks
+    s.d.rectangle((cx - 3, cy + 2, cx + 3, cy + 5), fill=hexc('#ffffff') + (255,), outline=OUTL + (255,))  # tiny teacup in its paws
+    s.px([(cx - 2, cy + 3), (cx + 2, cy + 3)], '#e88aa0'); s.px([(cx + 4, cy + 3)], '#1a1418')
+    s.px([(cx - 4, cy + 4), (cx + 4, cy + 4)], '#e8a050')                                                 # paws
+    for (x, y) in ((bx0 + 7, by0 + 11), (bx1 - 4, by0 + 12), (bx0 + 6, by1 - 6)): s.px([(x, y), (x + 1, y), (x, y + 1)], '#f2c45a')   # little stars
     return s.img
 
 if __name__ == '__main__':
