@@ -1,0 +1,491 @@
+"""Office scene v2: a comic split-screen call. Gleb in Dahab, Sude in Istanbul, one shared desk.
+
+The two rooms are two comic panels cut by a slanted gutter; the desk with the
+countdown clock runs across the cut. Left: Dahab (whitewashed room, pine
+furniture, the Sinai mountains, the Red Sea, a gold dome and a white minaret,
+palms; Gleb's real desk things on a pale Apple-Store-style oak desk, his green
+tactical backpack on the floor). Right: the v1 night glass studio over Istanbul
+(the Challenger, the yacht, the map screen).
+
+    python3 tools/art/office_v2.py           # docs/design/v2/office.png
+    python3 tools/art/office_v2.py --site    # assets/office-v2.webp + assets/office-v2.json
+"""
+import datetime as dt
+import io
+import pathlib
+import random
+import sys
+
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
+
+HERE = pathlib.Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+OUT = ROOT / "docs" / "design" / "v2"
+sys.path.insert(0, str(HERE))
+import chibi  # noqa: E402
+
+
+def font(name, size):
+    """Load a woff2 from assets/fonts as a TrueType font for PIL."""
+    f = TTFont(ROOT / "assets" / "fonts" / name)
+    f.flavor = None
+    buf = io.BytesIO()
+    f.save(buf)
+    buf.seek(0)
+    return ImageFont.truetype(buf, size)
+
+AW, AH, S = 320, 200, 5
+OUTL = (22, 14, 22)
+base = Image.new('RGBA', (AW, AH), (0, 0, 0, 255)); P = base.load()
+emis = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); E = emis.load()       # self-lit pixels (drawn after lighting)
+R = random.Random(5)
+def hexc(h): h = h.lstrip('#'); return tuple(int(h[i:i+2], 16) for i in (0, 2, 4))
+def ramp(c):
+    r, g, b = hexc(c)
+    return (tuple(min(255, int(v + (255 - v) * .22)) for v in (r, g, b)), (r, g, b), (int(r * .7), int(g * .66), int(b * .75)))
+class Pen:
+    def __init__(self, m): self.d = ImageDraw.Draw(m)
+    def __getattr__(self, n):
+        fn = getattr(self.d, n)
+        def call(*a, **k): k.setdefault('fill', 1); return fn(*a, **k)
+        return call
+def part(fn, color, line=True, shade=True, tgt=None):
+    T = tgt or P
+    m = Image.new('1', (AW, AH), 0); fn(Pen(m)); M = m.load(); hi, mid, sh = ramp(color)
+    ins = lambda x, y: 0 <= x < AW and 0 <= y < AH and M[x, y]
+    for y in range(AH):
+        for x in range(AW):
+            if not M[x, y]: continue
+            edge = not (ins(x-1, y) and ins(x+1, y) and ins(x, y-1) and ins(x, y+1))
+            c = OUTL if (line and edge) else sh if (shade and (not ins(x+2, y) or not ins(x, y+2))) else hi if (shade and (not ins(x-2, y) or not ins(x, y-2))) else mid
+            T[x, y] = c + (255,)
+def box(x0, y0, x1, y1, c, **k): part(lambda d: d.rectangle((x0, y0, x1, y1)), c, **k)
+def rect(x0, y0, x1, y1, c, tgt=None):
+    T = tgt or P
+    for y in range(max(0, y0), min(AH, y1 + 1)):
+        for x in range(max(0, x0), min(AW, x1 + 1)): T[x, y] = hexc(c) + (255,)
+def px(pts, c, tgt=None):
+    T = tgt or P
+    for x, y in pts:
+        if 0 <= x < AW and 0 <= y < AH: T[x, y] = hexc(c) + (255,)
+def eline(pts, c, tgt):
+    ImageDraw.Draw(tgt).line(pts, fill=hexc(c) + (255,), width=1)
+
+# ================= base (unlit) =================
+GX0, GX1, GY0, GY1 = 64, 256, 6, 112          # big glass wall
+rect(0, 0, AW, AH, '#3a3044')                 # side wall panels
+for x in (20, 40, 278, 298): rect(x, 6, x, 112, '#352b3e')
+rect(0, 0, AW, 6, '#1e1826')
+rect(0, 112, AW, AH, '#5a4038')               # dark wood floor
+for i, y in enumerate(range(114, AH, 8)):
+    rect(0, y, AW, y, '#4e362f')
+    for x in range((i * 41) % 97, AW, 97): rect(x, y + 1, x, y + 7, '#4e362f')
+rect(0, 110, GX0 - 1, 112, '#241c2a'); rect(GX1 + 1, 110, AW, 112, '#241c2a')
+part(lambda d: d.ellipse((70, 164, 250, 206)), '#3a3448', shade=False)    # rug
+part(lambda d: d.ellipse((84, 170, 236, 200)), '#443e54', line=False, shade=False)
+# terrace (behind glass, lit later by the city): deck, lounge chairs, planters, string lights
+rect(GX0, 88, GX1, GY1, '#6a5046')
+for y in range(90, GY1, 4): rect(GX0, y, GX1, y, '#5a443c')
+for x0 in (86, 206):
+    box(x0, 96, x0 + 26, 104, '#c9c2b6'); box(x0, 92, x0 + 8, 100, '#c9c2b6'); box(x0 + 2, 104, x0 + 24, 107, '#7a5a44')
+box(150, 98, 170, 104, '#7a5a44')
+for x0 in (66, 244): box(x0, 92, x0 + 10, 106, '#5a5a66'); part(lambda d, x0=x0: d.ellipse((x0 - 2, 82, x0 + 12, 94)), '#3f6a3a')
+# left panel: shelves (ARŞİV) full of details
+for y in (30, 52, 74): box(4, y, 60, y + 2, '#6a4a36')
+box(4, 80, 60, 110, '#2e2632'); rect(32, 82, 32, 108, '#1e1826'); px([(29, 94), (35, 94)], '#c9a063')
+x = 6                                                        # shelf 1: books
+while x < 30:
+    w = R.choice([2, 3]); h = R.randint(10, 14); box(x, 30 - h, x + w, 29, R.choice(['#a0303c', '#2b4d6e', '#d9c7a4', '#4b6b3a']), shade=False); x += w + 1
+# hackathon cap with a signature (shelf 1)
+part(lambda d: d.chord((33, 14, 55, 36), 180, 360), '#1c1c22')
+rect(37, 19, 51, 24, '#e8e4dc')                                                     # white front panel
+px([(38, 22), (39, 21), (40, 22), (41, 20), (42, 22), (43, 21), (44, 23), (45, 21), (46, 22), (47, 21), (48, 22), (49, 20)], '#1c1c22')   # signature
+part(lambda d: d.ellipse((30, 24, 58, 30)), '#e30a17')                              # brim
+px([(50, 17), (51, 17)], '#ffd03a')
+# shelf 2: Lamborghini model + hackathon trophy
+part(lambda d: d.polygon([(8, 50), (12, 45), (22, 43), (30, 46), (34, 50)]), '#f2c200')            # wedge body
+rect(13, 45, 20, 46, '#2a3a4a'); box(10, 48, 14, 51, '#151018'); box(27, 48, 31, 51, '#151018')
+part(lambda d: d.polygon([(42, 38), (54, 38), (52, 44), (44, 44)]), '#e0b33a'); box(46, 44, 50, 48, '#e0b33a'); box(43, 48, 53, 51, '#6a4a36')
+px([(40, 39), (41, 40), (55, 39), (54, 40)], '#e0b33a')
+# shelf 3: binders + globe lamp + rubber-duck-free zone
+x = 6
+while x < 34:
+    box(x, 61, x + 3, 73, R.choice(['#e30a17', '#2b4d6e', '#c98a3c', '#4b6b3a', '#5d4a86']), shade=False); rect(x + 1, 64, x + 2, 65, '#efe2c8'); x += 5
+box(46, 68, 52, 73, '#3a3a44')
+# right panel: roadmap TV, Dodge Challenger (black/red), yacht model, records
+box(262, 16, 316, 42, '#141018')
+for y in (58, 82): box(262, y, 316, y + 2, '#6a4a36')
+part(lambda d: d.polygon([(266, 57), (266, 51), (274, 49), (286, 48), (294, 51), (300, 51), (300, 57)]), '#1a1a20')  # Challenger
+rect(268, 53, 298, 53, '#e30a17'); rect(276, 49, 284, 50, '#3a4a5a')
+box(268, 55, 273, 59, '#0c0c10'); box(291, 55, 296, 59, '#0c0c10'); px([(270, 57), (271, 57), (293, 57), (294, 57)], '#c9ccd2'); px([(299, 53)], '#ff3a3a'); px([(266, 54)], '#fff3c4'); rect(277, 50, 283, 50, '#9fc9dc')
+part(lambda d: d.polygon([(270, 78), (306, 78), (302, 82), (274, 82)]), '#f4f2ee')                 # yacht hull
+rect(274, 76, 300, 77, '#a0704a'); box(280, 72, 292, 76, '#f4f2ee'); rect(283, 73, 290, 74, '#2b4d6e')
+rect(287, 54, 287, 71, '#c9a063') if False else None
+rect(286, 62, 286, 75, '#8a6a4a'); part(lambda d: d.polygon([(287, 62), (296, 73), (287, 73)]), '#efe8da', shade=False)
+box(278, 82, 296, 84, '#6a4a36')
+part(lambda d: d.ellipse((302, 86, 316, 100)), '#151018'); px([(309, 93)], '#e30a17')                # vinyl on the floor shelf
+box(262, 86, 300, 110, '#2e2632'); rect(281, 88, 281, 108, '#1e1826')
+# evil-eye charm hanging by the glass
+rect(70, 6, 70, 22, '#c9c2b6')
+
+# =====================================================================
+# LEFT PANEL: Dahab (own layers, lit by overcast daylight + the heater)
+# =====================================================================
+baseL = Image.new('RGBA', (AW, AH), (0, 0, 0, 255)); emisL = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); EL = emisL.load()
+P = baseL.load()
+rect(0, 0, AW, AH, '#e9e3d8')                                   # whitewashed plaster
+for _ in range(500): px([(R.randrange(0, 170), R.randrange(6, 112))], R.choice(['#e2dccf', '#efe9de']))
+rect(0, 0, 170, 5, '#d6cfc2')
+rect(0, 112, AW, AH, '#eeeae4')                                 # white marble tiles
+for y in range(112, AH, 14): rect(0, y, AW, y, '#c9c4bc')
+for i, y in enumerate(range(112, AH, 14)):
+    for x in range((i * 11) % 22, AW, 22): rect(x, y, x, y + 13, '#c9c4bc')
+for _ in range(14):
+    x, y = R.randrange(0, 170), R.randrange(114, AH)
+    for k in range(R.randint(5, 12)): px([(x + k, y + (k // 3) * (1 if k % 2 else -1))], '#b8b2aa')
+rect(0, 110, 170, 112, '#cfc8bc')
+box(52, 3, 84, 10, '#f4f2ee'); rect(55, 8, 81, 8, '#c9c4bc'); px([(80, 5)], '#5fae55')      # AC unit
+WX0, WY0, WX1, WY1 = 46, 14, 140, 84
+box(WX0 - 4, WY0 - 4, WX1 + 4, WY1 + 4, '#d8cfb4')
+part(lambda d: d.rectangle((WX1 + 4, 10, WX1 + 14, 92)), '#3e2c26')        # curtain
+for x in range(WX1 + 6, WX1 + 14, 3): rect(x, 12, x, 90, '#2e201c')
+# pine shelf: creatine, Creed Royal Water, ribbed glass bottle, sunglasses
+box(2, 36, 42, 39, '#d9a45c')
+box(6, 28, 14, 35, '#f4f2ee'); rect(7, 30, 13, 33, '#3f8a3a'); rect(7, 31, 13, 31, '#a8d070')        # creatine
+box(17, 30, 22, 35, '#dfe6ea'); box(18, 27, 21, 30, '#c9ccd2'); rect(18, 32, 21, 34, '#b0505a')    # Creed
+box(25, 24, 31, 35, '#8fa6c4'); rect(26, 22, 30, 23, '#c9ccd2'); [rect(x, 26, x, 34, '#7a90b0') for x in (26, 28, 30)]
+part(lambda d: d.ellipse((33, 31, 37, 35)), '#2a2a40'); part(lambda d: d.ellipse((37, 31, 41, 35)), '#2a2a40')   # sunglasses
+# pine wardrobe; the signed hackathon cap and the trophy on top
+box(4, 46, 40, 111, '#d9a45c')
+rect(22, 48, 22, 109, '#b8823e'); box(7, 50, 19, 106, '#dcaa64', shade=False); box(25, 50, 37, 106, '#dcaa64', shade=False)
+for (x, y) in ((10, 60), (30, 72), (14, 90), (33, 96), (27, 58)): px([(x, y), (x + 1, y)], '#9a6a30')
+px([(20, 78), (24, 78)], '#6a4a20')
+part(lambda d: d.chord((8, 34, 26, 50), 180, 360), '#1c1c22'); rect(12, 39, 22, 42, '#e8e4dc')
+px([(13, 41), (14, 40), (15, 41), (16, 40), (17, 41), (18, 40), (19, 41), (20, 40)], '#1c1c22')
+part(lambda d: d.ellipse((5, 43, 30, 48)), '#e30a17')
+part(lambda d: d.polygon([(30, 36), (40, 36), (38, 41), (32, 41)]), '#e0b33a'); box(34, 41, 36, 44, '#e0b33a'); box(31, 44, 39, 46, '#6a4a36')
+# quartz heater on the floor
+box(4, 150, 36, 176, '#3a3a40'); rect(8, 154, 32, 170, '#2a2a30'); rect(6, 148, 34, 149, '#8a8a92')
+# wooden folding ladder-stool by the curtain
+part(lambda d: d.polygon([(146, 96), (152, 96), (160, 132), (154, 132)]), '#d9a45c')
+box(147, 110, 158, 113, '#dcaa64'); box(150, 122, 161, 125, '#dcaa64')
+
+# the Dahab view (self-lit daylight)
+P = base.load()
+sky = [(WY0, '#5a6478'), (22, '#6a7488'), (30, '#7e889c'), (38, '#9aa2b4'), (46, '#b4b8c4'), (52, '#c8cad0')]
+for y in range(WY0, WY1 + 1):
+    c = sky[0][1]
+    for yy, cc in sky:
+        if y >= yy: c = cc
+    rect(WX0, y, WX1, y, c, tgt=EL)
+for (cy, x0, x1, c) in ((20, 46, 120, '#4e566a'), (26, 70, 140, '#59627a'), (33, 46, 100, '#646e84'), (41, 90, 140, '#8a92a6')):
+    rect(x0, cy, x1, cy + 1, c, tgt=EL)
+for x in range(WX0, WX1 + 1):                                  # Sinai mountains
+    t = (x - WX0) / (WX1 - WX0)
+    top = 50 + int(5 * abs(((x * 5) % 37) - 18) / 18) - int(6 * max(0, 1 - abs(t - .25) * 3)) + int(8 * max(0, t - .55))
+    if top < 62: rect(x, top, x, 62, '#6e4a4a', tgt=EL); px([(x, top)], '#8a5e58', tgt=EL)
+rect(WX0, 61, WX1, 63, '#4e6e86', tgt=EL)                     # Gulf of Aqaba
+for x in range(WX0 + 2, WX1, 5): px([(x, 62)], '#8ab0c8', tgt=EL)
+rect(WX0, 64, WX1, WY1, '#d8d2c4', tgt=EL)
+for _ in range(26):
+    x, y, w, h = R.randrange(WX0, WX1 - 6), R.randrange(64, 80), R.randint(5, 10), R.randint(3, 6)
+    rect(x, y, min(WX1, x + w), min(WY1, y + h), R.choice(['#f2efe8', '#e6e0d4', '#ece6da']), tgt=EL)
+    rect(min(WX1, x + w), y, min(WX1, x + w), min(WY1, y + h), '#b8b0a0', tgt=EL)
+    if R.random() < .5: px([(x + 2, y + 2)], '#6a6a72', tgt=EL)
+part(lambda d: d.chord((50, 58, 62, 70), 180, 360), '#e0b640', line=False, shade=False, tgt=EL)   # gold dome
+rect(50, 64, 62, 70, '#ece6da', tgt=EL)
+rect(124, 50, 126, 68, '#f4f2ee', tgt=EL); px([(125, 48), (125, 49)], '#f4f2ee', tgt=EL); rect(123, 54, 127, 55, '#d8d2c4', tgt=EL)
+part(lambda d: d.chord((114, 60, 124, 70), 180, 360), '#efe8d8', line=False, shade=False, tgt=EL)
+for (x, y) in ((70, 66), (92, 70), (106, 64), (132, 70)):    # palms
+    rect(x, y, x, y + 12, '#6a5040', tgt=EL)
+    for dx, dy in ((-3, -1), (-2, -2), (-1, -2), (1, -2), (2, -2), (3, -1), (-4, 0), (4, 0)): px([(x + dx, y + dy)], '#3f6a3a', tgt=EL)
+for _ in range(10):
+    x, y = R.randrange(WX0, WX1 - 6), R.randrange(70, 82)
+    part(lambda d, x=x, y=y: d.ellipse((x, y, x + 8, y + 5)), '#4f7a3a', line=False, shade=False, tgt=EL)
+for x in (WX0 + 31, WX0 + 63): rect(x, WY0, x + 1, WY1, '#d8cfb4', tgt=EL)
+rect(WX0, 48, WX1, 48, '#d8cfb4', tgt=EL)
+for y in (156, 161, 166): rect(9, y, 31, y + 2, '#ff6a2a', tgt=EL); rect(9, y + 1, 31, y + 1, '#ffb070', tgt=EL)
+for x in range(9, 32, 3): rect(x, 154, x, 170, '#6a6a72', tgt=EL)
+
+# =====================================================================
+# FRONT: chairs, characters, the shared desk across the cut
+# =====================================================================
+front = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); P = front.load()
+part(lambda d: d.rounded_rectangle((80, 102, 112, 142), 3), '#d9a45c')        # Gleb: pine slatted folding chair
+for y in range(106, 140, 5): rect(83, y, 109, y + 1, '#b8823e')
+part(lambda d: d.rounded_rectangle((209, 104, 239, 142), 6), '#26222e')       # Sude: mesh chair
+front.alpha_composite(chibi.gleb(), (74, 92)); front.alpha_composite(chibi.sude(), (202, 92)); P = front.load()
+TX0, TX1, TT, TF, MID = 34, 286, 140, 166, 160
+box(TX0, TT, MID, TF, '#eadfc8')                                # Dahab half: pale white oak, Apple Store style
+for y in (147, 154, 161): rect(TX0 + 2, y, MID - 1, y, '#ddcfb2')
+for x in range(TX0 + 9, MID, 23): px([(x, 150), (x + 1, 150), (x + 6, 157)], '#d4c4a4')
+box(MID, TT, TX1, TF, '#2e2a32'); rect(MID + 1, TT + 2, TX1 - 2, TT + 2, '#4a4452')     # Istanbul half: dark
+box(TX0, TF, MID, TF + 6, '#d8c9aa'); box(MID, TF, TX1, TF + 6, '#1e1a22')
+box(TX0 + 6, TF + 6, TX0 + 11, TF + 26, '#d8c9aa'); box(TX1 - 12, TF + 6, TX1 - 7, TF + 26, '#1e1a22')
+# Gleb's desk (from the photos)
+box(36, 124, 41, 146, '#1a1a20'); rect(37, 129, 40, 134, '#e30a17'); rect(37, 136, 40, 137, '#f4f4f4')     # thermos with Girco stickers
+for x0, h, tea in ((44, 18, False), (51, 12, True)):                                                      # ribbed glasses
+    box(x0, 146 - h, x0 + 5, 146, '#c9ccd2', shade=False)
+    for xx in range(x0 + 1, x0 + 5, 2): rect(xx, 147 - h, xx, 145, '#a9aeb8')
+    if tea: rect(x0 + 1, 140, x0 + 4, 145, '#6a3418')
+box(60, 141, 74, 149, '#f2a6b8'); box(64, 142, 70, 147, '#f8f8fa')                                     # pink towel + AirPods
+part(lambda d: d.polygon([(78, 124), (96, 124), (98, 140), (80, 140)]), '#2a2a30')                     # iPad on its keyboard
+box(78, 140, 99, 143, '#2a2a30')
+box(100, 126, 120, 140, '#1c1c22'); box(98, 140, 122, 143, '#2a2a30'); px([(109, 132), (110, 132)], '#c9ccd2')   # black MacBook
+part(lambda d: d.polygon([(38, 155), (52, 153), (56, 158), (40, 160)]), '#1a1a20')                    # XR glasses + cable
+eline([(56, 157), (66, 160), (76, 156)], '#1a1a20', front); P = front.load()
+box(62, 151, 67, 156, '#f4f4f6')                                                                       # charger
+part(lambda d: d.polygon([(70, 160), (78, 155), (84, 157), (76, 162)]), '#c8e832'); rect(79, 155, 84, 156, '#c9ccd2')   # Spyderco
+box(88, 151, 97, 158, '#e30a17'); [px([(x, y)], '#a80a14') for x in (90, 93, 96) for y in (153, 156)]                  # Samsung SSD
+for i, c in enumerate(('#e0306a', '#ffd03a', '#2b6ed8', '#3f9a3a', '#c9ccd2')): rect(100 + i, 161 - i, 114 + i, 161 - i, c)   # glitter pens
+part(lambda d: d.ellipse((116, 151, 124, 159)), '#1a1a20'); px([(118, 154), (120, 154), (119, 156), (121, 155)], '#e30a17')  # Girco pin
+# Gleb's green tactical backpack with the I<3SG tag, on the floor by the desk
+part(lambda d: d.rounded_rectangle((44, 170, 66, 197), 4), '#5a663c')
+part(lambda d: d.rounded_rectangle((47, 166, 52, 176), 2), '#4a542f'); part(lambda d: d.rounded_rectangle((58, 166, 63, 176), 2), '#4a542f')   # straps
+rect(64, 172, 64, 195, '#8a7a5a')                                                                     # zipper
+rect(47, 186, 63, 186, '#4a542f'); px([(55, 188)], '#3a3a2a')
+box(49, 176, 57, 187, '#1e3a8a'); px([(51, 178), (53, 178), (54, 178), (52, 180), (53, 180), (51, 183), (52, 183), (54, 183), (55, 183), (51, 184), (54, 185)], '#ffffff')   # I<3SG tag
+rect(52, 173, 53, 175, '#c9ccd2')
+# Sude's desk (Istanbul)
+box(196, 126, 216, 140, '#a4a8b0'); box(194, 140, 218, 143, '#7a808a')
+px([(200, 129), (201, 129), (200, 130), (201, 130)], '#e30a17'); px([(210, 132), (211, 132), (211, 133)], '#ffd03a')
+part(lambda d: d.polygon([(204, 146), (208, 146), (207, 149), (208, 154), (204, 154), (205, 149)]), '#b8521c', shade=False)
+box(176, 150, 188, 160, '#f4f4f4'); rect(176, 150, 188, 152, '#e30a17'); rect(179, 155, 185, 155, '#9a9aa8')
+part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 158)]), '#f2c200')                     # Lamborghini
+rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
+part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
+box(266, 146, 273, 155, '#e9e2d6'); px([(274, 149), (274, 150)], '#1a1016')
+# flip clock on the cut
+CX0, CY0, CX1, CY1 = 126, 108, 192, 142
+box(CX0, CY0, CX1, CY1, '#2a2522'); rect(CX0 + 1, CY0 + 1, CX1 - 1, CY0 + 1, '#4a423c')
+cards = []
+for i in range(4):
+    x = CX0 + 3 + i * 16
+    box(x, CY0 + 4, x + 14, CY0 + 24, '#2e2826', shade=False)
+    rect(x + 1, CY0 + 14, x + 13, CY0 + 23, '#221d1b'); rect(x, CY0 + 14, x + 14, CY0 + 14, '#0d0a09')
+    cards.append((x, CY0 + 4, x + 14, CY0 + 24))
+box(CX0 + 6, CY1, CX0 + 12, CY1 + 3, '#1a1416'); box(CX1 - 12, CY1, CX1 - 6, CY1 + 3, '#1a1416')
+eline([(282, 150), (282, 112), (276, 106)], '#2a2232', front); eline([(283, 150), (283, 112), (277, 106)], '#2a2232', front); P = front.load()
+box(276, 148, 288, 152, '#2a2232')
+part(lambda d: d.polygon([(264, 104), (276, 102), (278, 110), (266, 114)]), '#2a2232')
+
+# ================= lighting (one light map per panel) =================
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+def newL(amb): return [[list(amb) for _ in range(AW)] for _ in range(AH)]
+L = None
+def light(cx, cy, r, col, k, ry=1.0, cone=None):
+    cr, cg, cb = col
+    for y in range(max(0, int(cy - r * ry)), min(AH, int(cy + r * ry))):
+        for x in range(max(0, int(cx - r)), min(AW, int(cx + r))):
+            dx, dy = (x - cx) / r, (y - cy) / (r * ry)
+            d = (dx * dx + dy * dy) ** .5
+            if d >= 1: continue
+            if cone and not cone(x, y): continue
+            v = k * (1 - d) ** 1.6
+            q = int(v * 14 + BAYER[y % 4][x % 4] / 16) / 14
+            if q <= 0: continue
+            l = L[y][x]; l[0] += cr * q; l[1] += cg * q; l[2] += cb * q
+
+L = newL((.30, .27, .44))                                      # Istanbul night
+light(160, 96, 150, (1.0, .72, .45), .45, ry=.5)
+light(160, 100, 110, (.75, .6, 1.0), .35, ry=.35)
+for x in (160, 288): light(x, 10, 34, (1.0, .85, .65), .5, ry=2.2)
+for x in range(264, 316, 8): light(x, 61, 14, (1.0, .15, .2), .7, ry=1.2)
+light(289, 30, 40, (.55, .5, 1.0), .6)
+light(220, 116, 40, (.6, .78, 1.0), 1.0)
+light(220, 112, 70, (1.0, .82, .86), .42, ry=.6)
+light(274, 140, 66, (1.0, .74, .42), 1.0, cone=lambda x, y: y > 112 and abs(x - 272) < (y - 108) * 1.1)
+light(159, 128, 34, (1.0, .35, .30), .35)
+LR = L
+L = newL((.72, .70, .74))                                      # Dahab, overcast afternoon
+light(92, 50, 130, (.85, .9, 1.0), .4, ry=.7)
+light(20, 164, 60, (1.0, .45, .15), 1.0)
+light(88, 128, 26, (.7, .8, 1.0), .5)
+light(100, 116, 40, (.6, .78, 1.0), .5)
+light(159, 128, 34, (1.0, .35, .30), .3)
+LL = L
+def seam(y): return 170 - 16 * min(y, 112) / 112 if y <= 112 else 154
+def apply(layer, pick):
+    out = layer.load()
+    for y in range(AH):
+        for x in range(AW):
+            c = out[x, y]
+            if not c[3]: continue
+            l = pick(x, y)[y][x]
+            out[x, y] = (min(255, int(c[0] * l[0])), min(255, int(c[1] * l[1])), min(255, int(c[2] * l[2])), c[3])
+apply(base, lambda x, y: LR); apply(baseL, lambda x, y: LL); apply(front, lambda x, y: LL if x < 160 else LR)
+emis2 = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); E2 = emis2.load()
+# ================= emissive (self-lit) =================
+# night sky with stars, crescent and star, warm-lit clouds (the Girco-style Istanbul view)
+HZ = 62
+for y in range(GY0, 72):
+    t = (y - GY0) / (72 - GY0)
+    c = '#0c0a14' if t < .3 else '#120e1c' if t < .55 else '#1c1520' if t < .8 else '#2a1d18'
+    rect(GX0, y, GX1, y, c, tgt=E)
+for _ in range(40): px([(R.randrange(GX0, GX1), R.randrange(GY0, 40))], R.choice(['#e9e2d0', '#8a8070', '#8a8070']), tgt=E)
+part(lambda d: d.ellipse((92, 12, 106, 26)), '#e8dcc0', line=False, shade=False, tgt=E)
+part(lambda d: d.ellipse((96, 10, 110, 24)), '#0c0a14', line=False, shade=False, tgt=E)
+for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)): px([(113 + dx, 17 + dy)], '#e8dcc0', tgt=E)
+for (cx, cy, w) in ((92, 34, 30), (150, 28, 26), (206, 36, 34), (246, 26, 18), (120, 44, 22)):
+    for (dx, dy, rx, ry) in ((-w // 2, 2, w // 3, 4), (0, 0, w // 3, 5), (w // 3, 2, w // 4, 4), (-w // 5, -2, w // 4, 4)):
+        part(lambda d, a=(cx + dx - rx, cy + dy - ry, cx + dx + rx, cy + dy + ry): d.ellipse(a), '#1c1612', line=False, shade=False, tgt=E)
+    for x in range(cx - w // 2 - 6, cx + w // 2 + 6):
+        for y in range(cy + 2, cy + 9):
+            if E[x, y][:3] == hexc('#1c1612') and E[x, y + 1][:3] != hexc('#1c1612'):
+                E[x, y] = hexc('#7a5530') + (255,)
+                if E[x, y - 1][:3] == hexc('#1c1612'): E[x, y - 1] = hexc('#3e2c1e') + (255,)
+# hills packed with houses (lit facades, windows)
+for x in range(GX0, GX1 + 1):
+    top = HZ - int(8 + 6 * max(0, 1 - abs(x - 110) / 50) + 4 * max(0, 1 - abs(x - 220) / 30))
+    rect(x, top, x, 72, '#120e0c', tgt=E)
+for row in range(7):
+    y0 = HZ - 12 + row * 3
+    x = GX0 + R.randrange(0, 4)
+    while x < GX1:
+        w, h = R.randint(3, 6), R.randint(2, 4)
+        if R.random() < .75:
+            rect(x, y0, x + w - 1, y0 + h, R.choice(['#3a2a1e', '#4a3424', '#2e2218']), tgt=E)
+            rect(x, y0 - 1, x + w - 1, y0 - 1, '#1e1612', tgt=E)
+            for wx in range(x + 1, x + w - 1, 2):
+                if R.random() < .7: px([(wx, y0 + 1)], R.choice(['#ffc46b', '#ffdd99', '#e8913a']), tgt=E)
+        x += w + R.randint(0, 2)
+# Süleymaniye-like mosque on the left hill, lit warm
+mq, bs = 110, HZ - 12
+part(lambda d: d.chord((mq - 9, bs - 9, mq + 9, bs + 7), 180, 360), '#a07a45', line=False, shade=False, tgt=E)
+part(lambda d: d.chord((mq - 15, bs - 3, mq - 5, bs + 7), 180, 360), '#8a6638', line=False, shade=False, tgt=E)
+part(lambda d: d.chord((mq + 5, bs - 3, mq + 15, bs + 7), 180, 360), '#8a6638', line=False, shade=False, tgt=E)
+rect(mq - 16, bs + 2, mq + 16, bs + 6, '#6a4c2c', tgt=E)
+for dx, h in ((-20, 22), (-15, 17), (15, 17), (20, 22)):
+    rect(mq + dx, bs + 4 - h, mq + dx, bs + 6, '#d0a660', tgt=E); px([(mq + dx, bs + 3 - h)], '#e8dcc0', tgt=E); px([(mq + dx - 1, bs + 9 - h), (mq + dx + 1, bs + 9 - h)], '#d0a660', tgt=E)
+for i in range(-12, 13, 3): px([(mq + i, bs + 5)], '#ffc46b', tgt=E)
+# Galata tower on the right hill
+gt = 222
+rect(gt - 3, HZ - 30, gt + 3, HZ - 8, '#8a6a40', tgt=E); rect(gt + 1, HZ - 30, gt + 3, HZ - 8, '#6a4e2c', tgt=E)
+part(lambda d: d.polygon([(gt - 4, HZ - 30), (gt + 4, HZ - 30), (gt, HZ - 38)]), '#2a1f17', line=False, shade=False, tgt=E)
+rect(gt - 3, HZ - 28, gt + 3, HZ - 28, '#ffc46b', tgt=E)
+for y in range(HZ - 25, HZ - 9, 4): px([(gt, y)], '#ffc46b', tgt=E)
+# Bosphorus bridge across the view + water with reflections
+deck = 70
+for tx in (74, 244):
+    rect(tx - 1, deck - 24, tx + 2, deck + 6, '#e8e2d6', tgt=E); rect(tx + 2, deck - 24, tx + 2, deck + 6, '#a09888', tgt=E)
+    rect(tx - 1, deck - 16, tx + 2, deck - 15, '#8a8276', tgt=E); rect(tx - 1, deck - 6, tx + 2, deck - 5, '#8a8276', tgt=E)
+for x in range(76, 243):
+    t = (x - 76) / 167; cy = int(deck - 23 + 21 * (1 - (2 * t - 1) ** 2))
+    px([(x, cy)], '#a09888', tgt=E)
+    px([(x, cy + 1)], '#6a6258', tgt=E)
+    if (x - 76) % 4 == 0 and cy < deck - 1: rect(x, cy + 2, x, deck - 1, '#3a332d', tgt=E)
+rect(GX0, deck, GX1, deck, '#3a2f25', tgt=E)
+for x in range(GX0 + 1, GX1, 3): px([(x, deck), (x, deck - 1)], '#ffc46b', tgt=E)
+rect(GX0, deck + 1, GX1, 88, '#0c0a10', tgt=E)
+for x in range(GX0 + 2, GX1, 6): px([(x, deck + 2)], '#ffdd99', tgt=E)
+for x in range(GX0 + 1, GX1, 2):
+    if R.random() < .5: continue
+    for y in range(deck + 2, 88):
+        f = (y - deck) / 18
+        if R.random() < .55 - .4 * f: px([(x, y)], R.choice(['#c98a3c', '#ffc46b', '#7a5428']) if f < .4 else '#4a3220', tgt=E)
+# glass railing in front of the view + string lights over the terrace
+rect(GX0, 80, GX1, 80, '#9ab0c0', tgt=E)
+for x in range(GX0 + 8, GX1, 24): rect(x, 80, x, 88, '#6a7a88', tgt=E)
+for i, x in enumerate(range(GX0 + 4, GX1, 7)): px([(x, 9 + (2 if i % 2 else 0))], ['#ffd27a', '#ff9d5c', '#fff3c4'][i % 3], tgt=E)
+# mullions (on top of the emissive view)
+for x in (GX0 - 2, 127, 192, GX1): rect(x, GY0, x + 2, GY1, '#0e0a12', tgt=E)
+rect(GX0, GY1 - 1, GX1, GY1, '#0e0a12', tgt=E)
+# PLAN: sticky notes stuck on the glass (left pane)
+for i, (x, y) in enumerate(((68, 82), (77, 82), (68, 91), (77, 92), (86, 83))):
+    c = ['#fff1a8', '#ffd0dc', '#d6f0b0', '#cfe6ff'][i % 4]
+    rect(x, y, x + 7, y + 7, c, tgt=E); rect(x + 1, y + 3, x + 5, y + 3, '#8a7a60', tgt=E); rect(x + 1, y + 5, x + 4, y + 5, '#8a7a60', tgt=E)
+# evil eye
+part(lambda d: d.ellipse((66, 22, 74, 30)), '#2b6ed8', line=False, shade=False, tgt=E); px([(70, 26)], '#0c0a14', tgt=E); px([(69, 25), (71, 25), (69, 27), (71, 27)], '#ffffff', tgt=E)
+# globe lamp, spots, LED strips, TV, lamp bulb, laptop rims, table strip
+part(lambda d: d.ellipse((44, 58, 56, 70)), '#ffd9a0', line=False, shade=False, tgt=E)
+part(lambda d: d.ellipse((47, 60, 53, 66)), '#fff3d8', line=False, shade=False, tgt=E)
+for x in (32, 160, 288): rect(x - 2, 6, x + 2, 7, '#fff3dc', tgt=E)
+rect(5, 33, 59, 33, '#ff3a4a', tgt=E); rect(263, 61, 315, 61, '#ff3a4a', tgt=E)
+# roadmap TV: Girco-style night map of Istanbul with red member pins + progress strip
+rect(264, 18, 314, 40, '#06070c', tgt=E)
+rr = random.Random(9)
+for y in range(19, 34):
+    for x in range(265, 314):
+        chan = abs((x - 289) - (y - 26) * .6) < 2.2           # the Bosphorus running diagonally
+        horn = 276 < x < 286 and 27 < y < 31                   # Golden Horn inlet
+        if chan or horn: continue
+        if rr.random() < .28: px([(x, y)], rr.choice(['#ffb347', '#e8913a', '#7a4a1a', '#ffdd99']), tgt=E)
+for bx in (284, 290): rect(bx - 2, 22 if bx == 284 else 30, bx + 2, 22 if bx == 284 else 30, '#fff3dc', tgt=E)
+for (x, y) in ((270, 24), (274, 29), (279, 23), (281, 31), (296, 21), (300, 26), (305, 30), (309, 23), (276, 21), (302, 32)):
+    px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff8a90', tgt=E)
+rect(264, 34, 314, 40, '#100c18', tgt=E)
+rect(268, 37, 310, 37, '#6a6a7a', tgt=E); rect(268, 37, 284, 37, '#ffd03a', tgt=E)
+for xx in (272, 282): rect(xx, 35, xx, 37, '#fff3dc', tgt=E); px([(xx + 1, 35), (xx + 2, 35)], '#ffd03a', tgt=E)
+for dx, dy in ((0, -1), (0, 0), (0, 1), (-1, 0), (1, 0)): px([(307 + dx, 37 + dy)], '#ff3a4a', tgt=E)
+# red member pins blinking in the city behind the glass
+for (x, y) in ((96, 58), (134, 56), (168, 60), (205, 55), (236, 59), (150, 63)):
+    px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff9aa0', tgt=E)
+rect(265, 110, 274, 111, '#fff0c8', tgt=E2)
+rect(198, 126, 214, 126, '#cfe0ff', tgt=E2)
+for y in range(126, 139):                                                    # iPad screen: photo grid
+    for x in range(81, 96):
+        if (x - 81) % 4 != 3 and (y - 126) % 4 != 3: px([(x, y)], R.choice(['#e8a0b0', '#7a9ad8', '#f0d080', '#5a5a6a', '#a0d0a0', '#d08060']), tgt=E2)
+rect(MID + 1, TF + 6, TX1 - 1, TF + 6, '#ff3a4a', tgt=E2)
+
+# ================= the two panels, cut by a comic gutter =================
+left = baseL.copy(); left.alpha_composite(emisL)
+right = base.copy(); right.alpha_composite(emis)
+img = Image.new('RGBA', (AW, AH), (0, 0, 0, 255)); IP = img.load(); LP = left.load(); RP = right.load()
+glow = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); GP = glow.load(); ELp = emisL.load(); ERp = emis.load()
+for y in range(AH):
+    sx = seam(y)
+    for x in range(AW):
+        if x < sx - 2:
+            IP[x, y] = LP[x, y]
+            if 8 <= x <= 32 and 153 <= y <= 171: GP[x, y] = ELp[x, y]    # only the heater glows on the Dahab side
+        elif x > sx + 1: IP[x, y] = RP[x, y]; GP[x, y] = ERp[x, y]
+        else: IP[x, y] = (12, 8, 14, 255) if x in (int(sx - 2), int(sx + 1)) else (250, 244, 228, 255)
+img.alpha_composite(front); img.alpha_composite(emis2)
+glow.alpha_composite(emis2)
+emis = glow
+
+# ================= upscale + bloom =================
+big = img.resize((AW * S, AH * S), Image.NEAREST).convert('RGB')
+glow_src = emis.resize((AW * S, AH * S), Image.NEAREST).convert('RGB')
+for r, k in ((14, .55), (48, .45)):
+    b = glow_src.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: int(v * k))
+    big = ImageChops.add(big, b)
+if '--site' in sys.argv:
+    import json
+    site = ROOT / 'assets'
+    big.save(site / 'office-v2.webp', 'WEBP', quality=90, method=6)
+    meta = dict(
+        size=[AW, AH], cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
+        chips=dict(gleb=[96, 92], sude=[224, 92]),
+        tags=dict(roadmap=[262, 44]),
+        captions=dict(gleb=[60, 16, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
+        pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
+        stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
+        leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
+        eggs=[
+            dict(id='backpack', r=[43, 165, 67, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
+            dict(id='creatine', r=[5, 27, 15, 36], tr='Kreatin', en='Creatine'),
+            dict(id='creed', r=[16, 26, 23, 36], tr='Creed Royal Water', en='Creed Royal Water'),
+            dict(id='cap', r=[5, 33, 30, 49], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),
+            dict(id='trophy', r=[29, 35, 41, 47], tr='Hackathon kupası', en='Hackathon trophy'),
+            dict(id='heater', r=[4, 147, 37, 177], tr='Dahab kışı: kuvars ısıtıcı', en='Dahab winter: quartz heater'),
+            dict(id='thermos', r=[35, 123, 42, 147], tr='Girişimciler Co. termosu', en='Girişimciler Co. thermos'),
+            dict(id='glasses', r=[43, 127, 57, 147], tr='Çay', en='Tea'),
+            dict(id='airpods', r=[59, 140, 75, 150], tr='AirPods', en='AirPods'),
+            dict(id='xr', r=[37, 152, 57, 161], tr='XR gözlük', en='XR glasses'),
+            dict(id='knife', r=[69, 154, 85, 163], tr='Spyderco', en='Spyderco'),
+            dict(id='ssd', r=[87, 150, 98, 159], tr='Samsung SSD', en='Samsung SSD'),
+            dict(id='pin', r=[115, 150, 125, 160], tr='Girişimciler Co. rozeti', en='Girişimciler Co. pin'),
+            dict(id='challenger', r=[265, 47, 301, 60], tr='Dodge Challenger · siyah-kırmızı', en='Dodge Challenger · black and red'),
+            dict(id='yacht', r=[269, 61, 307, 85], tr='Yat modeli', en='Yacht model'),
+            dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
+            dict(id='badge', r=[175, 149, 189, 161], tr='Hackathon yaka kartı', en='Hackathon badge'),
+            dict(id='duck', r=[251, 143, 264, 157], tr='Hata ayıklama ördeği', en='Debugging duck'),
+            dict(id='vinyl', r=[301, 85, 317, 101], tr='Plak', en='Vinyl record'),
+        ],
+    )
+    (site / 'office-v2.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    print('site export:', (site / 'office-v2.webp').stat().st_size, 'bytes'); sys.exit(0)
+OUT.mkdir(parents=True, exist_ok=True)
+big.save(OUT / 'office.png'); print('saved', OUT / 'office.png')

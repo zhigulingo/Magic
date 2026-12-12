@@ -110,11 +110,11 @@ def event_line(d, ev, lang):
 
 
 # --- markup -----------------------------------------------------------------
-SCENE_META = ROOT / "assets" / "office-v1.json"
+SCENE_META = ROOT / "assets" / "office-v2.json"
 
 
 def scene(lang, img_url):
-    """Office v1 on the page: the lit scene as one image, live text and motion on top.
+    """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art; phones crop to the centre with CSS.
     Every overlay is positioned in art pixels (--x, --y) inside the frame.
@@ -145,6 +145,8 @@ def scene(lang, img_url):
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="v1-chip v1-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="v1-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
+    for who, (x, y, tz, city) in m.get("captions", {}).items():   # comic caption boxes with live local time
+        o.append(f'<span class="v1-cap v1-cap-{who}" style="--x:{x};--y:{y}" data-tz="{tz}"><b>{html.escape(city)}</b> <time>--:--</time></span>')
     for z, (x, y) in m["tags"].items():
         o.append(f'<span class="v1-tag" style="--x:{x};--y:{y}"><b>{ZONE_LABELS[lang][z]}</b> <i data-count="{z}"></i></span>')
     o.append('<div class="v1-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>CANLI</em></span></div>'

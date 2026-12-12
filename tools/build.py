@@ -182,7 +182,7 @@ def main():
     css_url = stamp("assets/site.css")
     js_url = stamp("assets/site.js")
     office_url = stamp("assets/office-v1.js")
-    img_url = stamp("assets/office-v1.webp")
+    img_url = stamp("assets/office-v2.webp")
     data = office.load()
     (ROOT / "index.html").write_text(page("tr", css_url, js_url, office_url, img_url, data), encoding="utf-8")
     (ROOT / "en").mkdir(exist_ok=True)

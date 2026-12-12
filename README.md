@@ -4,7 +4,7 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 
 - `index.html`, `en/index.html` — generated, do not edit by hand.
 - `tools/office.py` — the markup of the office scene (countdown on the flip clock, twinkling stars and map pins, easter-egg tooltips, chips, zone tags), the event feed, and the CLI the agent uses to update the office.
-- `assets/office-v1.webp` + `assets/office-v1.json` — the office scene v1 rendered by `python3 tools/art/office_v1.py --site` (no text in the image) and the positions of its live parts.
+- `assets/office-v2.webp` + `assets/office-v2.json` — the office scene v2 (comic split-screen call: Gleb in Dahab, Sude in Istanbul, one shared desk) rendered by `python3 tools/art/office_v2.py --site` (no text in the image), and the positions of its live parts.
 - `assets/office-v1.js` — the live layer over the scene: zone counters and the feed from `data/office.json` (re-read every 30 s), a card over the zone for each new event, Gleb and Sude saying what they are doing (typewriter).
 - `data/office.json` — the project state: `tasks` (plan board, todo/doing/done), `docs` (archive binders), `milestones` (roadmap flags up to 01.01.2027), `events` (what happened, by whom), `presence` (what Gleb and Sude are doing).
 - `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
@@ -14,7 +14,7 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 
 ## The office
 
-Office scene v1 (see `docs/design/v1/`): a night glass studio over Istanbul with Gleb and Sude at the shared desk and the countdown on a flip clock between them. The project zones are PLAN (sticky notes on the glass), ARŞİV (the shelves) and YOL HARİTASI (the screen with the night map). Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
+Office scene v2 (see `docs/design/v2/`): a comic split-screen call. Gleb is in Dahab, Sude in a night glass studio over Istanbul, and the shared desk with the countdown flip clock runs across the panel cut. Caption boxes show the live local time in both cities. YOL HARİTASI is the screen with the night map. Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
 
 With reduced motion the stars, pins and LEDs stay still and text appears without typing.
 

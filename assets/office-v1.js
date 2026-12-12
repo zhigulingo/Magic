@@ -62,7 +62,7 @@
   /* event card over the zone the event belongs to */
   const card = root.querySelector('.v1-card');
   // bottom-left corner of the card, in art pixels: over the glass, clear of the faces
-  const ANCHOR = { plan: [66, 40], archive: [60, 64], roadmap: [176, 46], note: [120, 40] };
+  const ANCHOR = { plan: [176, 42], archive: [176, 42], roadmap: [176, 46], note: [60, 40] };
   const ZONE = { task_added: 'plan', task_moved: 'plan', doc_added: 'archive', milestone_added: 'roadmap', milestone_done: 'roadmap' };
   const queue = [];
   let busy = false;
@@ -139,6 +139,16 @@
       if (r.ok) ingest(await r.json());
     } catch (e) { /* offline: keep the last state */ }
   }
+
+  /* comic captions: local time in Dahab and Istanbul */
+  function clocks() {
+    root.querySelectorAll('.v1-cap').forEach(c => {
+      try {
+        c.querySelector('time').textContent = new Intl.DateTimeFormat(lang, { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: c.dataset.tz }).format(new Date());
+      } catch (e) { /* old browser without time zones: keep the dashes */ }
+    });
+  }
+  clocks(); setInterval(clocks, 20000);
 
   counts(); feed();
   const last = (data.events || [])[data.events.length - 1];
