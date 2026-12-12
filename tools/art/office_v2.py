@@ -548,7 +548,7 @@ if '--site' in sys.argv:
             dict(id='knife', r=[69, 154, 85, 163], tr='Spyderco', en='Spyderco'),
             dict(id='ssd', r=[87, 150, 98, 159], tr='Samsung SSD', en='Samsung SSD'),
             dict(id='pin', r=[115, 150, 125, 160], tr='Girişimciler Co. rozeti', en='Girişimciler Co. pin'),
-            dict(id='challenger', r=[265, 47, 301, 60], tr='Dodge Challenger · siyah-kırmızı', en='Dodge Challenger · black and red'),
+            dict(id='challenger', r=[262, 44, 304, 60], tr='Dodge Challenger · Organic Salep giydirmesi', en='Dodge Challenger · Organic Salep wrap'),
             dict(id='yacht', r=[269, 61, 307, 85], tr='Yat modeli', en='Yacht model'),
             dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
             dict(id='badge', r=[175, 149, 189, 161], tr='Hackathon yaka kartı', en='Hackathon badge'),
