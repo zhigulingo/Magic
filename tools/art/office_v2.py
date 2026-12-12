@@ -133,7 +133,6 @@ rect(70, 6, 70, 22, '#c9c2b6')
 # Sude's university corner (Istanbul): pennant on the wall, coffee table with cold brew + salep, pouf with the uni sweatshirt
 UNI, UNI2 = '#1e3a6e', '#f4f2ee'                                # placeholder colours until we know her university
 rect(262, 86, 318, 111, '#3a3044')                              # clear the v1 cabinet and record
-part(lambda d: d.polygon([(302, 44), (318, 47), (302, 56)]), UNI); rect(303, 49, 309, 50, UNI2); rect(302, 44, 302, 56, '#c9a063')
 part(lambda d: d.rectangle((264, 98, 294, 101)), '#7a4e2c')     # low coffee table
 rect(267, 102, 268, 111, '#5a3a24'); rect(290, 102, 291, 111, '#5a3a24')
 box(270, 84, 274, 97, '#3a2416'); rect(271, 82, 273, 83, '#1a1a20'); rect(270, 89, 274, 92, '#e9e2d6')   # cold brew bottle
@@ -474,10 +473,6 @@ for dx, dy in ((0, -1), (0, 0), (0, 1), (-1, 0), (1, 0)): px([(307 + dx, 37 + dy
 # red member pins blinking in the city behind the glass
 for (x, y) in ((96, 58), (134, 56), (168, 60), (205, 55), (236, 59), (150, 63)):
     px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff9aa0', tgt=E)
-for i, x in enumerate(range(176, 256, 7)):                                   # uni bunting across the top of the glass
-    c = ['#24386a', '#9c9890'][i % 2]
-    part(lambda d, x=x, c=c: d.polygon([(x, 8), (x + 6, 8), (x + 3, 13)]), c, line=False, shade=False, tgt=E)
-rect(174, 7, 258, 7, '#9a9aa8', tgt=E)
 rect(265, 110, 274, 111, '#fff0c8', tgt=E2)
 rect(198, 126, 214, 126, '#cfe0ff', tgt=E2)
 for y in range(126, 139):                                                    # iPad screen: photo grid
@@ -553,8 +548,6 @@ if '--site' in sys.argv:
             dict(id='phone', r=[256, 129, 266, 145], tr='Instagram · 30K+ takipçi', en='Instagram · 30K+ followers'),
             dict(id='errrkeeek', r=[112, 128, 119, 133], tr='"ERRRKEEEK!"', en='"ERRRKEEEK!"'),
             dict(id='partner', r=[145, 166, 175, 172], tr='Partner · Girişimciler Company', en='Partner · Girişimciler Company'),
-            dict(id='pennant', r=[301, 43, 319, 57], tr='Sude\'nin üniversite flaması', en='Sude\'s university pennant'),
-            dict(id='bunting', r=[174, 6, 258, 14], tr='Üniversite bayrakları', en='University bunting'),
             dict(id='coldbrew', r=[269, 81, 275, 98], tr='Cold brew', en='Cold brew'),
             dict(id='salep', r=[278, 88, 287, 98], tr='Salep', en='Salep'),
             dict(id='sweatshirt', r=[295, 94, 319, 117], tr='Sude\'nin üniversite sweatshirt\'ü', en='Sude\'s university sweatshirt'),
