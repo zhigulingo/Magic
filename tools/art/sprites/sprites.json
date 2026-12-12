@@ -1,0 +1,112 @@
+{
+ "source_repo": "zhigulingo/design-assets",
+ "source_branch": "chatgpt/office-scene",
+ "source_commit": "62849037fd3e9bff032dcf0e92f01f5cd4a8d467",
+ "sprites": {
+  "jacket_on_pouf": {
+   "source": "projects/office-scene/sprites/jacket-on-pouf.png",
+   "blob_sha": "44da3079c913aeda304c7b1b8dc53ddf89d0144b",
+   "crop": [
+    181,
+    75,
+    1077,
+    1173
+   ],
+   "size": [
+    115,
+    141
+   ],
+   "scene_width": 23
+  },
+  "kilim_rug": {
+   "source": "projects/sude-interior/source/kilim_rug.png",
+   "blob_sha": "47ccd33f050e40873cccf98d16122bd3a111bea2",
+   "crop": [
+    138,
+    476,
+    1116,
+    922
+   ],
+   "size": [
+    165,
+    36
+   ],
+   "scene_width": 33
+  },
+  "tokyo_torii": {
+   "source": "projects/sude-interior/source/tokyo_torii_souvenir.png",
+   "blob_sha": "92d055f4989442caa275b536c8e0e397f1d19cb6",
+   "crop": [
+    260,
+    312,
+    994,
+    1000
+   ],
+   "size": [
+    48,
+    45
+   ],
+   "scene_width": 9.5
+  },
+  "redbull_trophy": {
+   "source": "projects/sude-interior/source/red_bull_basement_trophy.png",
+   "blob_sha": "97158bfa71088323d34a6fa312aa2d667f264061",
+   "crop": [
+    390,
+    278,
+    860,
+    1051
+   ],
+   "size": [
+    38,
+    62
+   ],
+   "scene_width": 7.5
+  },
+  "study_books": {
+   "source": "projects/sude-interior/source/study_books_shelf.png",
+   "blob_sha": "9bcefdccfdb1e417cad7dc9b72977b8838df75a5",
+   "crop": [
+    210,
+    346,
+    720,
+    812
+   ],
+   "size": [
+    52,
+    48
+   ],
+   "scene_width": 10.5
+  },
+  "girco_notebook": {
+   "source": "projects/sude-interior/source/girco_notebook.png",
+   "blob_sha": "e61a0f05902c89194069d38b8582625ed6fdfda9",
+   "crop": [
+    300,
+    174,
+    963,
+    1093
+   ],
+   "size": [
+    28,
+    39
+   ],
+   "scene_width": 5.5
+  },
+  "challenger_card": {
+   "source": "projects/sude-interior/source/challenger_card.png",
+   "blob_sha": "e36113d0d23ae50afd3251a7fc2d76c011803e5b",
+   "crop": [
+    231,
+    396,
+    1018,
+    896
+   ],
+   "size": [
+    42,
+    27
+   ],
+   "scene_width": 8.5
+  }
+ }
+}

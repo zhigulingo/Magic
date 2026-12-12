@@ -1,0 +1,65 @@
+"""Import original ChatGPT sprites from zhigulingo/design-assets into scene-ready sprites.
+
+GitHub is the single source of graphics: point this at a checkout of design-assets
+(branch chatgpt/office-scene) and it writes downsampled sprites, sized for the scene at its
+final resolution (5 px per scene pixel), to tools/art/sprites/, plus sprites.json with the
+source commit and blob SHA of every file.
+
+    python3 tools/art/import_assets.py /path/to/design-assets [commit]
+"""
+import json
+import pathlib
+import subprocess
+import sys
+
+from PIL import Image
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+OUT = ROOT / 'tools' / 'art' / 'sprites'
+S = 5  # final pixels per scene pixel
+
+# id: (source path, crop box or None for the alpha bounds, width in scene px, vertical squash)
+SPRITES = {
+    'jacket_on_pouf': ('projects/office-scene/sprites/jacket-on-pouf.png', None, 23, 1.0),
+    'kilim_rug': ('projects/sude-interior/source/kilim_rug.png', None, 33, .48),            # lying on the floor, seen at a low angle
+    'tokyo_torii': ('projects/sude-interior/source/tokyo_torii_souvenir.png', None, 9.5, 1.0),
+    'redbull_trophy': ('projects/sude-interior/source/red_bull_basement_trophy.png', None, 7.5, 1.0),
+    'study_books': ('projects/sude-interior/source/study_books_shelf.png', (210, 346, 720, 812), 10.5, 1.0),   # the four books only
+    'girco_notebook': ('projects/sude-interior/source/girco_notebook.png', None, 5.5, 1.0),
+    'challenger_card': ('projects/sude-interior/source/challenger_card.png', None, 8.5, 1.0),
+}
+
+
+def blob_sha(repo, commit, path):
+    return subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{commit}:{path}'], text=True).strip()
+
+
+def main():
+    repo = pathlib.Path(sys.argv[1])
+    commit = sys.argv[2] if len(sys.argv) > 2 else subprocess.check_output(
+        ['git', '-C', str(repo), 'rev-parse', 'origin/chatgpt/office-scene'], text=True).strip()
+    OUT.mkdir(parents=True, exist_ok=True)
+    meta = {'source_repo': 'zhigulingo/design-assets', 'source_branch': 'chatgpt/office-scene', 'source_commit': commit, 'sprites': {}}
+    for sid, (path, box, w_scene, squash) in SPRITES.items():
+        raw = subprocess.check_output(['git', '-C', str(repo), 'show', f'{commit}:{path}'])
+        tmp = OUT / f'.{sid}.src.png'
+        tmp.write_bytes(raw)
+        im = Image.open(tmp).convert('RGBA')
+        tmp.unlink()
+        if box is None:
+            box = im.split()[3].point(lambda v: 255 if v > 32 else 0).getbbox()
+        im = im.crop(box)
+        w = round(w_scene * S)
+        h = max(1, round(im.height * w / im.width * squash))
+        sp = im.resize((w, h), Image.LANCZOS)
+        a = sp.split()[3].point(lambda v: 0 if v < 96 else 255)     # crisp silhouette, no halo
+        sp.putalpha(a)
+        sp.save(OUT / f'{sid}.png')
+        meta['sprites'][sid] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'crop': list(box),
+                                'size': [w, h], 'scene_width': w_scene}
+        print(f'{sid}: {path} -> {w}x{h}')
+    (OUT / 'sprites.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
+
+
+if __name__ == '__main__':
+    main()
