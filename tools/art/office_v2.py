@@ -131,6 +131,7 @@ box(262, 86, 300, 110, '#2e2632'); rect(281, 88, 281, 108, '#1e1826')
 rect(70, 6, 70, 22, '#c9c2b6')
 
 # Sude's university corner (Istanbul): pennant on the wall, coffee table with cold brew + salep, pouf with the uni sweatshirt
+rect(264, 44, 303, 57, '#3a3044')                              # clear the v1 low-res Challenger (hi-res model added after bloom)
 UNI, UNI2 = '#1e3a6e', '#f4f2ee'                                # placeholder colours until we know her university
 rect(262, 86, 318, 111, '#3a3044')                              # clear the v1 cabinet and record
 part(lambda d: d.rectangle((264, 98, 294, 101)), '#7a4e2c')     # low coffee table
@@ -511,6 +512,15 @@ glow_src = emis.resize((AW * S, AH * S), Image.NEAREST).convert('RGB')
 for r, k in ((14, .55), (48, .45)):
     b = glow_src.filter(ImageFilter.GaussianBlur(r)).point(lambda v, k=k: int(v * k))
     big = ImageChops.add(big, b)
+# hi-res props on top (2.5x the scene's pixel density), lit to match the night studio
+import props
+car = props.challenger()
+cp = car.load()
+for y in range(car.height):
+    for x in range(car.width):
+        r, g, b, a = cp[x, y]
+        if a: cp[x, y] = (int(r * .78), int(g * .72), int(b * .86), a)
+big = big.convert('RGBA'); big.alpha_composite(car.resize((car.width * 2, car.height * 2), Image.NEAREST), (263 * S, 46 * S)); big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
     site = ROOT / 'assets'
