@@ -3,7 +3,7 @@
 Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`.
 
 - `index.html`, `en/index.html` — generated, do not edit by hand.
-- `tools/office.py` — the project office: native-pixel layouts (desktop 256×146, phone 168×196), the live SVG text over the canvas (countdown, zone labels, name tags, speech bubbles), the event feed, and the CLI the agent uses to update the office.
+- `tools/office.py` — the markup of the office scene (countdown on the flip clock, twinkling stars and map pins, easter-egg tooltips, chips, zone tags), the event feed, and the CLI the agent uses to update the office.
 - `assets/office-v1.webp` + `assets/office-v1.json` — the office scene v1 rendered by `python3 tools/art/office_v1.py --site` (no text in the image) and the positions of its live parts.
 - `assets/office-v1.js` — the live layer over the scene: zone counters and the feed from `data/office.json` (re-read every 30 s), a card over the zone for each new event, Gleb and Sude saying what they are doing (typewriter).
 - `data/office.json` — the project state: `tasks` (plan board, todo/doing/done), `docs` (archive binders), `milestones` (roadmap flags up to 01.01.2027), `events` (what happened, by whom), `presence` (what Gleb and Sude are doing).
@@ -14,9 +14,9 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 
 ## The office
 
-A cross-section of the team office at night. The shared open-space desk is in the middle (laptops, diaries, magazines, books, mugs, water bottles); the countdown is a flip clock standing on it between Gleb and Sude, and the desk front carries a brass team plate. Around it are the parts of the office that fill up with the project: the **plan** board (a sticky note per task, in todo / doing / done), the **archive** shelf (a binder per doc, coloured by kind), the **roadmap** (a flag per milestone up to the launch star), a tea corner, and a window onto the Bosphorus. Hovering a note, binder or flag shows its title. The feed under the scene lists the latest events.
+Office scene v1 (see `docs/design/v1/`): a night glass studio over Istanbul with Gleb and Sude at the shared desk and the countdown on a flip clock between them. The project zones are PLAN (sticky notes on the glass), ARŞİV (the shelves) and YOL HARİTASI (the screen with the night map). Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
 
-Gleb and Sude sit at the desk, get up for tea, the plan or the shelf, and say what they are doing. When a new event arrives, its owner walks to the zone and the note/binder/flag appears when they get there. Events by the agent are played by a small drone. With reduced motion the characters move without walking animation.
+With reduced motion the stars, pins and LEDs stay still and text appears without typing.
 
 ### Sync with the agent
 
