@@ -171,6 +171,35 @@ part(lambda d: d.ellipse((119, 43, 144, 48)), '#e30a17')
 part(lambda d: d.polygon([(143, 36), (153, 36), (151, 41), (145, 41)]), '#e0b33a'); box(147, 41, 149, 44, '#e0b33a'); box(144, 44, 152, 46, '#6a4a36')   # trophy
 box(116, 174, 150, 198, '#3a3a40'); rect(120, 178, 146, 194, '#2a2a30'); rect(118, 172, 148, 173, '#8a8a92')   # quartz heater (inside)
 
+# ---- greenery in the room ----
+LEAF, LEAF2, LEAFHI = '#3f9a4a', '#2c7a3c', '#7ac85e'
+# monstera in a white ceramic pot between the door and the wardrobe
+part(lambda d: d.polygon([(102, 100), (116, 100), (114, 111), (104, 111)]), '#f2efe8')
+rect(103, 102, 115, 102, '#d8d2c6')
+for (lx, ly, r, c) in ((104, 80, 6, LEAF2), (114, 78, 6, LEAF), (108, 72, 6, LEAF), (101, 90, 5, LEAF), (116, 89, 5, LEAF2), (109, 86, 6, LEAF)):
+    part(lambda d, a=(lx - r, ly - r + 1, lx + r, ly + r - 1): d.ellipse(a), c)
+    rect(lx, ly - r + 2, lx, ly + r - 2, '#1f5a2c')                                      # midrib
+    for k in (-3, 0, 3):                                                                 # monstera splits from the rim to the midrib
+        for t in range(1, r - 1):
+            px([(lx - r + t, ly + k + (t // 3)), (lx + r - t, ly + k + (t // 3))], '#e9e3d8' if t < 3 else '#1f5a2c')
+    px([(lx - 2, ly - 3), (lx - 3, ly - 2), (lx + 2, ly - 3)], LEAFHI)
+    px([(lx - 2, ly - 2), (lx - 1, ly - 3)], LEAFHI)
+for (x0, y0) in ((109, 99), (106, 96), (112, 95)): rect(x0, y0 - 6, x0, y0, '#2c6a30')    # stems
+# pothos trailing from both ends of the pine shelf
+for (x0, n) in ((101, 26), (149, 20)):
+    part(lambda d, x0=x0: d.ellipse((x0 - 3, 19, x0 + 4, 25)), '#c86a3a')                 # little terracotta pot
+    for k in range(n):
+        y = 27 + k; x = x0 + (1 if (k // 4) % 2 else -1) + (k > n // 2)
+        px([(x, y)], '#2c7a3c')
+        if k % 3 == 0: px([(x - 1, y), (x + 1, y + 1), (x - 1, y + 1)], LEAF); px([(x + 1, y)], LEAFHI)
+    for (dx, dy) in ((-2, 18), (-1, 17), (2, 18), (3, 19), (0, 17)): px([(x0 + dx, dy)], LEAF)
+# small cactus on the shelf + a snake plant by the wardrobe
+part(lambda d: d.rounded_rectangle((143, 14, 146, 22), 1), LEAF); rect(142, 21, 147, 23, '#c86a3a')
+for (x, h) in ((154, 18), (156, 24), (158, 16)):
+    part(lambda d, x=x, h=h: d.polygon([(x - 1, 111), (x + 1, 111), (x + 1, 111 - h + 2), (x, 111 - h), (x - 1, 111 - h + 2)]), '#3f8a3a', line=False)
+    rect(x, 111 - h + 3, x, 109, '#c8d870')
+box(151, 104, 161, 111, '#2a2a30')
+
 # ---- outside, self-lit daylight: the terrace and the view ----
 P = base.load()
 sky = [(0, '#2a2656'), (7, '#3e2f6a'), (14, '#5e3a78'), (21, '#8a4278'), (27, '#b64e72'), (33, '#dc6862'),
@@ -233,6 +262,34 @@ rect(0, 84, DOOR - 1, 85, '#c9c2b4', tgt=EL)
 rect(0, 86, DOOR - 1, AH, '#cdc8be', tgt=EL)
 for _ in range(120): px([(R.randrange(0, DOOR), R.randrange(86, AH))], R.choice(['#c2bdb2', '#d6d1c8', '#bab4a8']), tgt=EL)
 for y in range(96, AH, 20): rect(0, y, DOOR - 1, y, '#bfb9ae', tgt=EL)
+# Arabic floor-seating lounge along the parapet: yellow Bedouin mattresses, back cushions, bolsters, rug, brass tray, lantern
+lounge_snap = emisL.copy()
+YEL = '#ffd02e'
+part(lambda d: d.rectangle((4, 95, 74, 101)), '#b8342a', tgt=EL)                              # red Bedouin rug
+for x in range(6, 73, 6):
+    px([(x, 97), (x + 1, 98), (x + 2, 97), (x + 1, 96)], '#ffd02e', tgt=EL); px([(x + 3, 98)], '#2a6a7a', tgt=EL)
+for x in range(5, 74, 2): px([(x, 102)], '#f0d8a8', tgt=EL)                                    # fringe
+for (x0, x1) in ((0, 36), (38, 76)):                                                           # floor mattresses
+    part(lambda d, x0=x0, x1=x1: d.rectangle((x0, 87, x1, 94)), YEL, tgt=EL)
+    rect(x0 + 1, 91, x1 - 1, 91, '#c8342a', tgt=EL); rect(x0 + 1, 92, x1 - 1, 92, '#2a7a8a', tgt=EL)   # woven band
+    for x in range(x0 + 2, x1 - 1, 4): px([(x, 91), (x + 1, 92)], '#fff4c0', tgt=EL)
+for i, x0 in enumerate(range(1, 74, 12)):                                                      # back cushions against the parapet
+    c = (YEL, '#f0a020', YEL, '#e06a2a', YEL, '#f0a020', YEL)[i]
+    part(lambda d, x0=x0: d.rounded_rectangle((x0, 77, x0 + 11, 88), 3), c, tgt=EL)
+    for k in range(3): px([(x0 + 5 - k, 81 + k), (x0 + 5 + k, 81 + k), (x0 + 5 - k, 85 - k), (x0 + 5 + k, 85 - k)], '#c8342a', tgt=EL)   # diamond motif
+    px([(x0 + 5, 83)], '#2a7a8a', tgt=EL)
+for x0 in (0, 70):                                                                            # bolsters at the ends
+    part(lambda d, x0=x0: d.ellipse((x0, 84, x0 + 6, 92)), '#c8342a', tgt=EL)
+    px([(x0 + 3, 86), (x0 + 3, 88), (x0 + 3, 90)], YEL, tgt=EL)
+part(lambda d: d.ellipse((60, 96, 74, 101)), '#d8a040', tgt=EL)                               # low brass tray table between the chairs and the door
+part(lambda d: d.ellipse((62, 97, 72, 100)), '#f0c860', line=False, shade=False, tgt=EL)
+for x in (62, 67, 72): rect(x, 101, x, 105, '#8a6020', tgt=EL)
+for x in (62, 65): box(x, 94, x + 2, 97, '#f4ece0', shade=False, tgt=EL); rect(x + 1, 96, x + 1, 96, '#b8521c', tgt=EL)   # tea glasses
+box(68, 93, 71, 97, '#d8a040', tgt=EL); px([(72, 94), (73, 95)], '#d8a040', tgt=EL); px([(69, 92), (70, 92)], '#8a6020', tgt=EL)   # teapot
+part(lambda d: d.polygon([(74, 90), (80, 90), (81, 102), (73, 102)]), '#b8862e', tgt=EL)      # Moroccan floor lantern
+rect(75, 93, 79, 99, '#ffd890', tgt=EL); [px([(x, y)], '#8a5a1e', tgt=EL) for x in (76, 78) for y in (94, 96, 98)]
+rect(76, 87, 78, 89, '#b8862e', tgt=EL)
+lounge_done = emisL.copy()
 # wooden folding table + chairs, the spray bottle
 WOOD = '#cc9450'
 part(lambda d: d.rectangle((14, 98, 44, 104)), WOOD, tgt=EL)
@@ -256,14 +313,23 @@ part(lambda d: d.polygon([(DOOR - 4, 6), (DOOR - 16, 12), (DOOR - 16, 104), (DOO
 part(lambda d: d.polygon([(DOOR - 6, 14), (DOOR - 14, 18), (DOOR - 14, 52), (DOOR - 6, 50)]), '#dcaa64', shade=False, tgt=EL)
 part(lambda d: d.polygon([(DOOR - 6, 60), (DOOR - 14, 62), (DOOR - 14, 98), (DOOR - 6, 100)]), '#dcaa64', shade=False, tgt=EL)
 px([(DOOR - 13, 58), (DOOR - 13, 59)], '#c9a063', tgt=EL)
+for (x, y, r) in ((60, 4, 5), (70, 2, 6), (80, 5, 5), (89, 3, 6), (95, 8, 4), (52, 2, 4), (91, 14, 3), (94, 20, 3)):   # bougainvillea over the door
+    part(lambda d, a=(x - r, y - r // 2 - 1, x + r, y + r // 2 + 1): d.ellipse(a), '#2f6a34', line=False, tgt=EL)
+    for k in range(r): px([(x - r + 1 + 2 * k % (2 * r), y - 1 + (k % 3)), (x + (k * 3) % r - r // 2, y + (k % 2))], R.choice(['#ff3aa0', '#e8288a', '#ff6ac0']), tgt=EL)
+for (x, c) in ((8, '#3f9a4a'), (30, '#4aa05a'), (52, '#3f9a4a')):                                # potted herbs on the parapet
+    box(x, 63, x + 5, 67, '#c86a3a', tgt=EL)
+    part(lambda d, x=x, c=c: d.ellipse((x - 2, 57, x + 7, 64)), c, tgt=EL)
 # golden-hour grade on everything in front of the view: warm, with long low-sun contrast
-SP, EP = sunset_snap.load(), emisL.load()
+SP, EP = sunset_snap.load(), emisL.load(); LS, LD = lounge_snap.load(), lounge_done.load()
 for y in range(AH):
     for x in range(DOOR + 1):
         c = EP[x, y]
         if c[3] and c != SP[x, y]:
             k = 1.0 if y < 90 else .9
-            EP[x, y] = (min(255, int((c[0] * 1.0 + 16) * k)), int(c[1] * .74 * k), int(c[2] * .56 * k), 255)
+            if LS[x, y] != LD[x, y] and c == LD[x, y]:                       # lounge: stays sunny yellow
+                EP[x, y] = (min(255, int(c[0] * 1.02 + 6)), int(c[1] * .9), int(c[2] * .74), 255)
+            else:
+                EP[x, y] = (min(255, int((c[0] * 1.0 + 16) * k)), int(c[1] * .74 * k), int(c[2] * .56 * k), 255)
 # heater bars (self-lit)
 for y in (180, 185, 190): rect(122, y, 144, y + 2, '#ff6a2a', tgt=EL); rect(122, y + 1, 144, y + 1, '#ffb070', tgt=EL)
 for x in range(122, 145, 3): rect(x, 178, x, 194, '#6a6a72', tgt=EL)
@@ -513,7 +579,7 @@ for y in range(AH):
     for x in range(AW):
         if x < sx - 2:
             IP[x, y] = LP[x, y]
-            if (121 <= x <= 145 and 177 <= y <= 195) or (x - SUNX) ** 2 + (y - SUNY) ** 2 < 100 or (SUNX - 8 <= x <= SUNX + 8 and 53 <= y <= 56): GP[x, y] = ELp[x, y]    # heater, sun, sun glitter
+            if (121 <= x <= 145 and 177 <= y <= 195) or (x - SUNX) ** 2 + (y - SUNY) ** 2 < 100 or (SUNX - 8 <= x <= SUNX + 8 and 53 <= y <= 56) or (75 <= x <= 79 and 93 <= y <= 99): GP[x, y] = ELp[x, y]    # heater, sun, sun glitter
         elif x > sx + 1: IP[x, y] = RP[x, y]; GP[x, y] = ERp[x, y]
         else: IP[x, y] = (12, 8, 14, 255) if x in (int(sx - 2), int(sx + 1)) else (250, 244, 228, 255)
 img.alpha_composite(front); img.alpha_composite(emis2)
@@ -567,7 +633,11 @@ if '--site' in sys.argv:
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
             dict(id='backpack', r=[43, 165, 67, 198], tr='Gleb\'in sırt çantası · I ♥ SG', en='Gleb\'s backpack · I ♥ SG'),
-            dict(id='terrace', r=[0, 86, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
+            dict(id='terrace', r=[0, 103, 64, 124], tr='Dahab terası', en='The Dahab terrace'),
+            dict(id='lounge', r=[0, 76, 76, 102], tr='Bedevi oturma köşesi · sarı minderler', en='Bedouin lounge · yellow floor cushions'),
+            dict(id='tea', r=[59, 91, 82, 106], tr='Bakır tepside çay', en='Tea on a brass tray'),
+            dict(id='monstera', r=[98, 66, 122, 112], tr='Monstera', en='Monstera'),
+            dict(id='bougainvillea', r=[48, 0, 98, 22], tr='Begonvil', en='Bougainvillea'),
             dict(id='creatine', r=[103, 15, 113, 24], tr='Kreatin', en='Creatine'),
             dict(id='creed', r=[114, 14, 121, 24], tr='Creed Royal Water', en='Creed Royal Water'),
             dict(id='cap', r=[119, 33, 144, 49], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),

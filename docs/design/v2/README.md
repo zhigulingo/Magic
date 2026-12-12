@@ -4,7 +4,7 @@
 
 A comic split-screen call. Gleb works from **Dahab** and Sude from **Istanbul**. The two rooms are two comic panels cut by a slanted gutter, and the shared desk with the countdown clock runs across the cut. The clock stands right on the seam.
 
-- **Dahab (left, golden-hour sunset):** Gleb's room has its door open onto a big terrace that runs off to the left.
+- **Dahab (left, golden-hour sunset):** A Bedouin floor lounge with yellow mattresses, cushions, a brass tea tray and a lantern runs along the terrace parapet; bougainvillea over the door, a monstera, trailing pothos, a cactus and a snake plant in the room. Gleb's room has its door open onto a big terrace that runs off to the left.
   - Terrace: a white parapet with a lattice band, a concrete floor, a wooden folding table and chairs, a spray bottle, palm fronds.
   - View over the parapet: rain clouds, the red-brown Sinai mountains, the Gulf of Aqaba, white houses, a gold dome and a white minaret, palms.
   - Room: whitewashed walls, an AC unit, a pine wardrobe with the signed hackathon cap and the trophy on top, white marble tiles, a quartz heater glowing on the floor.
