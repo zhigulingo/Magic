@@ -3,6 +3,8 @@
  * A joke, not a check: every answer lets you in (the boat is the official one);
  * nothing is stored or sent. `sky` is the landscape canvas, reused as the backdrop.
  */
+import { getLang, setLang } from './i18n.js';
+
 export function initGate(sky) {
   const gate = document.getElementById('gate');
   if (!gate) return;
@@ -54,8 +56,7 @@ export function initGate(sky) {
       reveal: 'Projeyi aç',
     },
   };
-  let lang = navigator.language.toLowerCase().split('-')[0];
-  if (!Object.hasOwn(languages, lang)) lang = 'en';
+  let lang = getLang(); // shared with the page behind the gate
   let answer = -1,
     mode = 'pick',
     timer;
@@ -79,6 +80,7 @@ export function initGate(sky) {
   for (const b of langs)
     b.onclick = () => {
       lang = b.dataset.locale;
+      setLang(lang);
       render();
     };
   picks.forEach(

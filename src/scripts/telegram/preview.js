@@ -2,6 +2,8 @@
  * The Telegram mock-up: link card vs. video post, before/after cover, light/dark chat,
  * the video player, copy buttons, the meta-tag dialog and the launch checklist.
  */
+import { t, onLang } from './i18n.js';
+
 export function initPreview() {
   const $ = (s) => document.querySelector(s),
     $$ = (s) => [...document.querySelectorAll(s)],
@@ -44,58 +46,60 @@ export function initPreview() {
       } catch {}
       el.remove();
       if (!success) {
-        window.prompt('Скопируйте текст', s);
+        window.prompt(t('copy.prompt'), s);
         return;
       }
     }
     notify(ok);
   }
-  const texts = {
-    link: 'При отправке URL Telegram сам выбирает превью. Рассчитывайте на картинку без автозапуска.',
-    old: 'Прежняя обложка с таймером и двумя комнатами. Нажмите «После», чтобы увидеть новый вариант.',
-    video: 'Ролик можно запустить в чате. Автозапуск зависит от настроек зрителя. На сайт ведёт ссылка под видео.',
-  };
   function change(mode) {
     if (mode !== 'old') last = mode;
     stage.dataset.mode = mode;
     $$('.opt').forEach((b) => b.setAttribute('aria-pressed', b.dataset.mode === (mode === 'old' ? 'link' : mode)));
     $('#old').setAttribute('aria-pressed', mode === 'old');
     $('#new').setAttribute('aria-pressed', mode !== 'old');
-    $('#explain').textContent = texts[mode];
-    action.innerHTML = mode === 'video' ? icon('down') + 'Скачать MP4' : icon('copy') + 'Скопировать ссылку';
+    labels();
     video.pause();
     if (video.readyState) video.currentTime = 0;
     if (mode === 'video' && !matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(() => {});
   }
-  action.onclick = () =>
-    stage.dataset.mode === 'video' ? $('[data-file=mp4]').click() : copy(url, 'Ссылка скопирована');
+  action.onclick = () => (stage.dataset.mode === 'video' ? $('[data-file=mp4]').click() : copy(url, t('toast.link')));
   $$('.opt').forEach((b) => (b.onclick = () => change(b.dataset.mode)));
   $('#old').onclick = () => change('old');
   $('#new').onclick = () => change(last);
   $('.theme').onclick = function () {
     const light = $('.phone').classList.toggle('light');
     this.innerHTML = icon(light ? 'moon' : 'sun');
-    this.title = light ? 'Тёмная тема чата' : 'Светлая тема чата';
-    this.setAttribute('aria-label', this.title);
+    labels();
   };
-  play.onclick = () =>
-    video.paused ? video.play().catch(() => notify('Загрузите MP4 для просмотра в плеере')) : video.pause();
+  play.onclick = () => (video.paused ? video.play().catch(() => notify(t('toast.nomp4'))) : video.pause());
   function state() {
     play.classList.toggle('playing', !video.paused);
     $('.playicon').textContent = video.paused ? '▶' : 'Ⅱ';
-    play.setAttribute('aria-label', video.paused ? 'Воспроизвести видео' : 'Приостановить видео');
+    play.setAttribute('aria-label', t(video.paused ? 'video.play' : 'video.pause'));
   }
   video.onpause = video.onplay = state;
   video.ontimeupdate = () => ($('.clock').textContent = '0:0' + Math.ceil(6 - video.currentTime));
-  $('#caption').onclick = () => copy(caption, 'Подпись со ссылкой скопирована');
+  $('#caption').onclick = () => copy(caption, t('toast.caption'));
   $('#showcode').onclick = () => modal.showModal();
   $('#closeModal').onclick = () => modal.close();
-  $('#copycode').onclick = () => copy(code, 'Код скопирован');
+  $('#copycode').onclick = () => copy(code, t('toast.code'));
   modal.onclick = (e) => {
     if (e.target === modal && !e.target.matches(':hover')) modal.close();
   };
+  /* everything the scripts write themselves, in the current language */
+  function labels() {
+    const mode = stage.dataset.mode;
+    $('#explain').textContent = t('explain.' + mode);
+    action.innerHTML = mode === 'video' ? icon('down') : icon('copy');
+    action.append(t(mode === 'video' ? 'action.mp4' : 'action.copy'));
+    const theme = $('.theme');
+    theme.title = t($('.phone').classList.contains('light') ? 'theme.dark' : 'theme.light');
+    theme.setAttribute('aria-label', theme.title);
+    $('#progress').textContent = t('qa.progress', { n: $$('.qa input:checked').length });
+    state();
+  }
+  onLang(labels);
   change('link');
-  $$('.qa input').forEach(
-    (x) => (x.onchange = () => ($('#progress').textContent = $$('.qa input:checked').length + ' из 4')),
-  );
+  $$('.qa input').forEach((x) => (x.onchange = labels));
 }
