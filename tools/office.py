@@ -54,6 +54,9 @@ EVENT_TEXT = {
                status="· {t}", note="{t}"),
 }
 PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
+# feed colour per event: the same groups as the cards over the scene
+KIND = dict(task_added="plan", task_moved="plan", doc_added="archive", milestone_added="roadmap",
+            milestone_done="roadmap", funding="funding", status="status")
 FEED_HEAD = {"tr": ("OFİSTE ŞİMDİ", "Ofis henüz boş."), "en": ("IN THE OFFICE NOW", "The office is still empty.")}
 
 
@@ -166,7 +169,7 @@ def feed(lang, d):
     for ev in reversed(d["events"][-4:]):
         who, line = event_line(d, ev, lang)
         stamp = ev["at"][8:10] + "." + ev["at"][5:7] + " " + ev["at"][11:16]
-        items.append(f'<li><b>{html.escape(who)}</b> {html.escape(line)} <time datetime="{ev["at"]}">{stamp}</time></li>')
+        items.append(f'<li data-kind="{KIND.get(ev["type"], "note")}"><b>{html.escape(who)}</b> {html.escape(line)} <time datetime="{ev["at"]}">{stamp}</time></li>')
     body = "".join(items) or f"<li>{empty}</li>"
     return (f'<section class="feed" aria-labelledby="feed-h"><h2 id="feed-h" class="feed-head"><span class="feed-dot" aria-hidden="true"></span>{head}</h2>'
             f'<ol class="feed-list" aria-live="polite" data-feed>{body}</ol></section>')

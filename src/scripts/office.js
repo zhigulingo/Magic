@@ -276,6 +276,7 @@ export function initOffice({ office, base }) {
       .reverse()
       .map((ev) => {
         const li = document.createElement('li');
+        li.dataset.kind = ZONE[ev.type] || 'note';
         const who = document.createElement('b');
         const time = document.createElement('time');
         who.textContent = t.who[ev.who] || String(ev.who ?? '');

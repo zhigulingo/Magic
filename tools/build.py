@@ -51,11 +51,28 @@ CSP = "; ".join([
     "upgrade-insecure-requests",
 ])
 
+# Public comments (giscus: GitHub Discussions of this repo, rendered in an iframe from giscus.app).
+# The section and the extra CSP sources appear only once the giscus app is installed on the repo
+# and category_id is filled in (giscus.app shows it, or /api/discussions/categories?repo=...).
+GISCUS = {
+    "repo": "zhigulingo/Magic",
+    "repo_id": "R_kgDOWNPK6w",
+    "category": "Announcements",
+    "category_id": "",
+}
+if GISCUS["category_id"]:
+    CSP = CSP.replace("script-src 'self'", "script-src 'self' https://giscus.app") + "; frame-src https://giscus.app"
+
 LINKS = {
     "project_linkedin": "",  # not public yet -> shown as "soon"
     "project_instagram": "https://www.instagram.com/zhigulingo.zgo.design/",
     "sude_linkedin": "https://www.linkedin.com/in/sudenazsarimese",
     "sude_instagram": "https://www.instagram.com/itssudesarimese/",
+}
+# Follower counts shown on the buttons (owner-provided, 2026-12-13). Leave a key out to show none.
+METRICS = {
+    "sude_linkedin": "448",
+    "sude_instagram": "30K+",
 }
 
 # Copy is taken verbatim from the current public V2.
@@ -67,7 +84,9 @@ T = {
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
-        proj="PROJE", soon="YAKINDA",
+        proj="PROJE", soon="YAKINDA", followers="takipçi",
+        talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
+        talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
         units=["gün", "saat", "dakika", "saniye"],
         timer="1 Ocak 2027'ye geri sayım",
         live="1 Ocak 2027 geldi. Platform yayında.",
@@ -82,7 +101,9 @@ T = {
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Want to know what is next?", hook2="Follow us",
-        proj="PROJECT", soon="SOON",
+        proj="PROJECT", soon="SOON", followers="followers",
+        talk="Comments", talk_kick="BUILD IN PUBLIC",
+        talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
         units=["days", "hours", "minutes", "seconds"],
         timer="Countdown to 1 January 2027",
         live="1 January 2027 is here. The platform is live.",
@@ -126,18 +147,39 @@ def esc(s):
 
 def social(t):
     items = [
-        (f'{t["proj"]} LINKEDIN', LINKS["project_linkedin"], ICON_IN),
-        (f'{t["proj"]} INSTAGRAM', LINKS["project_instagram"], ICON_IG),
-        ("SUDE LINKEDIN", LINKS["sude_linkedin"], ICON_IN),
-        ("SUDE INSTAGRAM", LINKS["sude_instagram"], ICON_IG),
+        (f'{t["proj"]} LINKEDIN', "project_linkedin", ICON_IN),
+        (f'{t["proj"]} INSTAGRAM', "project_instagram", ICON_IG),
+        ("SUDE LINKEDIN", "sude_linkedin", ICON_IN),
+        ("SUDE INSTAGRAM", "sude_instagram", ICON_IG),
     ]
     out = []
-    for label, href, icon in items:
+    for label, key, icon in items:
+        href = LINKS[key]
+        n = METRICS.get(key)
+        count = f'<em class="soc-n">{esc(n)}<small>{esc(t["followers"])}</small></em>' if n else ""
         if href:
-            out.append(f'<li><a class="soc" href="{href}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span></a></li>')
+            out.append(f'<li><a class="soc" href="{href}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span>{count}</a></li>')
         else:
             out.append(f'<li><span class="soc is-soon" aria-disabled="true">{icon}<span>{label}</span><em>{t["soon"]}</em></span></li>')
     return "".join(out)
+
+
+def talk(lang, t):
+    """Public comments under the office, via giscus (see GISCUS); nothing until it is configured."""
+    if not GISCUS["category_id"]:
+        return ""
+    g = GISCUS
+    attrs = {
+        "src": "https://giscus.app/client.js", "data-repo": g["repo"], "data-repo-id": g["repo_id"],
+        "data-category": g["category"], "data-category-id": g["category_id"], "data-mapping": "specific",
+        "data-term": "Yaratıcı Ekip · build in public", "data-strict": "1", "data-reactions-enabled": "1",
+        "data-emit-metadata": "0", "data-input-position": "top", "data-theme": "transparent_dark",
+        "data-lang": lang, "data-loading": "lazy", "crossorigin": "anonymous",
+    }
+    script = "<script " + " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items()) + " async></script>"
+    return (f'<section class="talk" aria-labelledby="talk-h"><p class="kick">{esc(t["talk_kick"])}</p>'
+            f'<h2 id="talk-h">{esc(t["talk"])}</h2><p class="talk-lead">{esc(t["talk_lead"])}</p>'
+            f'<div class="talk-thread">{script}</div></section>')
 
 
 def page(lang, a, data):
@@ -207,6 +249,7 @@ def page(lang, a, data):
     <ul class="socials">{social(t)}</ul>
   </div>
 </main>
+{talk(lang, t)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">
   <div class="chat-box">

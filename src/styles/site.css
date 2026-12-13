@@ -515,9 +515,35 @@ h1 em {
   color: #d8cfc0;
 }
 .feed-list li {
+  --kind: #8a8276;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  padding: 1px 0 1px 8px;
+  border-left: 3px solid var(--kind);
+  margin: 2px 0;
+}
+.feed-list li[data-kind='plan'] {
+  --kind: #5fae55;
+}
+.feed-list li[data-kind='archive'] {
+  --kind: #c98a3c;
+}
+.feed-list li[data-kind='roadmap'] {
+  --kind: #e30a17;
+}
+.feed-list li[data-kind='status'] {
+  --kind: #a070e0;
+  background: rgba(124, 70, 180, 0.14);
+}
+.feed-list li[data-kind='funding'] {
+  --kind: #ffc83a;
+  background: rgba(217, 164, 32, 0.16);
+  color: #ffe6a6;
+}
+.feed-list li[data-kind='funding'] b,
+.feed-list li[data-kind='status'] b {
+  color: var(--kind);
 }
 .feed-list b {
   color: #fff4e6;
@@ -590,6 +616,36 @@ a.soc:hover {
   border-color: #4a4756;
   color: #8f8a9e;
   box-shadow: none;
+}
+.soc .soc-n {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1;
+  color: #ffc46b;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.soc .soc-n small {
+  margin-top: 2px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #8f8a9e;
+  text-transform: uppercase;
+}
+.talk {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px var(--pad) 36px;
+}
+.talk h2 {
+  margin: 4px 0 6px;
+  font: 700 clamp(20px, 2.4vw, 28px) / 1.2 var(--pixel);
+}
+.talk-lead {
+  margin: 0 0 16px;
+  color: #c9c2d6;
+  max-width: 60ch;
 }
 .soc em {
   margin-left: auto;
