@@ -26,6 +26,7 @@ S = 5  # final pixels per scene pixel
 # id: (source path, crop box or None for the alpha bounds, width in scene px, vertical squash)
 SPRITES = {
     'jacket_on_pouf': ('projects/office-scene/sprites/jacket-on-pouf.png', None, 23, 1.0),
+    'mustard_pouf': ('projects/sude-interior/source/mustard_cube_pouf.png', None, 17, 1.0),        # the pouf alone: the jacket is on Sude
     'kilim_rug': ('projects/sude-interior/source/kilim_rug.png', None, 33, .48),            # lying on the floor, seen at a low angle
     'tokyo_torii': ('projects/sude-interior/source/tokyo_torii_souvenir.png', None, 9.5, 1.0),
     'redbull_trophy': ('projects/sude-interior/source/red_bull_basement_trophy.png', None, 7.5, 1.0),

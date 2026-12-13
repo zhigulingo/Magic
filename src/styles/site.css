@@ -387,6 +387,7 @@ h1 em {
 .scene-card {
   transform: translate(0, -92%);
   min-width: 28cqw;
+  max-width: 44cqw;
   font-size: max(10px, 1.3cqw);
   opacity: 0;
   transition:
@@ -411,6 +412,12 @@ h1 em {
 .scene-card[data-zone='roadmap'] b {
   background: #e30a17;
 }
+.scene-card[data-zone='funding'] b {
+  background: #d9a420;
+}
+.scene-card[data-zone='status'] b {
+  background: #7c46b4;
+}
 .scene-card span {
   display: block;
   padding: 0.4em 0.7em;
@@ -419,6 +426,7 @@ h1 em {
   border: 2px solid #1e1729;
   border-top: 0;
   font-weight: 400;
+  white-space: normal;
 }
 .scene-card i {
   font-style: normal;

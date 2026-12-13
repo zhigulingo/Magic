@@ -634,7 +634,7 @@ def put_hi(sid, ax, bottom, tint=(.9, .86, .96)):
     big.alpha_composite(sp, (int(ax * S), int(bottom * S) - sp.height))
 put_hi('kilim_rug', 286.5, 119.5, tint=(.82, .76, .9))
 sh = Image.new('RGBA', (120, 10), (0, 0, 0, 0)); ImageDraw.Draw(sh).ellipse((0, 0, 119, 9), fill=(10, 6, 12, 120)); big.alpha_composite(sh, (int(294 * S), int(114.5 * S)))
-put_hi('jacket_on_pouf', 294.5, 117)                 # mustard pouf with the Boğaziçi jacket draped over it
+put_hi('mustard_pouf', 297.5, 117)                   # the mustard pouf; exam day, so the Boğaziçi jacket is on Sude
 put_hi('tokyo_torii', 304.6, 58.6)
 put_hi('redbull_trophy', 308.2, 82.2)
 put_hi('study_books', 261.6, 82.4)
@@ -732,7 +732,7 @@ if '--site' in sys.argv:
             dict(id='partner', r=[145, 166, 175, 172], tr='Partner · Girişimciler Company', en='Partner · Girişimciler Company'),
             dict(id='coldbrew', r=[269, 81, 275, 98], tr='Cold brew', en='Cold brew'),
             dict(id='salep', r=[278, 88, 287, 98], tr='Salep', en='Salep'),
-            dict(id='jacket', r=[294, 89, 317, 117], tr='Boğaziçi Üniversitesi ceketi · hardal puf', en='Boğaziçi University jacket · mustard ottoman'),
+            dict(id='jacket', r=[297, 100, 314, 117], tr='Hardal puf · Boğaziçi ceketi bugün Sude\'nin üstünde', en='Mustard ottoman · the Boğaziçi jacket is on Sude today'),
             dict(id='kilim', r=[287, 113, 319, 119], tr='Kilim', en='Kilim rug'),
             dict(id='torii', r=[305, 50, 314, 58], tr='Tokyo torii hatırası', en='Tokyo torii souvenir'),
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),

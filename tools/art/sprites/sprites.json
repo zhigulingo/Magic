@@ -18,6 +18,21 @@
    ],
    "scene_width": 23
   },
+  "mustard_pouf": {
+   "source": "projects/sude-interior/source/mustard_cube_pouf.png",
+   "blob_sha": "d640a0bb09400bbc93a4ac0bbc4ca92cc2fe26ba",
+   "crop": [
+    287,
+    294,
+    953,
+    983
+   ],
+   "size": [
+    85,
+    88
+   ],
+   "scene_width": 17
+  },
   "kilim_rug": {
    "source": "projects/sude-interior/source/kilim_rug.png",
    "blob_sha": "47ccd33f050e40873cccf98d16122bd3a111bea2",

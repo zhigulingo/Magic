@@ -17,6 +17,8 @@ new event.
     python3 tools/office.py milestone done m2 --by sude
     python3 tools/office.py presence gleb "Ne yapıyor" "What he is doing"
     python3 tools/office.py note "Not" "Note" --by agent
+    python3 tools/office.py status "Sınavı var" "Exam today" --by sude
+    python3 tools/office.py funding "2.500 $ kredi" "$2,500 in credits" --by team
     python3 tools/office.py show
 """
 import argparse
@@ -28,7 +30,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "office.json"
 
-WHO = ("gleb", "sude", "agent")
+WHO = ("gleb", "sude", "agent", "team")
 STATUSES = ("todo", "doing", "done")
 KINDS = ("brief", "research", "script", "design", "other")
 MAX_EVENTS = 200
@@ -38,16 +40,18 @@ ZONE_LABELS = {"tr": dict(plan="PLAN", archive="ARŞİV", roadmap="YOL HARİTASI
                "en": dict(plan="PLAN", archive="DOCS", roadmap="ROADMAP")}
 TITLES = {"tr": "Yaratıcı Ekip ofisi: Gleb ve Sude ortak masada çalışıyor; plan, arşiv ve yol haritası projeyle birlikte doluyor.",
           "en": "The Creator Team office: Gleb and Sude at the shared desk; the plan, docs and roadmap fill up as the project grows."}
-NAMES = {"gleb": "Gleb", "sude": "Sude", "agent": {"tr": "Ajan", "en": "Agent"}}
+NAMES = {"gleb": "Gleb", "sude": "Sude", "agent": {"tr": "Ajan", "en": "Agent"}, "team": {"tr": "Ekip", "en": "Team"}}
 STATUS_NAMES = {"tr": dict(todo="yapılacak", doing="sürüyor", done="bitti"),
                 "en": dict(todo="to do", doing="in progress", done="done")}
 EVENT_TEXT = {
     "tr": dict(task_added="plana görev ekledi: {t}", task_moved="görevi taşıdı ({s}): {t}",
                doc_added="arşive belge ekledi: {t}", milestone_added="yol haritasına ekledi: {t}",
-               milestone_done="kilometre taşını tamamladı: {t}", note="{t}"),
+               milestone_done="kilometre taşını tamamladı: {t}", funding="yatırım aldı: {t}",
+               status="· {t}", note="{t}"),
     "en": dict(task_added="added a task to the plan: {t}", task_moved="moved a task ({s}): {t}",
                doc_added="added a doc to the archive: {t}", milestone_added="added to the roadmap: {t}",
-               milestone_done="completed a milestone: {t}", note="{t}"),
+               milestone_done="completed a milestone: {t}", funding="raised funds: {t}",
+               status="· {t}", note="{t}"),
 }
 PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
 FEED_HEAD = {"tr": ("OFİSTE ŞİMDİ", "Ofis henüz boş."), "en": ("IN THE OFFICE NOW", "The office is still empty.")}
@@ -181,7 +185,8 @@ def cli():
     a = ms.add_parser("add"); a.add_argument("tr"); a.add_argument("en", nargs="?"); a.add_argument("--by", choices=WHO, required=True); a.add_argument("--date")
     m = ms.add_parser("done"); m.add_argument("id"); m.add_argument("--by", choices=WHO, required=True)
     p = sub.add_parser("presence"); p.add_argument("who", choices=("gleb", "sude")); p.add_argument("tr"); p.add_argument("en", nargs="?"); p.add_argument("--zone", default="table")
-    n = sub.add_parser("note"); n.add_argument("tr"); n.add_argument("en", nargs="?"); n.add_argument("--by", choices=WHO, required=True)
+    for kind in ("note", "status", "funding"):
+        n = sub.add_parser(kind); n.add_argument("tr"); n.add_argument("en", nargs="?"); n.add_argument("--by", choices=WHO, required=True)
     sub.add_parser("show")
     args = ap.parse_args()
 
@@ -212,8 +217,8 @@ def cli():
         event(d, "milestone_done", args.by, ms_["id"])
     elif args.cmd == "presence":
         d["presence"][args.who] = {"zone": args.zone, "doing": text(args.tr, args.en)}
-    elif args.cmd == "note":
-        event(d, "note", args.by, text=text(args.tr, args.en))
+    elif args.cmd in ("note", "status", "funding"):
+        event(d, args.cmd, args.by, text=text(args.tr, args.en))
     save(d)
     print("office updated:", d["updated"])
 

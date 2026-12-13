@@ -109,9 +109,9 @@
     { "id": "salep", "r": [279, 88, 286, 98], "tr": "Salep", "en": "Salep" },
     {
       "id": "jacket",
-      "r": [294, 89, 317, 117],
-      "tr": "Boğaziçi Üniversitesi ceketi · hardal puf",
-      "en": "Boğaziçi University jacket · mustard ottoman"
+      "r": [297, 100, 314, 117],
+      "tr": "Hardal puf · Boğaziçi ceketi bugün Sude'nin üstünde",
+      "en": "Mustard ottoman · the Boğaziçi jacket is on Sude today"
     },
     { "id": "kilim", "r": [287, 113, 319, 119], "tr": "Kilim", "en": "Kilim rug" },
     { "id": "torii", "r": [305, 50, 314, 58], "tr": "Tokyo torii hatırası", "en": "Tokyo torii souvenir" },

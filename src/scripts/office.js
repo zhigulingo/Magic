@@ -19,13 +19,22 @@ const ZONE = {
   doc_added: 'archive',
   milestone_added: 'roadmap',
   milestone_done: 'roadmap',
+  funding: 'funding',
+  status: 'status',
 };
 // Bottom-left corner of the event card, in scene pixels: over the glass, clear of the faces.
-const ANCHOR = { plan: [176, 42], archive: [176, 42], roadmap: [176, 46], note: [60, 40] };
+const ANCHOR = {
+  plan: [176, 42],
+  archive: [176, 42],
+  roadmap: [176, 46],
+  funding: [176, 42],
+  status: [176, 42],
+  note: [60, 40],
+};
 
 const COPY = {
   tr: {
-    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Ajan' },
+    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Ajan', team: 'Ekip' },
     status: { todo: 'yapılacak', doing: 'sürüyor', done: 'bitti' },
     line: {
       task_added: 'plana görev ekledi: ',
@@ -33,6 +42,8 @@ const COPY = {
       doc_added: 'arşive belge ekledi: ',
       milestone_added: 'yol haritasına ekledi: ',
       milestone_done: 'kilometre taşını tamamladı: ',
+      funding: 'yatırım aldı: ',
+      status: '· ',
       note: '',
     },
     head: {
@@ -41,6 +52,8 @@ const COPY = {
       doc_added: 'ARŞİV · YENİ BELGE',
       milestone_added: 'YOL HARİTASI · YENİ HEDEF',
       milestone_done: 'YOL HARİTASI · TAMAMLANDI',
+      funding: 'FONLAMA · İLK YATIRIM',
+      status: 'DURUM',
       note: 'NOT',
     },
     lines: {
@@ -67,7 +80,7 @@ const COPY = {
     },
   },
   en: {
-    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Agent' },
+    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Agent', team: 'Team' },
     status: { todo: 'to do', doing: 'in progress', done: 'done' },
     line: {
       task_added: 'added a task to the plan: ',
@@ -75,6 +88,8 @@ const COPY = {
       doc_added: 'added a doc to the archive: ',
       milestone_added: 'added to the roadmap: ',
       milestone_done: 'completed a milestone: ',
+      funding: 'raised funds: ',
+      status: '· ',
       note: '',
     },
     head: {
@@ -83,6 +98,8 @@ const COPY = {
       doc_added: 'DOCS · NEW DOC',
       milestone_added: 'ROADMAP · NEW GOAL',
       milestone_done: 'ROADMAP · DONE',
+      funding: 'FUNDRAISING · FIRST INVESTMENT',
+      status: 'STATUS',
       note: 'NOTE',
     },
     lines: {
