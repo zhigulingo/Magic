@@ -1,0 +1,14 @@
+{
+  "name": "yaratici-ekip-site",
+  "private": true,
+  "description": "Yaratıcı Ekip countdown page: static site build tooling.",
+  "scripts": {
+    "build": "python3 tools/build.py",
+    "format": "prettier --write \"src/**/*.{js,css}\""
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "html-minifier-terser": "7.2.0",
+    "prettier": "3.4.2"
+  }
+}

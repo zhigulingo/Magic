@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://girisimciler.zgo.design/sitemap.xml

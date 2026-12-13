@@ -1,7 +1,7 @@
 """The project office: layouts, the live-text overlay, and the agent's update CLI.
 
-The page shows the office scene v1 (assets/office-v1.webp, rendered by
-tools/art/office_v1.py --site) with live text on top, and reads
+The page shows the office scene (src/images/office.webp, rendered by
+tools/art/office_v2.py --site) with live text on top, and reads
 data/office.json: what the project holds right now (tasks, docs, milestones,
 events, who is doing what).
 
@@ -110,7 +110,7 @@ def event_line(d, ev, lang):
 
 
 # --- markup -----------------------------------------------------------------
-SCENE_META = ROOT / "assets" / "office-v2.json"
+SCENE_META = ROOT / "src" / "images" / "office.json"
 
 
 def scene(lang, img_url):
@@ -121,7 +121,7 @@ def scene(lang, img_url):
     """
     m = json.loads(SCENE_META.read_text(encoding="utf-8"))
     W, H = m["size"]
-    o = [f'<svg class="v1-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="v1-t"><title id="v1-t">{html.escape(TITLES[lang])}</title>']
+    o = [f'<svg class="scene-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="scene-title"><title id="scene-title">{html.escape(TITLES[lang])}</title>']
     for i, (x0, y0, x1, y1) in enumerate(m["cards"]):
         cx = (x0 + x1 + 1) / 2
         o.append(f'<text class="cd-num" data-cd="{i}" x="{cx}" y="{y0 + 14.6}" font-size="10" text-anchor="middle">--</text>')
@@ -130,9 +130,9 @@ def scene(lang, img_url):
             for yy in (y0 + 6, y0 + 14):
                 o.append(f'<rect class="cd-colon" x="{x1 + .3}" y="{yy}" width="1.1" height="1.1"/>')
     for k, (x, y) in enumerate(m["stars"]):
-        o.append(f'<rect class="tw tw-star" style="--d:{(k * 0.37) % 3:.2f}s" x="{x}" y="{y}" width="1" height="1"/>')
+        o.append(f'<rect class="twinkle twinkle-star" style="--d:{(k * 0.37) % 3:.2f}s" x="{x}" y="{y}" width="1" height="1"/>')
     for k, (x, y) in enumerate(m["pins"]):
-        o.append(f'<rect class="tw tw-pin" style="--d:{(k * 0.53) % 2.4:.2f}s" x="{x}" y="{y - 1}" width="1" height="2"/>')
+        o.append(f'<rect class="twinkle twinkle-pin" style="--d:{(k * 0.53) % 2.4:.2f}s" x="{x}" y="{y - 1}" width="1" height="2"/>')
     for (x0, y0, x1, y1) in m["leds"]:
         o.append(f'<rect class="led" x="{x0}" y="{y0 - .5}" width="{x1 - x0}" height="1.6"/>')
     for e in m["eggs"]:
@@ -140,19 +140,19 @@ def scene(lang, img_url):
         o.append(f'<g class="egg" tabindex="0" role="img" aria-label="{html.escape(e[lang])}"><title>{html.escape(e[lang])}</title>'
                  f'<rect x="{x0}" y="{y0}" width="{x1 - x0}" height="{y1 - y0}" rx="1"/></g>')
     for who, (x, y) in m["chips"].items():                      # invisible boxes used by tests
-        o.append(f'<rect class="ch ch-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
+        o.append(f'<rect class="scene-figure scene-figure-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
     o.append("</svg>")
     for who, (x, y) in m["chips"].items():
-        o.append(f'<span class="v1-chip v1-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
-        o.append(f'<p class="v1-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
+        o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
+        o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
     for who, (x, y, tz, city) in m.get("captions", {}).items():   # comic caption boxes with live local time
-        o.append(f'<span class="v1-cap v1-cap-{who}" style="--x:{x};--y:{y}" data-tz="{tz}"><b>{html.escape(city)}</b> <time>--:--</time></span>')
+        o.append(f'<span class="scene-cap scene-cap-{who}" style="--x:{x};--y:{y}" data-tz="{tz}"><b>{html.escape(city)}</b> <time>--:--</time></span>')
     for z, (x, y) in m["tags"].items():
-        o.append(f'<span class="v1-tag" style="--x:{x};--y:{y}"><b>{ZONE_LABELS[lang][z]}</b> <i data-count="{z}"></i></span>')
-    o.append('<div class="v1-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>CANLI</em></span></div>'
+        o.append(f'<span class="scene-tag" style="--x:{x};--y:{y}"><b>{ZONE_LABELS[lang][z]}</b> <i data-count="{z}"></i></span>')
+    o.append('<div class="scene-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>CANLI</em></span></div>'
              if lang == "tr" else
-             '<div class="v1-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>LIVE</em></span></div>')
-    return (f'<div class="v1"><div class="v1-frame"><img class="v1-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
+             '<div class="scene-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>LIVE</em></span></div>')
+    return (f'<div class="scene"><div class="scene-frame"><img class="scene-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
             + "".join(o) + "</div></div>")
 
 

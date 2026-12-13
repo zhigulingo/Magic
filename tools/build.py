@@ -1,21 +1,53 @@
 """Build the static countdown page (TR at /, EN at /en/).
 
+    npm install          # once: esbuild, html-minifier-terser (pinned in package.json)
     python3 tools/build.py
 
-Writes index.html, en/index.html and stamps asset URLs with a content hash
-so browsers (iPhone Safari included) never keep a stale CSS/JS.
+Sources live in src/ (scripts, styles, fonts, images); everything served lives in
+the repository root: index.html, en/, 404.html, robots.txt, sitemap.xml and assets/.
+assets/ is fully generated: JS is bundled from ES modules, CSS and HTML are
+minified, and every asset name carries a content hash, so caches never go stale.
 """
+import base64
 import hashlib
 import html
+import io
 import json
 import pathlib
+import shutil
+import subprocess
 import sys
+
+from fontTools.ttLib import TTFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import office  # noqa: E402
 
-LAUNCH_UTC = "Date.UTC(2026, 11, 31, 21, 0, 0)"  # 1 Jan 2027 00:00, Istanbul
+LAUNCH_MS = 1798750800000  # 1 Jan 2027 00:00 Istanbul (UTC+3) = 31 Dec 2026 21:00 UTC
+ASSETS = ROOT / "assets"
+SRC = ROOT / "src"
+BIN = ROOT / "node_modules" / ".bin"
+SITE_URL = "https://" + (ROOT / "CNAME").read_text().strip() + "/"
+
+# Content-Security-Policy, delivered as a <meta> tag (GitHub Pages cannot set headers):
+# only our own scripts, styles, fonts, images and data; no plugins, no framing of forms,
+# no <base> hijacking. Inline style attributes are allowed: the scene overlay positions
+# its labels with CSS custom properties (style="--x:…;--y:…").
+CSP = "; ".join([
+    "default-src 'none'",
+    "script-src 'self'",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self'",
+    "connect-src 'self'",
+    "manifest-src 'self'",
+    "base-uri 'none'",
+    "form-action 'none'",
+    "object-src 'none'",
+    "upgrade-insecure-requests",
+])
 
 LINKS = {
     "project_linkedin": "",  # not public yet -> shown as "soon"
@@ -82,11 +114,6 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def stamp(rel):
-    data = (ROOT / rel).read_bytes()
-    return f"{rel}?v={hashlib.sha256(data).hexdigest()[:10]}"
-
-
 def social(t):
     items = [
         (f'{t["proj"]} LINKEDIN', LINKS["project_linkedin"], ICON_IN),
@@ -103,27 +130,47 @@ def social(t):
     return "".join(out)
 
 
-def page(lang, css_url, js_url, office_url, img_url, data):
+def page(lang, a, data):
+    """One language version of the page. `a` maps logical asset names to hashed URLs."""
     t = T[lang]
     p = t["prefix"]
+    url = SITE_URL + ("en/" if lang == "en" else "")
     h1 = "".join(f"<em>{esc(x)}</em>" if em else esc(x) for x, em in t["h1"])
     chat = CHAT[lang]
-    scene = office.scene(lang, p + img_url)
-    cfg = json.dumps({"units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
+    scene = office.scene(lang, p + a["office.webp"])
+    cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{t['html_lang']}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>{esc(t['title'])}</title>
 <meta name="description" content="{esc(t['desc'])}">
 <meta name="theme-color" content="#0a0908">
-<link rel="alternate" hreflang="tr" href="{p}./">
-<link rel="alternate" hreflang="en" href="{p}en/">
-<link rel="preload" href="{p}assets/fonts/pixelify-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="{p}{img_url}" as="image" type="image/webp">
-<link rel="stylesheet" href="{p}{css_url}">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="{url}">
+<link rel="alternate" hreflang="tr" href="{SITE_URL}">
+<link rel="alternate" hreflang="en" href="{SITE_URL}en/">
+<link rel="alternate" hreflang="x-default" href="{SITE_URL}">
+<link rel="icon" type="image/png" sizes="32x32" href="{p}{a['favicon.png']}">
+<link rel="apple-touch-icon" href="{p}{a['apple-touch-icon.png']}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{esc(' '.join(t['logo']))}">
+<meta property="og:title" content="{esc(t['title'])}">
+<meta property="og:description" content="{esc(t['desc'])}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{SITE_URL}{a['og.png']}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="{p}{a['pixelify-700.woff2']}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{p}{a['office.webp']}" as="image" type="image/webp">
+<link rel="stylesheet" href="{p}{a['site.css']}">
+<script src="{p}{a['app.js']}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">{esc(t['skip'])}</a>
@@ -170,24 +217,168 @@ def page(lang, css_url, js_url, office_url, img_url, data):
     </div>
   </div>
 </dialog>
-<script>window.__YE=Object.assign({{launch:{LAUNCH_UTC}}},{cfg});</script>
-<script src="{p}{js_url}" defer></script>
-<script src="{p}{office_url}" defer></script>
+<script type="application/json" id="app-config">{cfg}</script>
 </body>
 </html>
 """
 
 
+def not_found(a):
+    """A small 404 in the page's own style (TR + EN), served by GitHub Pages for unknown paths."""
+    return f"""<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex">
+<title>404 · Yaratıcı Ekip</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/{a['favicon.png']}">
+<link rel="stylesheet" href="/{a['site.css']}">
+</head>
+<body>
+<main class="hero notfound">
+  <div class="copy">
+    <p class="kick">404</p>
+    <h1>Bu sayfa yok. <em>This page does not exist.</em></h1>
+    <p class="hook"><a href="/">← Ana sayfa</a> · <a href="/en/">Home page →</a></p>
+  </div>
+</main>
+</body>
+</html>
+"""
+
+
+# --- assets -------------------------------------------------------------------
+def woff2_to_ttf(path):
+    """PIL reads TrueType, not WOFF2: decompress in memory."""
+    font = TTFont(path)
+    font.flavor = None
+    buf = io.BytesIO()
+    font.save(buf)
+    buf.seek(0)
+    return buf
+
+
+
+def hashed(path, data):
+    """Write `data` as assets/<stem>.<hash><suffix> and return the site-relative URL."""
+    digest = base64.b32encode(hashlib.sha256(data).digest()).decode()[:8]   # same style as esbuild
+    out = ASSETS / f"{path.stem}.{digest}{path.suffix}"
+    out.write_bytes(data)
+    return f"assets/{out.name}"
+
+
+def bundle():
+    """Bundle and minify JS (ES modules -> one file) and CSS with esbuild; fonts and
+    images referenced from CSS are copied with hashed names. Returns logical -> URL."""
+    meta = ASSETS / ".meta.json"
+    subprocess.run([
+        str(BIN / "esbuild"), "app=src/scripts/main.js", "site=src/styles/site.css",
+        "--bundle", "--minify", "--legal-comments=none", "--target=es2019,safari13",
+        "--outdir=assets", "--entry-names=[name].[hash]", "--asset-names=[name].[hash]",
+        "--loader:.woff2=file", "--loader:.png=file", f"--metafile={meta}", "--log-level=warning",
+    ], cwd=ROOT, check=True)
+    outputs = json.loads(meta.read_text())["outputs"]
+    meta.unlink()
+    urls = {}
+    for out, info in outputs.items():
+        name = pathlib.Path(out).name
+        if info.get("entryPoint"):
+            urls[{"src/scripts/main.js": "app.js", "src/styles/site.css": "site.css"}[info["entryPoint"]]] = out
+        else:
+            stem = name.split(".")[0]
+            urls[f"{stem}{pathlib.Path(name).suffix}"] = out
+    return urls
+
+
+def images(urls):
+    """Scene image, favicon, touch icon and the social share card, all hashed."""
+    scene = SRC / "images" / "office.webp"
+    urls["office.webp"] = hashed(scene, scene.read_bytes())
+    art = Image.open(scene).convert("RGB")
+    S = art.width // 320  # output pixels per scene pixel
+
+    def png(img, name):
+        tmp = ASSETS / name
+        img.save(tmp, "PNG", optimize=True)
+        data = tmp.read_bytes()
+        tmp.unlink()
+        return hashed(pathlib.Path(name), data)
+
+    # favicon: the ✨ from the headline as pixel art (a 4-point sparkle), nearest-neighbour scaled
+    star = [
+        "................",
+        ".......YY.......",
+        ".......YY.......",
+        "......YWWY......",
+        "......YWWY......",
+        ".....YYWWYY.....",
+        "..YYYYWWWWYYYY..",
+        "YYWWWWWWWWWWWWYY",
+        "YYWWWWWWWWWWWWYY",
+        "..YYYYWWWWYYYY..",
+        ".....YYWWYY..R..",
+        "......YWWY..RRR.",
+        "......YWWY...R..",
+        ".......YY.......",
+        ".......YY.......",
+        "................",
+    ]
+    colors = {"Y": (255, 196, 40), "W": (255, 240, 170), "R": (227, 10, 23), ".": (10, 9, 8)}
+    icon = Image.new("RGB", (16, 16))
+    icon.putdata([colors[c] for row in star for c in row])
+    urls["favicon.png"] = png(icon.resize((32, 32), Image.NEAREST), "favicon.png")
+    touch = Image.new("RGB", (18, 18), colors["."])
+    touch.paste(icon, (1, 1))
+    urls["apple-touch-icon.png"] = png(touch.resize((180, 180), Image.NEAREST), "apple-touch-icon.png")
+    # share card 1200x630: the whole split scene with the launch date on the flip clock
+    meta = json.loads((SRC / "images" / "office.json").read_text(encoding="utf-8"))
+    draw = ImageDraw.Draw(art)
+    digits = ImageFont.truetype(woff2_to_ttf(SRC / "fonts" / "pixelify-700.woff2"), 10 * S)
+    for (x0, y0, x1, y1), text in zip(meta["cards"], ("01", "01", "20", "27")):
+        draw.text(((x0 + x1) / 2 * S, (y0 + y1) / 2 * S), text, font=digits, fill=(255, 243, 220), anchor="mm")
+    card = Image.new("RGB", (1200, 630), (10, 9, 8))
+    w = 1008
+    card.paste(art.resize((w, w * art.height // art.width), Image.LANCZOS), ((1200 - w) // 2, 0))
+    urls["og.png"] = png(card, "og.png")
+    return urls
+
+
+def minify_html(text):
+    return subprocess.run([
+        str(BIN / "html-minifier-terser"), "--collapse-whitespace",
+        "--remove-comments", "--collapse-boolean-attributes", "--remove-redundant-attributes",
+        "--remove-script-type-attributes", "--use-short-doctype",
+    ], input=text, capture_output=True, text=True, check=True).stdout
+
+
+def write(rel, text, minify=True):
+    out = ROOT / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(minify_html(text) if minify else text, encoding="utf-8")
+
+
 def main():
-    css_url = stamp("assets/site.css")
-    js_url = stamp("assets/site.js")
-    office_url = stamp("assets/office-v1.js")
-    img_url = stamp("assets/office-v2.webp")
+    if not (BIN / "esbuild").exists():
+        sys.exit("Run `npm install` first (esbuild, html-minifier-terser).")
+    shutil.rmtree(ASSETS, ignore_errors=True)
+    ASSETS.mkdir()
+    a = images(bundle())
     data = office.load()
-    (ROOT / "index.html").write_text(page("tr", css_url, js_url, office_url, img_url, data), encoding="utf-8")
-    (ROOT / "en").mkdir(exist_ok=True)
-    (ROOT / "en" / "index.html").write_text(page("en", css_url, js_url, office_url, img_url, data), encoding="utf-8")
-    print("built", css_url, js_url)
+    write("index.html", page("tr", a, data))
+    write("en/index.html", page("en", a, data))
+    write("404.html", not_found(a))
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", minify=False)
+    write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+          + "".join(f'  <url><loc>{SITE_URL}{path}</loc>'
+                    f'<xhtml:link rel="alternate" hreflang="tr" href="{SITE_URL}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}en/"/></url>\n' for path in ("", "en/"))
+          + "</urlset>\n", minify=False)
+    for name in sorted(a):
+        print(f"{name:24} {a[name]}")
 
 
 if __name__ == "__main__":

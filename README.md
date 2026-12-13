@@ -1,42 +1,63 @@
-# Yaratıcı Ekip — countdown page (redesigned hero)
+# Yaratıcı Ekip · countdown page
 
-Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`.
+The launch page for Yaratıcı Ekip: a countdown to 1 January 2027 (00:00 Istanbul) over a
+pixel-art office scene. Live at **https://girisimciler.zgo.design/** (TR) and `/en/` (EN).
 
-- `index.html`, `en/index.html` — generated, do not edit by hand.
-- `tools/office.py` — the markup of the office scene (countdown on the flip clock, twinkling stars and map pins, easter-egg tooltips, chips, zone tags), the event feed, and the CLI the agent uses to update the office.
-- `assets/office-v2.webp` + `assets/office-v2.json` — the office scene v2 (comic split-screen call: Gleb in Dahab, Sude in Istanbul, one shared desk) rendered by `python3 tools/art/office_v2.py --site` (no text in the image), and the positions of its live parts.
-- `assets/office-v1.js` — the live layer over the scene: zone counters and the feed from `data/office.json` (re-read every 30 s), a card over the zone for each new event, Gleb and Sude saying what they are doing (typewriter).
-- `data/office.json` — the project state: `tasks` (plan board, todo/doing/done), `docs` (archive binders), `milestones` (roadmap flags up to 01.01.2027), `events` (what happened, by whom), `presence` (what Gleb and Sude are doing).
-- `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
-- `assets/site.css`, `assets/site.js` — layout and the live countdown to 1 Jan 2027 00:00 Istanbul (`Date.UTC(2026, 11, 31, 21)`).
-- `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.
+## Structure
 
-## The office
+```
+src/                     sources (readable, formatted with Prettier)
+  scripts/               ES modules: main.js → config, countdown, chat, office (live layer)
+  styles/site.css        all styles
+  fonts/                 self-hosted WOFF2 (Pixelify Sans, Poppins, Inter)
+  images/                office.webp + office.json (scene and positions of its live parts)
+tools/
+  build.py               page template and copy, production build
+  office.py              scene overlay markup, event feed, CLI for data/office.json
+  art/                   scene generator (office_v2.py), sprites, asset import from design-assets
+data/office.json         project state shown on the page (tasks, docs, milestones, events)
 
-Office scene v2: a comic split-screen call. Gleb is in Dahab, Sude in a night glass studio over Istanbul, and the shared desk with the countdown flip clock runs across the panel cut. Caption boxes show the live local time in both cities. YOL HARİTASI is the screen with the night map. Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
+index.html, en/, 404.html, robots.txt, sitemap.xml, assets/   generated, do not edit by hand
+```
 
-With reduced motion the stars, pins and LEDs stay still and text appears without typing.
+GitHub Pages serves the branch root; `_config.yml` keeps `src/`, `tools/` and the tooling
+out of the published site.
 
-### Sync with the agent
+## Build
 
-The agent (or a person) changes the office only through `data/office.json`, with the CLI, then commits and deploys:
+```
+npm install              # once: esbuild, html-minifier-terser, prettier (pinned)
+python3 tools/build.py   # or: npm run build
+```
+
+The build bundles the ES modules into one minified script, minifies CSS and HTML, and gives every
+file in `assets/` a content-hashed name, so caches never serve a stale version. It also writes the
+favicon, the touch icon and the 1200×630 share card.
+
+Scene changes: `python3 tools/art/office_v2.py --site` writes `src/images/office.*`, then rebuild.
+Original graphics come only from `zhigulingo/design-assets` (`tools/art/import_assets.py`, with the
+source commit and blob SHA of each file in `tools/art/sprites/sprites.json`).
+
+## Security
+
+- **Content-Security-Policy** (meta tag): scripts, styles, fonts, images and data from this origin only. No inline scripts, `eval`, plugins, form targets or `<base>` changes.
+- **Configuration** is embedded as inert JSON (`<script type="application/json">`), not as executable code. No globals are exposed.
+- **Rendering:** all live text is set with `textContent`. Data polled from `data/office.json` is validated before use and never parsed as HTML.
+- **External links** open with `rel="noopener noreferrer"`; the referrer policy is `strict-origin-when-cross-origin`.
+- **Publishing:** no secrets, keys or personal photos live in this repository. Working materials (brief, art direction, renders) are kept in the private `design-assets` archive.
+
+## Live office data
+
+The page starts from the office state inlined at build time, then re-reads `data/office.json` every
+30 s and when the tab becomes visible. Every new event pops a card over its zone, and the feed under
+the scene lists the latest four.
 
 ```
 python3 tools/office.py task add "Instagram duyurusu" "Instagram announcement" --by agent
 python3 tools/office.py task move t3 done --by gleb
-python3 tools/office.py doc add "Lansman içerik planı" "Launch content plan" --by sude --kind brief
-python3 tools/office.py milestone add "Sayfa yayında" "Page live" --by gleb --date 2026-12-20
-python3 tools/office.py milestone done m2 --by agent
+python3 tools/office.py milestone done m2 --by sude
 python3 tools/office.py presence gleb "Ofis sahnesini kuruyor" "Building the office scene"
-python3 tools/office.py note "Bugün çekim var" "Shooting today" --by sude
-python3 tools/build.py   # refreshes the copy inlined in the HTML for the first paint
+python3 tools/build.py
 ```
 
-Open pages fetch `data/office.json` (no-cache, no new API) every 30 s and when the tab becomes visible, then play every new event. The page also inlines the data at build time, so the office is drawn before the fetch returns. Delay from a commit to the screen is deploy time plus up to 30 s.
-
-The current `data/office.json` is a starter set describing the work done so far (countdown page, characters, office scene, agent sync); replace it with the real task list.
-
-## Characters
-
-Minimal 12×24 full-body pixel sprites in the same palette as the room (flat colours, one shade, 1px eyes, 2-frame walk, reach and blink), drawn from owner-supplied reference photos that are not stored here: Gleb — green hoodie with the hood up over a washed grey cap and a smile; Sude — long dark hair with a caramel ombre, black coat over a purple knit, soft smile.
-Working materials (brief, art direction, renders, QA screenshots) live in the private archive `zhigulingo/design-assets`, `projects/magic-site-archive/`.
+With reduced motion, stars, pins and LEDs stay still and text appears without typing.

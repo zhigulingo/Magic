@@ -23,8 +23,8 @@ import chibi  # noqa: E402
 
 
 def font(name, size):
-    """Load a woff2 from assets/fonts as a TrueType font for PIL."""
-    f = TTFont(ROOT / "assets" / "fonts" / name)
+    """Load a woff2 from src/fonts as a TrueType font for PIL."""
+    f = TTFont(ROOT / "src" / "fonts" / name)
     f.flavor = None
     buf = io.BytesIO()
     f.save(buf)
@@ -324,7 +324,7 @@ for r, k in ((14, .55), (48, .45)):
 if '--site' in sys.argv:
     # site export: the lit scene without any text; live text and motion are added by the page
     import json
-    site = ROOT / 'assets'
+    site = ROOT / 'src' / 'images'
     big.save(site / 'office-v1.webp', 'WEBP', quality=90, method=6)
     meta = dict(
         size=[AW, AH],

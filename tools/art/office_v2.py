@@ -9,7 +9,7 @@ green I<3SG backpack on the floor, a quartz heater). Right: the v1 night glass s
 (the Challenger, the yacht, the map screen).
 
     python3 tools/art/office_v2.py           # docs/design/v2/office.png
-    python3 tools/art/office_v2.py --site    # assets/office-v2.webp + assets/office-v2.json
+    python3 tools/art/office_v2.py --site    # src/images/office.webp + src/images/office.json
 """
 import datetime as dt
 import io
@@ -28,8 +28,8 @@ import chibi  # noqa: E402
 
 
 def font(name, size):
-    """Load a woff2 from assets/fonts as a TrueType font for PIL."""
-    f = TTFont(ROOT / "assets" / "fonts" / name)
+    """Load a woff2 from src/fonts as a TrueType font for PIL."""
+    f = TTFont(ROOT / "src" / "fonts" / name)
     f.flavor = None
     buf = io.BytesIO()
     f.save(buf)
@@ -637,8 +637,8 @@ big.paste(desk_snap.crop((34 * S, 166 * S, 161 * S, 173 * S)), (34 * S, 166 * S)
 big = big.convert('RGB')
 if '--site' in sys.argv:
     import json
-    site = ROOT / 'assets'
-    big.save(site / 'office-v2.webp', 'WEBP', quality=90, method=6)
+    site = ROOT / 'src' / 'images'
+    big.save(site / 'office.webp', 'WEBP', quality=90, method=6)
     meta = dict(
         size=[AW, AH], cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
         chips=dict(gleb=[96, 92], sude=[224, 92]),
@@ -690,7 +690,7 @@ if '--site' in sys.argv:
             dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )
-    (site / 'office-v2.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
-    print('site export:', (site / 'office-v2.webp').stat().st_size, 'bytes'); sys.exit(0)
+    (site / 'office.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
+    print('site export:', (site / 'office.webp').stat().st_size, 'bytes'); sys.exit(0)
 OUT.mkdir(parents=True, exist_ok=True)
 big.save(OUT / 'office.png'); print('saved', OUT / 'office.png')
