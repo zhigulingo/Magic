@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "35c3e2c3ee036f771a564f66ed8b288fbe99896a",
+ "source_commit": "a49ead5139627103c0b0e26db7044fe1414ef814",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -31,7 +31,12 @@
     85,
     88
    ],
-   "scene_width": 17
+   "scene_width": 17,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/jacket.png",
+    "blob_sha": "e906ef1fd13b7cbc42be5499e21cd90265974516",
+    "sha256": "b6b3bf5fc9b8afc029a1b90623a4767e5f066701b7f48625ca431110355006ea"
+   }
   },
   "kilim_rug": {
    "source": "projects/sude-interior/source/kilim_rug.png",
@@ -46,7 +51,12 @@
     165,
     36
    ],
-   "scene_width": 33
+   "scene_width": 33,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/kilim.png",
+    "blob_sha": "eda91c014cc5be5d9f1b28d0f1754e151b8dfd62",
+    "sha256": "8571c288a8629f2746fd087ea128b1c8972780424ed9fc5732a243003323d97d"
+   }
   },
   "tokyo_torii": {
    "source": "projects/sude-interior/source/tokyo_torii_souvenir.png",
@@ -61,7 +71,12 @@
     48,
     45
    ],
-   "scene_width": 9.5
+   "scene_width": 9.5,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/torii.png",
+    "blob_sha": "74ce3399c2e6e6749530a7a8fef489483bd81cf9",
+    "sha256": "c89b6b56742a466d40c2cfa9df9d348e21f4aeadede56e034aeed752b11762cf"
+   }
   },
   "redbull_trophy": {
    "source": "projects/sude-interior/source/red_bull_basement_trophy.png",
@@ -76,7 +91,12 @@
     38,
     62
    ],
-   "scene_width": 7.5
+   "scene_width": 7.5,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/redbull.png",
+    "blob_sha": "0bf0828e693caf6de7daf5a528033d036dee6622",
+    "sha256": "c21253bf1bee28c53089c8c0dde51fb6e60102134b74523c54d37c991a44dfdb"
+   }
   },
   "study_books": {
    "source": "projects/sude-interior/source/study_books_shelf.png",
@@ -91,7 +111,12 @@
     52,
     48
    ],
-   "scene_width": 10.5
+   "scene_width": 10.5,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/books.png",
+    "blob_sha": "0b117b07b225a8901f7fb745ce6928cfc7c36c51",
+    "sha256": "378552d8ac1867988b35e87e4e5b7f818b16a84f4a8d2445c1fcec619fbe6322"
+   }
   },
   "girco_notebook": {
    "source": "projects/sude-interior/source/girco_notebook.png",
@@ -106,7 +131,12 @@
     28,
     39
    ],
-   "scene_width": 5.5
+   "scene_width": 5.5,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/girconote.png",
+    "blob_sha": "97cae56f8f8cb909868c90cf0dcdd01a224c75c7",
+    "sha256": "2f58d13489d49edf645023a04f8045d405c7c7f8bbf77449c60134c4f0b24c3f"
+   }
   },
   "challenger_card": {
    "source": "projects/sude-interior/source/challenger_card.png",
@@ -121,7 +151,12 @@
     42,
     27
    ],
-   "scene_width": 8.5
+   "scene_width": 8.5,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/card.png",
+    "blob_sha": "6dce4220445084575534c8de1b804df87b12db9b",
+    "sha256": "e4fbd861e532bce84137e224629accee0c0e2cecb70de78f00bda462983a18b4"
+   }
   },
   "backpack_closed": {
    "source": "projects/office-scene/backpack/backpack_closed.png",
@@ -136,7 +171,12 @@
     59,
     70
    ],
-   "native": true
+   "native": true,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/backpack.png",
+    "blob_sha": "6ee645003de0af2149a318ce5e572b14aeb91d06",
+    "sha256": "a918707149e7580c31926c2045834212c4035d518b40701ab1f6d1dff7a2053d"
+   }
   },
   "ipad_rear": {
    "source": "projects/office-scene/ipad/ipad_rear.png",
@@ -151,7 +191,12 @@
     120,
     84
    ],
-   "scene_width": 24
+   "scene_width": 24,
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/ipad-sude.png",
+    "blob_sha": "2a6e334d49205ea4cf3a86411ee448e9386e237b",
+    "sha256": "6dd05740de9f50cb5ff5a8d7e67b20777050e553288b0c53cefc62052af83414"
+   }
   }
  },
  "objects": {
@@ -173,7 +218,12 @@
     140,
     75,
     150
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/airpods.png",
+    "blob_sha": "01202a68dc21aaee69391a0db2dea2316c6a9399",
+    "sha256": "338a2a89218895aa0a38321f085d60e8e674a1bce8e88389caf0741a97867f3a"
+   }
   },
   "badge": {
    "source": "projects/office-scene/objects/badge.png",
@@ -193,7 +243,12 @@
     140,
     237,
     151
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/badge.png",
+    "blob_sha": "233ab4a973ffdf6b7b7549b459136f2504a068bd",
+    "sha256": "56f9d62e970c90a0d27a6e62416c9c2c758b4d96875f2db72254dc6bac7e9bcf"
+   }
   },
   "bookstack": {
    "source": "projects/office-scene/objects/bookstack.png",
@@ -213,7 +268,12 @@
     138,
     192,
     160
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/bookstack.png",
+    "blob_sha": "7dac6d86623172eefad85c6f83f6dfea1a006821",
+    "sha256": "9edb793421d72767ae80663e207e2aff033a02b886e9ac43b830e97491ad5ad4"
+   }
   },
   "bougainvillea": {
    "source": "projects/office-scene/objects/bougainvillea.png",
@@ -234,7 +294,12 @@
     98,
     22
    ],
-   "anchor": "top"
+   "anchor": "top",
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/bougainvillea.png",
+    "blob_sha": "2109859b2559a817c3e6758e7e6feef53c6499e9",
+    "sha256": "3f585adbd821c9b3f94f96f9573e0924408d5afdc94ae4e859fafdc4a8cad35f"
+   }
   },
   "cap": {
    "source": "projects/office-scene/objects/cap.png",
@@ -254,7 +319,12 @@
     33,
     144,
     49
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/cap.png",
+    "blob_sha": "3c03e45b8053b300d5607ff40ae15856a29c8e7d",
+    "sha256": "0150e9cb4eaa50a700f7029a25ec63fe1af3e27f1195b414c500ccf747eb6459"
+   }
   },
   "challenger": {
    "source": "projects/office-scene/objects/challenger.png",
@@ -274,7 +344,12 @@
     44,
     304,
     59
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/challenger.png",
+    "blob_sha": "74fb8ee6134dd57d868eb0dbd67d3563462768da",
+    "sha256": "615dadb175628f44b5c8babcef9ea324005729f742523cda248903ded4f73876"
+   }
   },
   "charger": {
    "source": "projects/office-scene/objects/charger.png",
@@ -294,7 +369,12 @@
     151,
     67,
     156
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/charger.png",
+    "blob_sha": "943a682e0136af453fac956d02b8b42fd678f9d4",
+    "sha256": "3b7e8a1e6971c064eae497073795b78fb84178af3d531cf46481e170fc611bcc"
+   }
   },
   "coldbrew": {
    "source": "projects/office-scene/objects/coldbrew.png",
@@ -314,7 +394,12 @@
     81,
     275,
     98
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/coldbrew.png",
+    "blob_sha": "ac576d3b1a9dd860fcb9e5e9ea90be9794c3bd71",
+    "sha256": "fe702059292bb84dd445ee2852bc1d34657292e75e3bb6765cfaeaf4f4e6928f"
+   }
   },
   "creatine": {
    "source": "projects/office-scene/objects/creatine.png",
@@ -334,7 +419,12 @@
     15,
     113,
     24
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/creatine.png",
+    "blob_sha": "6d3debf33ff888e24acba4f3ebaf1761171c06af",
+    "sha256": "877f0741381dfb1ee400b153793a59bc6cff55a3644fc2eaa291a06e7b53bb09"
+   }
   },
   "creed": {
    "source": "projects/office-scene/objects/creed.png",
@@ -354,7 +444,12 @@
     14,
     121,
     24
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/creed.png",
+    "blob_sha": "22fb81b920e092ffe38713163dac21a8ba052e89",
+    "sha256": "0f3c1c148a0759d0834e4c659be0401cfeb292dbc3c7ec5ec1f2f41c78149fe9"
+   }
   },
   "desklamp": {
    "source": "projects/office-scene/objects/desklamp.png",
@@ -374,7 +469,12 @@
     102,
     289,
     153
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/desklamp.png",
+    "blob_sha": "a88b6fe0ca78a2c34df41735b075cb54807873ab",
+    "sha256": "8082135bbb45ba4ebdca68906b93160cf48042353c6b75a6def531d5262196fc"
+   }
   },
   "duck": {
    "source": "projects/office-scene/objects/duck.png",
@@ -394,7 +494,12 @@
     143,
     264,
     157
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/duck.png",
+    "blob_sha": "3ac27c3f8a358ef18f510c943d505522f5b65ec9",
+    "sha256": "5e04dc9f39c71a358bd551b36ceb74c91da2976c7782403f727b43dc23abd619"
+   }
   },
   "errrkeeek": {
    "source": "projects/office-scene/objects/errrkeeek.png",
@@ -414,7 +519,12 @@
     128,
     119,
     133
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/errrkeeek.png",
+    "blob_sha": "11d656883c97db0a8c25fe40b296466fd765a3f4",
+    "sha256": "5462118378c270849700b6ad39a7f5fbd92c639f23520bacca3f0ae10243ba2e"
+   }
   },
   "glasses": {
    "source": "projects/office-scene/objects/glasses.png",
@@ -434,7 +544,12 @@
     127,
     57,
     147
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/glasses.png",
+    "blob_sha": "70adf7ef2dc0e67cd978671d1b00b9337eb7de09",
+    "sha256": "a6543d9fec240ce098eb10c7cb1d03d4253c871d65891d63f02b9da35a43e508"
+   }
   },
   "gleb-ipad": {
    "source": "projects/office-scene/objects/gleb-ipad.png",
@@ -454,7 +569,12 @@
     124,
     99,
     143
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/gleb-ipad.png",
+    "blob_sha": "0cf49f02583b4ca3767f14678089300823a3b49a",
+    "sha256": "17c39c82525aa8e983956fd97783ca7835cce4a2c540c92b851a36e942ab02e5"
+   }
   },
   "heater": {
    "source": "projects/office-scene/objects/heater.png",
@@ -474,7 +594,12 @@
     171,
     151,
     199
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/heater.png",
+    "blob_sha": "788b720ea6afe75e4b5dce8c7c3497b69e0987d8",
+    "sha256": "de3bfd907b2ae96d26e6424c75a767527cee0810b822139ddf02e4d3fc09bb84"
+   }
   },
   "ipad": {
    "source": "projects/office-scene/objects/ipad.png",
@@ -494,7 +619,12 @@
     123,
     259,
     144
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/ipad.png",
+    "blob_sha": "bb3efdbad8b23fde4e5f4dd46fc19fe0916af40c",
+    "sha256": "a31eaf56fa1d3f7ecc4446eee4508cfeed58b4744c57bfd3c7c6d0f607bcbf42"
+   }
   },
   "knife": {
    "source": "projects/office-scene/objects/knife.v2.png",
@@ -514,7 +644,12 @@
     154,
     85,
     163
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/knife.png",
+    "blob_sha": "f2d17d9e9e74a410f3295eb9fd1fe40db138c498",
+    "sha256": "34e94a7d56fc9528feba1d21796239344b3d9398f634b52ffd9a6102ba696439"
+   }
   },
   "lambo": {
    "source": "projects/office-scene/objects/lambo.png",
@@ -534,7 +669,12 @@
     150,
     249,
     160
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/lambo.png",
+    "blob_sha": "fcafef8f5d581369339b7f3ae01cff3ffa519dc4",
+    "sha256": "80a8c8b6bda54bedd3928136ad8ccd50623aaf58a716ef5f8c30f127a1301b18"
+   }
   },
   "lounge": {
    "source": "projects/office-scene/objects/lounge.png",
@@ -554,7 +694,12 @@
     76,
     76,
     102
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/lounge.png",
+    "blob_sha": "04beda6899a3cf7fa6aac5edacce401fb0862055",
+    "sha256": "4d97bd533b1afb63680e695f59c20d725b651dfdf5c57cfe24e525b7338830d4"
+   }
   },
   "macbook": {
    "source": "projects/office-scene/objects/macbook.png",
@@ -574,7 +719,12 @@
     126,
     122,
     143
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/macbook.png",
+    "blob_sha": "45736358ac6600c8dc970d5c1ea5759f084386ee",
+    "sha256": "5f204455728a0c40ab9f51bd91666df4eafe1c9f447e12d737bbe008b30b66c2"
+   }
   },
   "monster": {
    "source": "projects/office-scene/objects/monster.png",
@@ -594,7 +744,12 @@
     139,
     132,
     153
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/monster.png",
+    "blob_sha": "032c34553adf7ec214a91c6bb1f104f87e09ac34",
+    "sha256": "75cebfe1f387a823be9ad4956668bd14db3e811127b37c2cb03827b8efc55a77"
+   }
   },
   "monstera": {
    "source": "projects/office-scene/objects/monstera.png",
@@ -614,7 +769,12 @@
     66,
     122,
     112
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/monstera.png",
+    "blob_sha": "3db0cc5e99404d4725bc5de58e9ecfc6848d6a50",
+    "sha256": "8d74dcbb4b5de7ef946e8d7f8a58412628c72c6b164f8dcf4aed2c85b088e8eb"
+   }
   },
   "mug": {
    "source": "projects/office-scene/objects/mug.png",
@@ -634,7 +794,12 @@
     145,
     275,
     156
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/mug.png",
+    "blob_sha": "9256b395fb7606e43640ed5d94bcad09c811d356",
+    "sha256": "90193528e23251261b5d61f4e47ebc31603c2388dc4456635e77f08603212ad5"
+   }
   },
   "mvp": {
    "source": "projects/office-scene/objects/mvp.png",
@@ -654,7 +819,12 @@
     130,
     214,
     135
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/mvp.png",
+    "blob_sha": "822f11ab5488389bbac1eff33d4fe720df99b0fb",
+    "sha256": "d03b88008f9d8f9fcb06a09fdc7d3805b58d8f5a348f4f1e609f34d8765d69f5"
+   }
   },
   "partner": {
    "source": "projects/office-scene/objects/partner.png",
@@ -674,7 +844,12 @@
     166,
     175,
     172
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/partner.png",
+    "blob_sha": "09966caa32362ec47503f7ad95879bc0bd552572",
+    "sha256": "366392b516f8cc70acad2edea683af3960fa40d0fadcba78a1b7ee198239803b"
+   }
   },
   "pens": {
    "source": "projects/office-scene/objects/pens.png",
@@ -694,7 +869,12 @@
     155,
     116,
     162
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/pens.png",
+    "blob_sha": "eca995689f647c64d1b14febaf780ae808907695",
+    "sha256": "a4d5b3fb11d4c98451c2489cf609199383428ce03eb9a08ef8abebf7eead8f44"
+   }
   },
   "phone": {
    "source": "projects/office-scene/objects/phone.png",
@@ -714,7 +894,12 @@
     129,
     266,
     145
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/phone.png",
+    "blob_sha": "3f9c2405107dda581407ba7a3f8038f659e11e8a",
+    "sha256": "272beb8d4320e015def9b140e9c2852176d47053725661d092aabd1e13aa72b4"
+   }
   },
   "pin": {
    "source": "projects/office-scene/objects/pin.png",
@@ -734,7 +919,12 @@
     150,
     125,
     160
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/pin.png",
+    "blob_sha": "b1bd3503c97e4bdff74afa789463bca885df620e",
+    "sha256": "799018c34989eec8a87a5f56de87cf520ecd8d1fa2f2e678f38f5fcdd7ad08b1"
+   }
   },
   "redbull-sf": {
    "source": "projects/office-scene/objects/redbull-sf.png",
@@ -754,7 +944,12 @@
     143,
     137,
     155
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/redbull-sf.png",
+    "blob_sha": "a6f4446b632a153bb4495a967ba08925d2e1b1fc",
+    "sha256": "3c3500b45f3c8b439ea256d913dc727548b41eceb1eb3a0baf1b82c505c2ce6b"
+   }
   },
   "salep": {
    "source": "projects/office-scene/objects/salep.png",
@@ -774,7 +969,12 @@
     88,
     287,
     98
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/salep.png",
+    "blob_sha": "d4815d6972d726f4846e7445accf49b2c27ea11e",
+    "sha256": "c0e9b4dcc4fff78c7e33e508750bc9385783a1e3f6cd4ea74f8cced7bf133509"
+   }
   },
   "shelf-bottle": {
    "source": "projects/office-scene/objects/shelf-bottle.png",
@@ -794,7 +994,12 @@
     10,
     130,
     24
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/shelf-bottle.png",
+    "blob_sha": "527f908e4e8e342eb8a9fcaa5814728d6ee5e41f",
+    "sha256": "df11fca7564bf4628b6bce25e37719bc4b0f9265281190c07e31328a50e71f85"
+   }
   },
   "ssd": {
    "source": "projects/office-scene/objects/ssd.png",
@@ -814,7 +1019,12 @@
     150,
     98,
     159
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/ssd.png",
+    "blob_sha": "385a6626cd85dd5a449a148c5ad29da98fcd24cf",
+    "sha256": "6d76a2325f5a0e6b2036594a21fdbe34056c8de43c4a29622968c9773883bd99"
+   }
   },
   "sude-tea": {
    "source": "projects/office-scene/objects/sude-tea.png",
@@ -834,7 +1044,12 @@
     145,
     209,
     155
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/sude-tea.png",
+    "blob_sha": "8b80c4f5523fcf492c4ebb1ab9f993d4885eebc4",
+    "sha256": "58395a6dc303298d869907f9d870266c633aa7bb671751f562f5440548f9e067"
+   }
   },
   "sunglasses": {
    "source": "projects/office-scene/objects/sunglasses.png",
@@ -854,7 +1069,12 @@
     18,
     141,
     24
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/sunglasses.png",
+    "blob_sha": "af724a9ec2242e0febf5059edb07b84f629a57de",
+    "sha256": "216cfd52f57992d49c8618aa3cc9f9115404cabcbc89f3916456c6e381cbe0c2"
+   }
   },
   "tea": {
    "source": "projects/office-scene/objects/tea.png",
@@ -874,7 +1094,12 @@
     91,
     82,
     106
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/tea.png",
+    "blob_sha": "0cca5ab5942ebea318feb4bb7cc9bf09408475e0",
+    "sha256": "a12b39778cd23e98c5b29f2b4a27cb9a1ae05d643e75d1e6175a867234a11fa9"
+   }
   },
   "thermos": {
    "source": "projects/office-scene/objects/thermos.png",
@@ -894,7 +1119,12 @@
     123,
     42,
     147
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/thermos.png",
+    "blob_sha": "9fb24750f72f2d7b4ae14c95fd981ed755f41eac",
+    "sha256": "df80edf06b9d1d909d49d06a1b270dad0e2051de521f0f85e26e87491c748adf"
+   }
   },
   "trophy": {
    "source": "projects/office-scene/objects/trophy.png",
@@ -914,7 +1144,12 @@
     35,
     154,
     47
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/trophy.png",
+    "blob_sha": "85d4474c054a7b01985b821e634f59f4e7f095a5",
+    "sha256": "939edbaadedbb7d72fbfa89283bd5fbbadf7932b8203fb269a5e00116b834f01"
+   }
   },
   "xr": {
    "source": "projects/office-scene/objects/xr.png",
@@ -934,7 +1169,12 @@
     152,
     57,
     161
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/xr.png",
+    "blob_sha": "41b67d36b89587cce95648236c855e666f76ab08",
+    "sha256": "38209ed8b186b74049c23af143f5d813d872927c9d1df19358d410a2a32e62f8"
+   }
   },
   "yacht": {
    "source": "projects/office-scene/objects/yacht.png",
@@ -954,7 +1194,12 @@
     61,
     307,
     85
-   ]
+   ],
+   "render": {
+    "source": "projects/office-scene/office_v4/sprites/yacht.png",
+    "blob_sha": "8bd2add10a0ef33f5644fee571d226cff3793043",
+    "sha256": "1378c24b6d652789702062d99d63b632fa11fad8480af1614c2ed06ddb902bde"
+   }
   }
  }
 }

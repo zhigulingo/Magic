@@ -89,6 +89,43 @@ def objects(repo, commit):
     return meta
 
 
+# Pre-rendered art packs from ChatGPT (sprites already at their final size in the scene). A pack sprite
+# replaces the fitted import only if it has exactly the same size, i.e. the slot has not changed since.
+PACKS = ['projects/office-scene/office_v4']
+PACK_NAMES = {'jacket': 'mustard_pouf', 'kilim': 'kilim_rug', 'torii': 'tokyo_torii', 'redbull': 'redbull_trophy',
+              'books': 'study_books', 'girconote': 'girco_notebook', 'card': 'challenger_card',
+              'backpack': 'backpack_closed', 'ipad-sude': 'ipad_rear'}
+
+
+def packs(repo, commit, meta):
+    for pack in PACKS:
+        try:
+            manifest = json.loads(git_bytes(repo, commit, f'{pack}/manifest.json'))
+        except subprocess.CalledProcessError:
+            continue
+        for f in manifest['files']:
+            if not f.get('path'):
+                continue
+            oid = f['id']
+            sid = PACK_NAMES.get(oid)
+            target = OUT / f'{sid}.png' if sid else OUT / 'objects' / f'{oid}.png'
+            entry = meta['sprites'].get(sid) if sid else meta['objects'].get(oid)
+            if entry is None or not target.exists():
+                print(f'pack {pack}: skip {oid}, no such sprite here')
+                continue
+            path = f'{pack}/{f["path"]}'
+            tmp = target.with_suffix('.pack.png')
+            tmp.write_bytes(git_bytes(repo, commit, path))
+            sp = Image.open(tmp)
+            if sp.size != Image.open(target).size:
+                print(f'pack {pack}: skip {oid}, {sp.size} does not match the slot {Image.open(target).size}')
+                tmp.unlink()
+                continue
+            tmp.replace(target)
+            entry['render'] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'sha256': f.get('sha256')}
+            print(f'pack {pack}: {oid} -> {target.name}')
+
+
 def blob_sha(repo, commit, path):
     return subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{commit}:{path}'], text=True).strip()
 
@@ -124,6 +161,7 @@ def main():
                                 'size': [w, h], 'scene_width': w_scene}
         print(f'{sid}: {path} -> {w}x{h}')
     meta['objects'] = objects(repo, commit)
+    packs(repo, commit, meta)
     (OUT / 'sprites.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
 
 
