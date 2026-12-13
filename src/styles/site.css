@@ -47,6 +47,12 @@
 *::after {
   box-sizing: border-box;
 }
+/* only the room pans sideways (.scene); the page itself never scrolls horizontally */
+html,
+body {
+  overflow-x: hidden;
+  overflow-x: clip;
+}
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -632,8 +638,12 @@ h1 em {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
+}
+.soc > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .soc {
   display: flex;
@@ -719,6 +729,11 @@ a.soc:hover {
 }
 
 /* small phones: keep the whole set and the timer on the first screen */
+@media (max-width: 399px) {
+  .socials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 @media (max-width: 699px) {
   .top {
     padding-top: 10px;
