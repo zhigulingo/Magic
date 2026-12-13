@@ -59,6 +59,8 @@ PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
 KIND = dict(task_added="plan", task_moved="plan", doc_added="archive", milestone_added="roadmap",
             milestone_done="roadmap", funding="funding", award="funding", status="status")
 POST = {"tr": "gönderi →", "en": "post →"}
+PAN = {"tr": {"gleb": "Gleb'in tarafına kaydır", "sude": "Sude'nin tarafına kaydır"},
+       "en": {"gleb": "Pan to Gleb's side", "sude": "Pan to Sude's side"}}
 FEED_HEAD = {"tr": ("OFİSTE ŞİMDİ", "Ofis henüz boş."), "en": ("IN THE OFFICE NOW", "The office is still empty.")}
 
 
@@ -125,7 +127,8 @@ SCENE_META = ROOT / "src" / "images" / "office.json"
 def scene(lang, img_url):
     """The office scene on the page: the lit image, live text and motion on top.
 
-    The frame spans the whole 320x200 art; phones crop to the centre with CSS.
+    The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
+    sideways inside the scene (snap points: Gleb, the clock, Sude), with buttons at the edges.
     Every overlay is positioned in art pixels (--x, --y) inside the frame.
     """
     m = json.loads(SCENE_META.read_text(encoding="utf-8"))
@@ -161,8 +164,11 @@ def scene(lang, img_url):
     o.append('<div class="scene-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>CANLI</em></span></div>'
              if lang == "tr" else
              '<div class="scene-card" hidden aria-hidden="true"><b data-card-head></b><span><i data-card-body></i> <em>LIVE</em></span></div>')
-    return (f'<div class="scene"><div class="scene-frame"><img class="scene-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
-            + "".join(o) + "</div></div>")
+    snaps = "".join(f'<span class="scene-snap" style="--sx:{x}" aria-hidden="true"></span>' for x in (0, 56, 112))
+    pan = "".join(f'<button type="button" class="scene-pan scene-pan-{who}" data-pan="{d}" aria-label="{html.escape(PAN[lang][who])}">{label}</button>'
+                  for who, d, label in (("gleb", -1, "‹ GLEB"), ("sude", 1, "SUDE ›")))
+    return (f'<div class="scene-wrap"><div class="scene" data-scene-pan><div class="scene-frame">{snaps}<img class="scene-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
+            + "".join(o) + f"</div></div>{pan}</div>")
 
 
 def feed(lang, d):

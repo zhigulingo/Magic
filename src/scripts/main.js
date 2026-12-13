@@ -7,6 +7,7 @@ import { initCountdown } from './countdown.js';
 import { initChat } from './chat.js';
 import { initOffice } from './office.js';
 import { initSparkle } from './sparkle.js';
+import { initPan } from './pan.js';
 
 const config = readConfig();
 
@@ -14,3 +15,4 @@ initCountdown(config);
 initChat(config);
 initOffice(config);
 initSparkle();
+initPan();

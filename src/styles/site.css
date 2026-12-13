@@ -255,21 +255,65 @@ h1 em {
   color: var(--gold);
 }
 
+/* phones: a 208-px-wide window onto the 320-px room that pans sideways inside the scene */
+.scene-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
 .scene {
   position: relative;
   width: 100%;
   aspect-ratio: 208/200;
-  max-width: 560px;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
   border-radius: 6px;
   background: #0a0908;
   box-shadow:
     0 0 0 2px #1c1714,
     6px 6px 0 #000;
-  --x0: 56;
   --w: 208;
 }
-.scene::before {
+.scene::-webkit-scrollbar {
+  display: none;
+}
+.scene-snap {
+  position: absolute;
+  top: 0;
+  left: calc(var(--sx) / 320 * 100%);
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+.scene-pan {
+  position: absolute;
+  bottom: 10px;
+  z-index: 4;
+  padding: 6px 9px;
+  border: 2px solid #fff4e6;
+  background: rgba(15, 12, 11, 0.82);
+  color: #fff4e6;
+  font: 700 11px/1 var(--pixel);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+.scene-pan-gleb {
+  left: 8px;
+}
+.scene-pan-sude {
+  right: 8px;
+}
+.scene-wrap[data-pan='start'] .scene-pan-gleb,
+.scene-wrap[data-pan='end'] .scene-pan-sude,
+.scene-wrap[data-pan='off'] .scene-pan {
+  opacity: 0;
+  pointer-events: none;
+}
+.scene-wrap::before {
   content: '';
   position: absolute;
   left: 0;
@@ -282,9 +326,9 @@ h1 em {
 .scene-frame {
   position: absolute;
   top: 0;
+  left: 0;
   height: 100%;
   width: calc(320 / var(--w) * 100%);
-  left: calc(var(--x0) / var(--w) * -100%);
   container-type: inline-size;
 }
 .scene-img,
@@ -703,13 +747,18 @@ a.soc:hover {
 }
 /* ≥ 700px: the wide composition */
 @media (min-width: 700px) {
-  .scene {
-    aspect-ratio: 320/200;
+  .scene-wrap {
     max-width: none;
-    --x0: 0;
-    --w: 320;
     width: min(100%, calc((100vh - 190px) * 1.6));
     width: min(100%, calc((100svh - 190px) * 1.6));
+  }
+  .scene {
+    aspect-ratio: 320/200;
+    overflow: hidden;
+    --w: 320;
+  }
+  .scene-pan {
+    display: none;
   }
   .feed {
     max-width: none;
