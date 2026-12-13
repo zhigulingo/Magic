@@ -6,6 +6,11 @@ final resolution (5 px per scene pixel), to tools/art/sprites/, plus sprites.jso
 source commit and blob SHA of every file.
 
     python3 tools/art/import_assets.py /path/to/design-assets [commit]
+
+Object sprites (projects/office-scene/objects/<id>.png, keyed by the stable IDs of the
+object catalog) are fitted into their catalog box, keeping the aspect ratio, and written to
+tools/art/sprites/objects/<id>.png; office_v2.py then hides the old scene pixels of every
+object that has one and anchors the sprite bottom-centre in its box.
 """
 import json
 import pathlib
@@ -33,6 +38,45 @@ SPRITES = {
 }
 
 
+OBJECTS_DIR = 'projects/office-scene/objects'
+OBJECTS_CATALOG = f'{OBJECTS_DIR}/objects.json'
+
+
+def git_bytes(repo, commit, path):
+    return subprocess.check_output(['git', '-C', str(repo), 'show', f'{commit}:{path}'])
+
+
+def objects(repo, commit):
+    """Every <id>.png delivered next to the catalog, fitted into the catalog box at 5 px per scene px."""
+    names = subprocess.check_output(['git', '-C', str(repo), 'ls-tree', '--name-only', commit, f'{OBJECTS_DIR}/'],
+                                    text=True).split()
+    catalog = {o['id']: o for o in json.loads(git_bytes(repo, commit, OBJECTS_CATALOG))['objects']}
+    out = OUT / 'objects'
+    out.mkdir(parents=True, exist_ok=True)
+    meta = {}
+    for path in sorted(n for n in names if n.endswith('.png')):
+        oid = pathlib.PurePosixPath(path).stem
+        if oid not in catalog:
+            print(f'skip {path}: no such ID in the catalog')
+            continue
+        x0, y0, x1, y1 = catalog[oid]['box_scene']
+        tmp = out / f'.{oid}.src.png'
+        tmp.write_bytes(git_bytes(repo, commit, path))
+        im = Image.open(tmp).convert('RGBA')
+        tmp.unlink()
+        box = im.split()[3].point(lambda v: 255 if v > 32 else 0).getbbox()
+        im = im.crop(box)
+        k = min((x1 - x0) * S / im.width, (y1 - y0) * S / im.height)
+        w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
+        sp = im.resize((w, h), Image.LANCZOS)
+        sp.putalpha(sp.split()[3].point(lambda v: 0 if v < 96 else 255))
+        sp.save(out / f'{oid}.png')
+        meta[oid] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'crop': list(box),
+                     'size': [w, h], 'box_scene': [x0, y0, x1, y1]}
+        print(f'object {oid}: {path} -> {w}x{h} in box {x0},{y0},{x1},{y1}')
+    return meta
+
+
 def blob_sha(repo, commit, path):
     return subprocess.check_output(['git', '-C', str(repo), 'rev-parse', f'{commit}:{path}'], text=True).strip()
 
@@ -44,7 +88,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     meta = {'source_repo': 'zhigulingo/design-assets', 'source_branch': 'chatgpt/office-scene', 'source_commit': commit, 'sprites': {}}
     for sid, (path, box, w_scene, squash) in SPRITES.items():
-        raw = subprocess.check_output(['git', '-C', str(repo), 'show', f'{commit}:{path}'])
+        raw = git_bytes(repo, commit, path)
         tmp = OUT / f'.{sid}.src.png'
         tmp.write_bytes(raw)
         im = Image.open(tmp).convert('RGBA')
@@ -67,6 +111,7 @@ def main():
         meta['sprites'][sid] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'crop': list(box),
                                 'size': [w, h], 'scene_width': w_scene}
         print(f'{sid}: {path} -> {w}x{h}')
+    meta['objects'] = objects(repo, commit)
     (OUT / 'sprites.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
 
 

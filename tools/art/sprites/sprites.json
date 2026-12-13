@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "8a6623df90cff31bbe9db79a6d95bbdf5e70104f",
+ "source_commit": "d08d02911af5fdbd1d22300dfa4aab619ab97166",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -137,6 +137,388 @@
     84
    ],
    "scene_width": 24
+  }
+ },
+ "objects": {
+  "airpods": {
+   "source": "projects/office-scene/objects/airpods.png",
+   "blob_sha": "7d53a2b83c19f216ddfa56d2abdd7faeb46a2ea4",
+   "crop": [
+    293,
+    167,
+    1284,
+    840
+   ],
+   "size": [
+    74,
+    50
+   ],
+   "box_scene": [
+    59,
+    140,
+    75,
+    150
+   ]
+  },
+  "cap": {
+   "source": "projects/office-scene/objects/cap.png",
+   "blob_sha": "c9cbb5cf719ca6eb9367b51947403482875060c4",
+   "crop": [
+    270,
+    55,
+    1297,
+    965
+   ],
+   "size": [
+    90,
+    80
+   ],
+   "box_scene": [
+    119,
+    33,
+    144,
+    49
+   ]
+  },
+  "coldbrew": {
+   "source": "projects/office-scene/objects/coldbrew.png",
+   "blob_sha": "8f936d4ce190cb96f2bd60bd3a1c811c61176b23",
+   "crop": [
+    148,
+    228,
+    575,
+    1922
+   ],
+   "size": [
+    21,
+    85
+   ],
+   "box_scene": [
+    269,
+    81,
+    275,
+    98
+   ]
+  },
+  "creatine": {
+   "source": "projects/office-scene/objects/creatine.png",
+   "blob_sha": "4947101f067338bf52e5c3ab83677a7f61dbda3a",
+   "crop": [
+    284,
+    170,
+    1029,
+    1059
+   ],
+   "size": [
+    38,
+    45
+   ],
+   "box_scene": [
+    103,
+    15,
+    113,
+    24
+   ]
+  },
+  "creed": {
+   "source": "projects/office-scene/objects/creed.png",
+   "blob_sha": "dd3e4bee4022faff80b14b803626834429ef5936",
+   "crop": [
+    155,
+    79,
+    888,
+    1388
+   ],
+   "size": [
+    28,
+    50
+   ],
+   "box_scene": [
+    114,
+    14,
+    121,
+    24
+   ]
+  },
+  "errrkeeek": {
+   "source": "projects/office-scene/objects/errrkeeek.png",
+   "blob_sha": "da5f0f3e18b5756532106866e2b67de217e01027",
+   "crop": [
+    113,
+    208,
+    1371,
+    877
+   ],
+   "size": [
+    35,
+    19
+   ],
+   "box_scene": [
+    112,
+    128,
+    119,
+    133
+   ]
+  },
+  "glasses": {
+   "source": "projects/office-scene/objects/glasses.png",
+   "blob_sha": "7a5c87c9184c67c93ae6113c27e05b1979a2e8c9",
+   "crop": [
+    111,
+    364,
+    939,
+    1135
+   ],
+   "size": [
+    70,
+    65
+   ],
+   "box_scene": [
+    43,
+    127,
+    57,
+    147
+   ]
+  },
+  "heater": {
+   "source": "projects/office-scene/objects/heater.png",
+   "blob_sha": "5900988c4ad5e5a476552efc2ba13e1b86771ff4",
+   "crop": [
+    237,
+    85,
+    1189,
+    1035
+   ],
+   "size": [
+    140,
+    140
+   ],
+   "box_scene": [
+    115,
+    171,
+    151,
+    199
+   ]
+  },
+  "ipad": {
+   "source": "projects/office-scene/objects/ipad.png",
+   "blob_sha": "8eee6077210e5ad8b5dd8e7ac0e3006e83c4a1c5",
+   "crop": [
+    97,
+    238,
+    1100,
+    1066
+   ],
+   "size": [
+    100,
+    83
+   ],
+   "box_scene": [
+    239,
+    123,
+    259,
+    144
+   ]
+  },
+  "knife": {
+   "source": "projects/office-scene/objects/knife.png",
+   "blob_sha": "41ade2262ae5292960853a18f8115b78d67a70b9",
+   "crop": [
+    148,
+    237,
+    1521,
+    711
+   ],
+   "size": [
+    80,
+    28
+   ],
+   "box_scene": [
+    69,
+    154,
+    85,
+    163
+   ]
+  },
+  "monstera": {
+   "source": "projects/office-scene/objects/monstera.png",
+   "blob_sha": "b4448b9a06f02ee77ec94a74c9a638b868aee9b4",
+   "crop": [
+    32,
+    141,
+    876,
+    1490
+   ],
+   "size": [
+    120,
+    192
+   ],
+   "box_scene": [
+    98,
+    66,
+    122,
+    112
+   ]
+  },
+  "pin": {
+   "source": "projects/office-scene/objects/pin.png",
+   "blob_sha": "9c81385b4b86ec72dca7ae381b8a0d7dc309a674",
+   "crop": [
+    158,
+    163,
+    1079,
+    1092
+   ],
+   "size": [
+    50,
+    50
+   ],
+   "box_scene": [
+    115,
+    150,
+    125,
+    160
+   ]
+  },
+  "salep": {
+   "source": "projects/office-scene/objects/salep.png",
+   "blob_sha": "d561f1c60deab34245480dc9b80dbdfc25d52519",
+   "crop": [
+    199,
+    128,
+    960,
+    1136
+   ],
+   "size": [
+    38,
+    50
+   ],
+   "box_scene": [
+    278,
+    88,
+    287,
+    98
+   ]
+  },
+  "ssd": {
+   "source": "projects/office-scene/objects/ssd.png",
+   "blob_sha": "cddca57d2b9ef4b1412e17e2b23198cf2c0e8db9",
+   "crop": [
+    169,
+    299,
+    1218,
+    832
+   ],
+   "size": [
+    55,
+    28
+   ],
+   "box_scene": [
+    87,
+    150,
+    98,
+    159
+   ]
+  },
+  "tea": {
+   "source": "projects/office-scene/objects/tea.png",
+   "blob_sha": "daa394b9c2e9d273385ba8528296ccb8ab62b3f9",
+   "crop": [
+    278,
+    91,
+    1311,
+    899
+   ],
+   "size": [
+    96,
+    75
+   ],
+   "box_scene": [
+    59,
+    91,
+    82,
+    106
+   ]
+  },
+  "thermos": {
+   "source": "projects/office-scene/objects/thermos.png",
+   "blob_sha": "612a3b07c152e09bf0ff9b653148dc11f1405b08",
+   "crop": [
+    95,
+    232,
+    688,
+    1985
+   ],
+   "size": [
+    35,
+    103
+   ],
+   "box_scene": [
+    35,
+    123,
+    42,
+    147
+   ]
+  },
+  "trophy": {
+   "source": "projects/office-scene/objects/trophy.png",
+   "blob_sha": "bbcee765e4856ca1fe294c3b62477c9ac79e1fbd",
+   "crop": [
+    277,
+    241,
+    966,
+    1056
+   ],
+   "size": [
+    51,
+    60
+   ],
+   "box_scene": [
+    142,
+    35,
+    154,
+    47
+   ]
+  },
+  "xr": {
+   "source": "projects/office-scene/objects/xr.png",
+   "blob_sha": "549ad6074bae61d645dc4c17cbea119d37857c36",
+   "crop": [
+    135,
+    94,
+    1738,
+    743
+   ],
+   "size": [
+    100,
+    40
+   ],
+   "box_scene": [
+    37,
+    152,
+    57,
+    161
+   ]
+  },
+  "yacht": {
+   "source": "projects/office-scene/objects/yacht.png",
+   "blob_sha": "dd59b05601ee1fc7affedca20e0cbaad694003f9",
+   "crop": [
+    333,
+    17,
+    1254,
+    970
+   ],
+   "size": [
+    116,
+    120
+   ],
+   "box_scene": [
+    269,
+    61,
+    307,
+    85
+   ]
   }
  }
 }
