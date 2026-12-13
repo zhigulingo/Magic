@@ -218,6 +218,24 @@ h1 em {
   font-style: normal;
   color: var(--red-hi);
 }
+/* the ✨ in the headline: 8-bit sprite (src/images/sparkle.png, 24 frames x 24 px, 100 ms each)
+   that rests and twinkles, then flares like the stars in the reference reel */
+.sparkle {
+  --s: 1.15em;
+  display: inline-block;
+  width: var(--s);
+  height: var(--s);
+  margin-right: 0.22em;
+  vertical-align: -0.2em;
+  background: url('../images/sparkle.png') 0 0 / calc(var(--s) * 24) var(--s) no-repeat;
+  image-rendering: pixelated;
+  animation: sparkle-flare 2.4s steps(24) infinite;
+}
+@keyframes sparkle-flare {
+  to {
+    background-position: calc(var(--s) * -24) 0;
+  }
+}
 .caret {
   display: inline-block;
   width: 0.12em;

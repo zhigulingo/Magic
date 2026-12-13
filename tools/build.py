@@ -24,6 +24,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import office  # noqa: E402
+sys.path.insert(0, str(ROOT / "tools" / "art"))
+import sparkle  # noqa: E402
 
 LAUNCH_MS = 1798750800000  # 1 Jan 2027 00:00 Istanbul (UTC+3) = 31 Dec 2026 21:00 UTC
 ASSETS = ROOT / "assets"
@@ -63,7 +65,7 @@ T = {
         desc="Yaratıcılar için AI içerik ekibi. Lansmana kalan süre: 01.01.2027.",
         logo=["Yaratıcı", "Ekip"], other="EN", other_label="English", other_href="en/",
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
-        h1=[("İnşa ediyoruz… ", False), ("✨ Magic?", True)],
+        h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
         proj="PROJE", soon="YAKINDA",
         units=["gün", "saat", "dakika", "saniye"],
@@ -78,7 +80,7 @@ T = {
         desc="An AI content team for creators. Time to launch: 01.01.2027.",
         logo=["Creator", "Team"], other="TR", other_label="Türkçe", other_href="../",
         ask="Ask us", kick="LAUNCH · 01.01.2027",
-        h1=[("We are building… ", False), ("✨ Magic?", True)],
+        h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Want to know what is next?", hook2="Follow us",
         proj="PROJECT", soon="SOON",
         units=["days", "hours", "minutes", "seconds"],
@@ -110,6 +112,14 @@ ICON_IG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h14v14H1z" f
 ICON_CHAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v9H7l-3 3v-3H1z" fill="currentColor"/><path d="M4 6h2v2H4zM7 6h2v2H7zM10 6h2v2h-2z" fill="#E30A17"/></svg>'
 
 
+# headline parts: plain text, the red accent word, and the animated 8-bit ✨ (tools/art/sparkle.py)
+HEADLINE_PART = {
+    None: lambda x: esc(x),
+    "em": lambda x: f"<em>{esc(x)}</em>",
+    "sparkle": lambda x: '<span class="sparkle" aria-hidden="true"></span>',
+}
+
+
 def esc(s):
     return html.escape(s, quote=True)
 
@@ -135,7 +145,7 @@ def page(lang, a, data):
     t = T[lang]
     p = t["prefix"]
     url = SITE_URL + ("en/" if lang == "en" else "")
-    h1 = "".join(f"<em>{esc(x)}</em>" if em else esc(x) for x, em in t["h1"])
+    h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
     scene = office.scene(lang, p + a["office.webp"])
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
@@ -155,7 +165,7 @@ def page(lang, a, data):
 <link rel="alternate" hreflang="tr" href="{SITE_URL}">
 <link rel="alternate" hreflang="en" href="{SITE_URL}en/">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}">
-<link rel="icon" type="image/png" sizes="32x32" href="{p}{a['favicon.png']}">
+<link rel="icon" type="image/png" sizes="48x48" href="{p}{a['favicon.png']}">
 <link rel="apple-touch-icon" href="{p}{a['apple-touch-icon.png']}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(' '.join(t['logo']))}">
@@ -234,7 +244,7 @@ def not_found(a):
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>404 · Yaratıcı Ekip</title>
-<link rel="icon" type="image/png" sizes="32x32" href="/{a['favicon.png']}">
+<link rel="icon" type="image/png" sizes="48x48" href="/{a['favicon.png']}">
 <link rel="stylesheet" href="/{a['site.css']}">
 </head>
 <body>
@@ -307,32 +317,12 @@ def images(urls):
         tmp.unlink()
         return hashed(pathlib.Path(name), data)
 
-    # favicon: the ✨ from the headline as pixel art (a 4-point sparkle), nearest-neighbour scaled
-    star = [
-        "................",
-        ".......YY.......",
-        ".......YY.......",
-        "......YWWY......",
-        "......YWWY......",
-        ".....YYWWYY.....",
-        "..YYYYWWWWYYYY..",
-        "YYWWWWWWWWWWWWYY",
-        "YYWWWWWWWWWWWWYY",
-        "..YYYYWWWWYYYY..",
-        ".....YYWWYY..R..",
-        "......YWWY..RRR.",
-        "......YWWY...R..",
-        ".......YY.......",
-        ".......YY.......",
-        "................",
-    ]
-    colors = {"Y": (255, 196, 40), "W": (255, 240, 170), "R": (227, 10, 23), ".": (10, 9, 8)}
-    icon = Image.new("RGB", (16, 16))
-    icon.putdata([colors[c] for row in star for c in row])
-    urls["favicon.png"] = png(icon.resize((32, 32), Image.NEAREST), "favicon.png")
-    touch = Image.new("RGB", (18, 18), colors["."])
-    touch.paste(icon, (1, 1))
-    urls["apple-touch-icon.png"] = png(touch.resize((180, 180), Image.NEAREST), "apple-touch-icon.png")
+    # favicon and touch icon: the rest frame of the 8-bit ✨ (the page animates the tab icon itself)
+    rest = sparkle.frame(sparkle.STATIC_FRAME)
+    urls["favicon.png"] = png(rest.resize((48, 48), Image.NEAREST), "favicon.png")
+    touch = Image.new("RGBA", (180, 180), (10, 9, 8, 255))
+    touch.alpha_composite(rest.resize((168, 168), Image.NEAREST), (6, 6))
+    urls["apple-touch-icon.png"] = png(touch.convert("RGB"), "apple-touch-icon.png")
     # share card 1200x630: the whole split scene with the launch date on the flip clock
     meta = json.loads((SRC / "images" / "office.json").read_text(encoding="utf-8"))
     draw = ImageDraw.Draw(art)
