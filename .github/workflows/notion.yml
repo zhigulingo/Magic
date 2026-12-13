@@ -1,0 +1,32 @@
+# Mirrors data/ (log, plan, roadmap, posts, metric snapshots) into Notion databases.
+# Needs the repository secrets NOTION_TOKEN and NOTION_PAGE; without them it does nothing.
+name: notion
+
+on:
+  push:
+    paths:
+      - 'data/office.json'
+      - 'data/metrics.json'
+      - 'data/posts.json'
+      - 'tools/notion_sync.py'
+  schedule:
+    - cron: '41 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Mirror into Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
+        run: python3 tools/notion_sync.py

@@ -1,0 +1,4 @@
+{
+ "about": "Posts by Gleb, Sude, Girişimciler and Magic: published ones and the plan. Add with: python3 tools/dashboard.py post <who> <platform> <title-tr> [title-en] --date YYYY-MM-DD [--url https://…] [--planned].",
+ "posts": []
+}

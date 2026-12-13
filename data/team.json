@@ -1,0 +1,24 @@
+{
+ "about": "Everything specific to this team. The engine (tools/, src/) reads it; another team changes only this folder.",
+ "name": {"tr": "Yaratıcı Ekip", "en": "Creator Team"},
+ "people": {
+  "gleb": {"tr": "Gleb", "en": "Gleb"},
+  "sude": {"tr": "Sude", "en": "Sude"},
+  "team": {"tr": "Ekip", "en": "Team"},
+  "girisimciler": {"tr": "Girişimciler Co.", "en": "Girişimciler Co."},
+  "magic": {"tr": "Magic", "en": "Magic"}
+ },
+ "accounts": [
+  {"id": "project_linkedin", "platform": "linkedin", "url": "", "label": {"tr": "PROJE LINKEDIN", "en": "PROJECT LINKEDIN"}},
+  {"id": "project_instagram", "platform": "instagram", "url": "https://www.instagram.com/zhigulingo.zgo.design/", "label": {"tr": "PROJE INSTAGRAM", "en": "PROJECT INSTAGRAM"}},
+  {"id": "sude_linkedin", "platform": "linkedin", "url": "https://www.linkedin.com/in/sudenazsarimese", "label": {"tr": "SUDE LINKEDIN", "en": "SUDE LINKEDIN"}},
+  {"id": "sude_instagram", "platform": "instagram", "url": "https://www.instagram.com/itssudesarimese/", "label": {"tr": "SUDE INSTAGRAM", "en": "SUDE INSTAGRAM"}}
+ ],
+ "news": {
+  "source": "Hacker News (hn.algolia.com), refreshed by .github/workflows/news.yml",
+  "topics": ["AI agents", "creator economy", "AI content", "build in public", "AI video"],
+  "days": 7,
+  "min_points": 20,
+  "limit": 6
+ }
+}

@@ -66,3 +66,32 @@ python3 tools/build.py
 ```
 
 With reduced motion, stars, pins and LEDs stay still and text appears without typing.
+
+## Build-in-public panel
+
+Under the office: metrics with history, posts, and news. Everything specific to the team is in
+`data/` (the engine in `src/` and `tools/` does not know who the team is):
+
+```
+data/team.json      names, social accounts (the buttons), news topics
+data/metrics.json   dated snapshots per series: latest value, 7-day change, sparkline
+data/posts.json     posts by Gleb, Sude, Girişimciler and Magic, published and planned
+data/news.json      Hacker News for the team's topics (written by the news workflow)
+data/office.json    the live office: plan, docs, roadmap, events
+```
+
+```
+python3 tools/dashboard.py metric sude_instagram 30500 [--approx]
+python3 tools/dashboard.py post sude instagram "Başlık" "Title" --date 2026-12-14 --url https://… [--planned]
+python3 tools/dashboard.py news
+python3 tools/build.py
+```
+
+Scheduled jobs (`.github/workflows/`):
+
+- `news.yml`, every 3 hours: refreshes `data/news.json`; the page re-reads it in the browser.
+- `notion.yml`, on every data change and daily: mirrors the log, plan, roadmap, posts and every
+  metric snapshot into five Notion databases (`tools/notion_sync.py`). Setup, once: create an
+  internal integration at notion.so/my-integrations, share a Notion page with it, and add the
+  repository secrets `NOTION_TOKEN` (the integration token) and `NOTION_PAGE` (that page's URL).
+  The first run creates the databases under the page; later runs update rows in place.

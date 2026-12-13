@@ -8,6 +8,7 @@ import { initChat } from './chat.js';
 import { initOffice } from './office.js';
 import { initSparkle } from './sparkle.js';
 import { initPan } from './pan.js';
+import { initNews } from './news.js';
 
 const config = readConfig();
 
@@ -16,3 +17,4 @@ initChat(config);
 initOffice(config);
 initSparkle();
 initPan();
+initNews(config);

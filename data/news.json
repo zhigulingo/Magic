@@ -1,0 +1,51 @@
+{
+ "source": "Hacker News",
+ "fetched": "2026-12-13T23:19:42Z",
+ "items": [
+  {
+   "id": "50869724",
+   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
+   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
+   "points": 320,
+   "comments": 97,
+   "at": "2026-12-12T21:18:38Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50830140",
+   "title": "Google AI Ultra plan in eligible coding agents",
+   "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
+   "points": 95,
+   "comments": 107,
+   "at": "2026-12-09T22:38:06Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50879674",
+   "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+   "url": "https://www.air.security/blog-posts/ai-hulud",
+   "points": 86,
+   "comments": 48,
+   "at": "2026-12-13T18:47:49Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50807502",
+   "title": "Show HN: Minimail – A Gmail client for multiple accounts and AI agents",
+   "url": "https://github.com/riseandignite/minimail",
+   "points": 58,
+   "comments": 36,
+   "at": "2026-12-08T12:47:36Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50866957",
+   "title": "Show HN: I left AI agents running for 15 days to build a video codec",
+   "url": "https://cribbinsb.github.io/nanocodec/",
+   "points": 22,
+   "comments": 3,
+   "at": "2026-12-12T16:36:49Z",
+   "topic": "AI agents"
+  }
+ ]
+}

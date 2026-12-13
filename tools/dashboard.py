@@ -1,0 +1,246 @@
+"""The build-in-public panel under the office: metrics with history, posts, and news.
+
+Data lives in data/ (team.json: who and which accounts; metrics.json: dated snapshots;
+posts.json: published and planned posts; news.json: Hacker News, refreshed by a scheduled
+GitHub Action). The page renders all of it at build time; the news list also refreshes
+in the browser from data/news.json. Update the data with this CLI, then rebuild:
+
+    python3 tools/dashboard.py metric sude_instagram 30500 [--approx] [--date 2026-12-14]
+    python3 tools/dashboard.py post sude instagram "Başlık" "Title" --date 2026-12-14 --url https://… [--planned]
+    python3 tools/dashboard.py news            # fetch Hacker News into data/news.json
+    python3 tools/dashboard.py show
+"""
+import argparse
+import datetime as dt
+import html
+import json
+import pathlib
+import urllib.parse
+import urllib.request
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+HN = "https://hn.algolia.com/api/v1/search"
+PLATFORMS = ("instagram", "linkedin", "x", "telegram", "youtube", "tiktok", "blog", "other")
+
+COPY = {
+    "tr": dict(kick="PANEL · BUILD IN PUBLIC", title="Rakamlarla", week="7 günde", first="ilk ölçüm",
+               plan="Plan", plan_unit="görev bitti", roadmap="Yol haritası", roadmap_unit="hedef tamam",
+               posts="Gönderiler", published="Yayında", planned="Planlanan", news="Gündem",
+               news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →"),
+    "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot",
+               plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
+               posts="Posts", published="Published", planned="Planned", news="On the radar",
+               news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →"),
+}
+
+
+# --- data -------------------------------------------------------------------
+def load(name):
+    path = DATA / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def save(name, d):
+    (DATA / f"{name}.json").write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def today():
+    return dt.date.today().isoformat()
+
+
+def latest(account):
+    """The newest snapshot of the series tied to a social account, or None."""
+    for s in load("metrics").get("series", []):
+        if s.get("account") == account and s.get("points"):
+            return s["points"][-1]
+    return None
+
+
+def fmt(value, lang, approx=False):
+    """448 -> 448, 30000 -> 30K, 1250 -> 1.3K (1,3K in Turkish); a '+' marks a rounded figure."""
+    if value >= 10_000:
+        text = f"{round(value / 1000):d}K"
+    elif value >= 1_000:
+        text = f"{value / 1000:.1f}K".replace(".0K", "K")
+        if lang == "tr":
+            text = text.replace(".", ",")
+    else:
+        text = str(value)
+    return text + ("+" if approx else "")
+
+
+def delta(points, days=7):
+    """Change against the newest snapshot at least `days` old; None when there is none yet."""
+    if len(points) < 2:
+        return None
+    last = dt.date.fromisoformat(points[-1]["date"])
+    older = [p for p in points[:-1] if (last - dt.date.fromisoformat(p["date"])).days >= days]
+    base = older[-1] if older else points[0]
+    return points[-1]["value"] - base["value"]
+
+
+def spark(points, w=96, h=24):
+    """A tiny SVG line of the series (flat until there are two snapshots)."""
+    values = [p["value"] for p in points[-30:]] or [0]
+    if len(values) == 1:
+        values = values * 2
+    lo, hi = min(values), max(values)
+    span = (hi - lo) or 1
+    step = w / (len(values) - 1)
+    pts = " ".join(f"{i * step:.1f},{h - 2 - (v - lo) / span * (h - 4):.1f}" for i, v in enumerate(values))
+    return (f'<svg class="dash-spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
+            f'<polyline points="{pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>')
+
+
+# --- markup -----------------------------------------------------------------
+def esc(s):
+    return html.escape(str(s), quote=True)
+
+
+def tile(label, value, sub, extra=""):
+    return (f'<li class="dash-tile"><span class="dash-label">{esc(label)}</span>'
+            f'<b class="dash-value">{esc(value)}</b><span class="dash-sub">{esc(sub)}</span>{extra}</li>')
+
+
+def metrics_html(lang, office):
+    t = COPY[lang]
+    out = []
+    for s in load("metrics").get("series", []):
+        pts = s.get("points") or []
+        if not pts:
+            continue
+        d = delta(pts)
+        change = t["first"] if d is None else f"{'+' if d >= 0 else '−'}{fmt(abs(d), lang)} {t['week']}"
+        out.append(tile(s["label"][lang], fmt(pts[-1]["value"], lang, pts[-1].get("approx")),
+                        f"{s['unit'][lang]} · {change}", spark(pts)))
+    tasks = office.get("tasks", [])
+    if tasks:
+        done = sum(1 for x in tasks if x.get("status") == "done")
+        out.append(tile(t["plan"], f"{done}/{len(tasks)}", t["plan_unit"]))
+    ms = office.get("milestones", [])
+    if ms:
+        out.append(tile(t["roadmap"], f"{sum(1 for m in ms if m.get('done'))}/{len(ms)}", t["roadmap_unit"]))
+    return f'<ul class="dash-tiles">{"".join(out)}</ul>' if out else ""
+
+
+def posts_html(lang):
+    t = COPY[lang]
+    people = load("team").get("people", {})
+    posts = sorted(load("posts").get("posts", []), key=lambda p: p["date"], reverse=True)
+    if not posts:
+        return ""
+    rows = []
+    for p in posts[:8]:
+        who = people.get(p["who"], {}).get(lang, p["who"])
+        title = p["title"].get(lang) or p["title"].get("tr", "")
+        state = t["planned"] if p.get("status") == "planned" else t["published"]
+        link = (f' <a href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer">{t["open"]}</a>'
+                if str(p.get("url", "")).startswith("https://") else "")
+        rows.append(f'<li data-status="{esc(p.get("status", "published"))}"><b>{esc(who)}</b> '
+                    f'<span class="dash-tag">{esc(p["platform"])}</span> {esc(title)}{link} '
+                    f'<time datetime="{esc(p["date"])}">{esc(p["date"][8:10])}.{esc(p["date"][5:7])} · {state}</time></li>')
+    return (f'<div class="dash-col"><h3 class="dash-h">{t["posts"]}</h3>'
+            f'<ol class="dash-list">{"".join(rows)}</ol></div>')
+
+
+def news_item(n, t):
+    return (f'<li><a href="{esc(n["url"])}" target="_blank" rel="noopener noreferrer">{esc(n["title"])}</a> '
+            f'<span class="dash-meta">{n["points"]} {t["points"]} · '
+            f'<a href="https://news.ycombinator.com/item?id={esc(n["id"])}" target="_blank" rel="noopener noreferrer">'
+            f'{n["comments"]} {t["comments"]}</a></span></li>')
+
+
+def news_html(lang):
+    t = COPY[lang]
+    items = load("news").get("items", [])
+    body = "".join(news_item(n, t) for n in items)
+    return (f'<div class="dash-col" data-news data-points="{t["points"]}" data-comments="{t["comments"]}">'
+            f'<h3 class="dash-h">{t["news"]} <small>{t["news_src"]}</small></h3>'
+            f'<ol class="dash-list" data-news-list>{body}</ol></div>') if items else ""
+
+
+def section(lang, office):
+    """The whole panel; empty parts are left out."""
+    t = COPY[lang]
+    cols = posts_html(lang) + news_html(lang)
+    body = metrics_html(lang, office) + (f'<div class="dash-cols">{cols}</div>' if cols else "")
+    if not body:
+        return ""
+    return (f'<section class="dash" aria-labelledby="dash-h"><p class="kick">{t["kick"]}</p>'
+            f'<h2 id="dash-h">{t["title"]}</h2>{body}</section>')
+
+
+# --- news -------------------------------------------------------------------
+def fetch_news():
+    cfg = load("team").get("news", {})
+    since = int((dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=cfg.get("days", 7))).timestamp())
+    found = {}
+    for topic in cfg.get("topics", []):
+        query = urllib.parse.urlencode({
+            "query": topic, "tags": "story", "hitsPerPage": 20, "restrictSearchableAttributes": "title",
+            "numericFilters": f"points>{cfg.get('min_points', 40)},created_at_i>{since}",
+        })
+        req = urllib.request.Request(f"{HN}?{query}", headers={"User-Agent": "build-in-public-dashboard"})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            hits = json.load(r)["hits"]
+        for h in hits:
+            hid = h["objectID"]
+            url = h.get("url") or f"https://news.ycombinator.com/item?id={hid}"
+            if not h.get("title") or not url.startswith("https://"):
+                continue
+            found.setdefault(hid, {"id": hid, "title": h["title"], "url": url, "points": h.get("points", 0),
+                                   "comments": h.get("num_comments", 0), "at": h.get("created_at"), "topic": topic})
+    items = sorted(found.values(), key=lambda n: n["points"], reverse=True)[: cfg.get("limit", 6)]
+    save("news", {"source": "Hacker News", "fetched": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                  "items": items})
+    return items
+
+
+# --- CLI --------------------------------------------------------------------
+def cli():
+    ap = argparse.ArgumentParser(description="Update the build-in-public panel data.")
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    m = sub.add_parser("metric")
+    m.add_argument("id")
+    m.add_argument("value", type=int)
+    m.add_argument("--approx", action="store_true", help="a rounded figure, shown with a +")
+    m.add_argument("--date", default=today())
+    p = sub.add_parser("post")
+    p.add_argument("who", choices=tuple(load("team").get("people", {})))
+    p.add_argument("platform", choices=PLATFORMS)
+    p.add_argument("tr")
+    p.add_argument("en", nargs="?")
+    p.add_argument("--date", default=today())
+    p.add_argument("--url", default="")
+    p.add_argument("--planned", action="store_true")
+    sub.add_parser("news")
+    sub.add_parser("show")
+    args = ap.parse_args()
+
+    if args.cmd == "metric":
+        d = load("metrics")
+        series = next((s for s in d["series"] if s["id"] == args.id), None)
+        if series is None:
+            raise SystemExit(f"no series {args.id!r}; add it to data/metrics.json first")
+        point = {"date": args.date, "value": args.value, **({"approx": True} if args.approx else {})}
+        series["points"] = [x for x in series["points"] if x["date"] != args.date] + [point]
+        series["points"].sort(key=lambda x: x["date"])
+        save("metrics", d)
+    elif args.cmd == "post":
+        if args.url and not args.url.startswith("https://"):
+            raise SystemExit("--url must be an https link")
+        d = load("posts")
+        d["posts"].append({"who": args.who, "platform": args.platform, "date": args.date, "url": args.url,
+                           "status": "planned" if args.planned else "published",
+                           "title": {"tr": args.tr, "en": args.en or args.tr}})
+        save("posts", d)
+    elif args.cmd == "news":
+        for n in fetch_news():
+            print(n["points"], n["title"])
+        return
+    print(json.dumps({k: load(k) for k in ("metrics", "posts")}, ensure_ascii=False, indent=1)[:2000])
+
+
+if __name__ == "__main__":
+    cli()

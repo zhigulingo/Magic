@@ -23,6 +23,7 @@ from PIL import Image
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import office  # noqa: E402
+import dashboard  # noqa: E402
 sys.path.insert(0, str(ROOT / "tools" / "art"))
 import sparkle  # noqa: E402
 
@@ -63,18 +64,6 @@ CSP_BASE = CSP                                       # pages without comments
 if GISCUS["category_id"]:
     CSP = CSP.replace("script-src 'self'", "script-src 'self' https://giscus.app") + "; frame-src https://giscus.app"
 
-LINKS = {
-    "project_linkedin": "",  # not public yet -> shown as "soon"
-    "project_instagram": "https://www.instagram.com/zhigulingo.zgo.design/",
-    "sude_linkedin": "https://www.linkedin.com/in/sudenazsarimese",
-    "sude_instagram": "https://www.instagram.com/itssudesarimese/",
-}
-# Follower counts shown on the buttons (owner-provided, 2026-12-13). Leave a key out to show none.
-METRICS = {
-    "sude_linkedin": "448",
-    "sude_instagram": "30K+",
-}
-
 # Copy is taken verbatim from the current public V2.
 T = {
     "tr": dict(
@@ -84,7 +73,7 @@ T = {
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
-        proj="PROJE", soon="YAKINDA", followers="takipçi",
+        soon="YAKINDA", followers="takipçi",
         talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
         units=["gün", "saat", "dakika", "saniye"],
@@ -102,7 +91,7 @@ T = {
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Want to know what is next?", hook2="Follow us",
-        proj="PROJECT", soon="SOON", followers="followers",
+        soon="SOON", followers="followers",
         talk="Comments", talk_kick="BUILD IN PUBLIC",
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
         units=["days", "hours", "minutes", "seconds"],
@@ -147,20 +136,19 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def social(t):
-    items = [
-        (f'{t["proj"]} LINKEDIN', "project_linkedin", ICON_IN),
-        (f'{t["proj"]} INSTAGRAM', "project_instagram", ICON_IG),
-        ("SUDE LINKEDIN", "sude_linkedin", ICON_IN),
-        ("SUDE INSTAGRAM", "sude_instagram", ICON_IG),
-    ]
+ICONS = {"linkedin": ICON_IN, "instagram": ICON_IG}
+
+
+def social(lang, t):
+    """The team's accounts (data/team.json) with their latest follower count (data/metrics.json)."""
     out = []
-    for label, key, icon in items:
-        href = LINKS[key]
-        n = METRICS.get(key)
-        count = f'<em class="soc-n">{esc(n)}<small>{esc(t["followers"])}</small></em>' if n else ""
+    for acc in dashboard.load("team").get("accounts", []):
+        icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
+        n = dashboard.latest(acc["id"])
+        count = (f'<em class="soc-n">{esc(dashboard.fmt(n["value"], lang, n.get("approx")))}'
+                 f'<small>{esc(t["followers"])}</small></em>') if n else ""
         if href:
-            out.append(f'<li><a class="soc" href="{href}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span>{count}</a></li>')
+            out.append(f'<li><a class="soc" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span>{count}</a></li>')
         else:
             out.append(f'<li><span class="soc is-soon" aria-disabled="true">{icon}<span>{label}</span><em>{t["soon"]}</em></span></li>')
     return "".join(out)
@@ -257,9 +245,10 @@ def page(lang, a, data):
   </figure>
   <div class="follow">
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
-    <ul class="socials">{social(t)}</ul>
+    <ul class="socials">{social(lang, t)}</ul>
   </div>
 </main>
+{dashboard.section(lang, data)}
 {talk(lang, t)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">

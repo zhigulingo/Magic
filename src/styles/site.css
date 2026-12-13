@@ -694,6 +694,129 @@ a.soc:hover {
   color: #8f8a9e;
   text-transform: uppercase;
 }
+/* build-in-public panel: metrics with history, posts, news */
+.dash {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 28px var(--pad) 8px;
+  width: 100%;
+}
+.dash h2 {
+  margin: 4px 0 14px;
+  font: 700 clamp(20px, 2.4vw, 28px) / 1.2 var(--pixel);
+}
+.dash-tiles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+}
+.dash-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  padding: 12px 14px 14px;
+  border: 2px solid #2a201a;
+  background: #0f0c0b;
+  box-shadow: 3px 3px 0 #000;
+}
+.dash-label {
+  font: 700 11px/1.2 var(--pixel);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #ffc46b;
+}
+.dash-value {
+  font: 700 28px/1.1 var(--pixel);
+  color: #fff4e6;
+}
+.dash-sub {
+  font-size: 12px;
+  color: #8f8a9e;
+}
+.dash-spark {
+  position: absolute;
+  right: 12px;
+  top: 34px;
+  width: 38%;
+  height: 26px;
+  color: #5fae55;
+  opacity: 0.85;
+}
+.dash-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.dash-col {
+  min-width: 0;
+  border: 1px solid #2a201a;
+  background: #0f0c0b;
+  padding: 10px 14px 12px;
+}
+.dash-h {
+  margin: 0 0 6px;
+  font: 700 12px/1.3 var(--pixel);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #ffc46b;
+}
+.dash-h small {
+  margin-left: 6px;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: #8a8276;
+  text-transform: none;
+}
+.dash-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #d8cfc0;
+}
+.dash-list li {
+  padding: 5px 0 5px 8px;
+  border-left: 3px solid #e8913a;
+  margin: 3px 0;
+  overflow-wrap: anywhere;
+}
+.dash-list li[data-status='planned'] {
+  border-left-color: #7c46b4;
+  color: #c9c2d6;
+}
+.dash-list b {
+  color: #fff4e6;
+}
+.dash-list a {
+  color: #fff4e6;
+  text-decoration: none;
+}
+.dash-list a:hover {
+  color: var(--red-hi);
+  text-decoration: underline;
+}
+.dash-meta,
+.dash-list time {
+  margin-left: 4px;
+  font-size: 11px;
+  color: #8a8276;
+}
+.dash-meta a {
+  color: inherit;
+}
+.dash-tag {
+  font: 700 10px/1 var(--pixel);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8f8a9e;
+}
 .talk {
   max-width: 980px;
   margin: 0 auto;

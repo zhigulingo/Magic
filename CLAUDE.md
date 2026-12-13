@@ -9,3 +9,5 @@
 - Sprites: `python3 tools/art/import_assets.py <design-assets> <commit>`, slots in
   `tools/art/sprites/slots.json`, scene `python3 tools/art/office_v2.py --site`, site `python3 tools/build.py`.
 - Live log: `python3 tools/office.py ...` edits `data/office.json`.
+- Panel data: `python3 tools/dashboard.py metric|post|news` edits `data/metrics.json`, `data/posts.json`,
+  `data/news.json`; team settings live in `data/team.json`. Notion is a mirror (`tools/notion_sync.py`), never the source.
