@@ -2,6 +2,7 @@
 # (no front matter, nothing is templated); this file only keeps the sources and
 # tooling out of the published site.
 exclude:
+  - CLAUDE.md
   - src/
   - tools/
   - node_modules/
