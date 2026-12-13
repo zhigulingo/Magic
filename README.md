@@ -10,11 +10,10 @@ Static page, no framework and no build step to serve it: TR at `/`, EN at `/en/`
 - `tools/build.py` — copy (verbatim from the public V2), links, chat dialog, and page template. Run `python3 tools/build.py` after any change.
 - `assets/site.css`, `assets/site.js` — layout and the live countdown to 1 Jan 2027 00:00 Istanbul (`Date.UTC(2026, 11, 31, 21)`).
 - `_headers` — Netlify caching: HTML always revalidated, CSS/JS content-hashed (`?v=`) and immutable.
-- `docs/screenshots/` — QA renders (desktop, tablet, iPhone, dialog).
 
 ## The office
 
-Office scene v2 (see `docs/design/v2/`): a comic split-screen call. Gleb is in Dahab, Sude in a night glass studio over Istanbul, and the shared desk with the countdown flip clock runs across the panel cut. Caption boxes show the live local time in both cities. YOL HARİTASI is the screen with the night map. Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
+Office scene v2: a comic split-screen call. Gleb is in Dahab, Sude in a night glass studio over Istanbul, and the shared desk with the countdown flip clock runs across the panel cut. Caption boxes show the live local time in both cities. YOL HARİTASI is the screen with the night map. Zone counters come from `data/office.json`; every new event pops a card over its zone, Gleb and Sude say what they are doing, and hovering an easter egg shows what it is. The feed under the scene lists the latest events. On phones the scene is cropped to its centre.
 
 With reduced motion the stars, pins and LEDs stay still and text appears without typing.
 
@@ -40,4 +39,4 @@ The current `data/office.json` is a starter set describing the work done so far 
 ## Characters
 
 Minimal 12×24 full-body pixel sprites in the same palette as the room (flat colours, one shade, 1px eyes, 2-frame walk, reach and blink), drawn from owner-supplied reference photos that are not stored here: Gleb — green hoodie with the hood up over a washed grey cap and a smile; Sude — long dark hair with a caramel ombre, black coat over a purple knit, soft smile.
-Art direction kit: `docs/art-direction/`. An earlier generic landing brief is in `BRIEF.md`.
+Working materials (brief, art direction, renders, QA screenshots) live in the private archive `zhigulingo/design-assets`, `projects/magic-site-archive/`.
