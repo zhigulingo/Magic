@@ -7,8 +7,10 @@ pixel-art office scene. Live at **https://girisimciler.zgo.design/** (TR) and `/
 
 ```
 src/                     sources (readable, formatted with Prettier)
-  scripts/               ES modules: main.js → config, countdown, chat, office (live layer)
-  styles/site.css        all styles
+  scripts/               ES modules: main.js → config, countdown, chat, office (live layer), sparkle, pan
+    telegram/            /telegram/: landscape, preview, gate (entry quiz), boot (before first paint)
+  styles/site.css        all styles of the main page (telegram.css: the /telegram/ page)
+  telegram/              /telegram/ template (index.html with {{asset}} slots) and its media
   fonts/                 self-hosted WOFF2 (Pixelify Sans, Poppins, Inter)
   images/                office.webp + office.json (scene and positions of its live parts)
 tools/
@@ -17,8 +19,11 @@ tools/
   art/                   scene generator (office_v2.py), sprites, asset import from design-assets
 data/office.json         project state shown on the page (tasks, docs, milestones, events)
 
-index.html, en/, 404.html, robots.txt, sitemap.xml, assets/   generated, do not edit by hand
+index.html, en/, telegram/, 404.html, robots.txt, sitemap.xml, assets/   generated, do not edit by hand
 ```
+
+`/telegram/` is an unlisted internal review page (noindex, not in the sitemap): the Creator Team
+Telegram preview behind a joke "co-founder check" where every answer lets you in.
 
 GitHub Pages serves the branch root; `_config.yml` keeps `src/`, `tools/` and the tooling
 out of the published site.

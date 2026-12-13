@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="{{csp}}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Сравнение двух вариантов публикации Creator Team в Telegram, анимация и файлы для внедрения.">
+<title>Creator Team — Сниппет для Telegram</title>
+<link rel="icon" type="image/png" href="{{gleb-base.png}}">
+<link rel="stylesheet" href="{{telegram.css}}">
+<script src="{{telegram-boot.js}}"></script>
+<meta property="og:title" content="Creator Team · Сниппет для Telegram">
+<meta property="og:description" content="Сравните обложки, посмотрите анимацию и скачайте готовые файлы для публикации.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{page-url}}">
+<meta property="og:image" content="{{abs:creator-team.png}}">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Глеб и Суде за рабочим столом на фоне заката и огней Стамбула.">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body><section id="gate" aria-labelledby="gate-question">
+<canvas class="vista" width="280" height="280" aria-hidden="true"></canvas><div class="veil"></div>
+<div class="panel">
+<div class="top"><div class="mark"><svg aria-hidden="true"><use href="#logo"/></svg>Creator Team</div>
+<div class="lang" role="group" aria-label="Language"><button lang="ru" aria-label="Русский" data-locale="ru">RU</button><button lang="en" aria-label="English" data-locale="en">EN</button><button lang="tr" aria-label="Türkçe" data-locale="tr">TR</button></div></div>
+<div class="quiz"><p class="tag"></p><h1 id="gate-question"></h1></div>
+<div class="choices3" role="group" aria-labelledby="gate-question" aria-describedby="gate-reply">
+<button class="pick" aria-pressed="false"><span class="portrait"><canvas width="100" height="100" aria-hidden="true"></canvas><img src="{{gleb-base.png}}" alt=""></span><strong></strong><span class="badge" aria-hidden="true"><svg><use href="#tick"/></svg></span></button>
+<button class="pick" aria-pressed="false"><span class="portrait pier"><img src="{{boat-at-pier.webp}}" alt="" width="480" height="480"></span><strong></strong><span class="badge" aria-hidden="true"><svg><use href="#tick"/></svg></span></button>
+<button class="pick" aria-pressed="false"><span class="portrait"><canvas width="100" height="100" aria-hidden="true"></canvas><img src="{{sude_exam.png}}" alt=""></span><strong></strong><span class="badge" aria-hidden="true"><svg><use href="#tick"/></svg></span></button>
+</div>
+<div class="bottom"><p class="reply" id="gate-reply" role="status" aria-live="polite"></p><button class="btn blue" id="verify" disabled></button></div>
+</div>
+</section>
+
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7 .5l3.3-3.4a5 5 0 0 0-7-7L11 5.4M14 11a5 5 0 0 0-7-.5l-3.3 3.4a5 5 0 0 0 7 7l2.3-2.3"/></symbol>
+<symbol id="movie" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m10 9 5 3-5 3z" fill="currentColor"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20.6 14A9 9 0 1 1 10 3.3 8 8 0 0 0 20.6 14Z"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M4 16q-1 0-1-2V6q0-3 3-3h8q2 0 2 1"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></symbol>
+<symbol id="bookmark" viewBox="0 0 24 24"><path d="M5.5 4q0-2 2-2h9q2 0 2 2v17L12 16.5 5.5 21Z"/></symbol>
+<symbol id="clip" viewBox="0 0 24 24"><path d="M21 11 12 20a6 6 0 1 1-8-9l8-8a4.5 4.5 0 0 1 6 6l-8 8a2.5 2.5 0 0 1-3.5-3.5L14 6"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4"/></symbol>
+<symbol id="logo" viewBox="0 0 32 32"><path fill="#201b39" d="M14 0h4v5h3v5h5v3h5v6h-5v3h-5v5h-3v5h-5v-5h-3v-5H5v-3H0v-6h6v-3h5V5h3z"/><path fill="#ff932e" d="M15 3h2v4h2v5h5v3h5v2h-5v3h-5v5h-2v4h-2v-4h-3v-5H7v-3H3v-2h5v-3h5V7h2z"/><path fill="#ffe765" d="M15 5h2v6h2v2h4v3h-5v3h-2v4h-2v-6H9v-3h4v-2h2z"/></symbol>
+</svg>
+<header><div class="wrap head">
+<a href="#mock" class="brand"><svg><use href="#logo"/></svg>Creator Team</a>
+<nav><a href="#mock">Макет</a><a href="#how">Внедрение</a><a href="#files">Файлы</a></nav>
+<a class="btn ink" href="{{Creator-Team.zip}}" data-file="zip" download="Creator-Team.zip"><svg><use href="#down"/></svg>Скачать ZIP</a>
+</div></header>
+<main class="wrap">
+<section id="mock" class="hero">
+<div class="intro">
+<div class="eyebrow"><i></i> Макет <span> / </span> До внедрения</div>
+<h1>Сниппет для<br><em>Telegram</em><svg class="plane" viewBox="0 0 76 65" aria-hidden="true"><path fill="#1d2444" d="M7 25h10v-4h10v-4h10v-4h10V9h10V5h10V2h7v11h-3v13h-3v13h-3v13h-3v9h-8v-4h-6v-4h-6v-4h-5v4h-4v4h-8v-9h-3v-8h-6v-3H7v-3H2v-6h5z"/><path fill="#58ccff" d="M8 29h10v-4h10v-4h10v-4h10v-4h10V9h11v5h-4v6H53v5H43v5h-8v5h-9v3h-6v-4H10z"/><path fill="#2673f7" d="M69 9v5h-2v12h-3v13h-3v13h-3v5h-3v-4h-6v-4h-6v-4h-6v-4h-5v-4h4v-5h7v-5h7v-4h5v-6h6V9z"/><path fill="#fff" d="M24 36h5v-3h5v-4h6v-4h6v-4h6v-4h6v3h-4v4h-5v4h-5v4h-5v4h-5v4h-4v9h-3v-7h-3z"/></svg></h1>
+<p class="lead">Как будет выглядеть Creator Team, когда вы поделитесь сайтом в чате.</p>
+</div>
+<div class="choices">
+<div class="options" role="group" aria-label="Способ отправки">
+<button class="opt" data-mode="link" aria-pressed="true"><svg><use href="#link"/></svg><span><b>Ссылка на сайт</b><small>Карточка с обложкой</small></span><i></i></button>
+<button class="opt" data-mode="video" aria-pressed="false"><svg><use href="#movie"/></svg><span><b>Пост с анимацией</b><small>Видео со ссылкой в подписи</small></span><i></i></button>
+</div>
+<p class="note" aria-live="polite" id="explain"></p>
+<div class="primary"><button id="action" class="btn blue"><svg><use href="#copy"/></svg>Скопировать ссылку</button><a href="#how" class="textlink">Как использовать </a></div>
+</div>
+<div class="stage" id="stage" data-mode="link">
+<canvas width="280" height="280" id="land" aria-hidden="true"></canvas>
+<div class="switch" role="group" aria-label="Сравнение с исходным скриншотом"><button id="old" aria-pressed="false">До</button><button id="new" aria-pressed="true">После</button></div>
+<button class="theme" aria-label="Светлая тема чата" title="Светлая тема чата"><svg><use href="#sun"/></svg></button>
+<img class="heroSprite g" src="{{gleb-base.png}}" alt=""><img class="heroSprite s" src="{{sude_exam.png}}" alt="">
+<div class="phone"><div class="glass">
+<div class="status" aria-hidden="true">9:41<i></i><svg viewBox="0 0 60 14"><path d="M0 12V9h3v3zm4 0V7h3v5zm4 0V5h3v7zm4 0V2h3v10zM18 5Q26-2 34 5l-2 2q-6-5-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/><rect x="38" y="2" width="19" height="10" rx="3" stroke="currentColor" fill="none"/><rect x="40" y="4" width="15" height="6" rx="1.5"/><rect x="58" y="5" width="2" height="4" rx="1"/></svg></div>
+<div class="chatbar"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></svg>Чаты</span><b>Избранное</b><i><svg><use href="#bookmark"/></svg></i></div>
+<div class="thread">
+<div class="date">Сегодня</div>
+<div class="msg" id="post">
+<a class="url" href="https://girisimciler.zgo.design/en/" rel="noopener" target="_blank">https://girisimciler.zgo.design/en/</a>
+<a class="linkcard" href="https://girisimciler.zgo.design/en/" target="_blank" rel="noopener" aria-label="Открыть сайт Creator Team в новой вкладке">
+<b>Creator Team</b><strong>Creator Team | An AI content team for creators</strong><span>An AI content team for creators. Time to launch: 01.01.2027.</span>
+<div class="cover"><img alt="Глеб и Суде за рабочим столом" id="cover" src="{{creator-team.png}}"><div class="oldpic"><img src="{{before.png}}" alt="Обложка из скриншота с двумя комнатами и таймером"></div></div></a>
+<div class="motion"><button id="play" aria-label="Воспроизвести видео"><video playsinline muted loop preload="metadata" poster="{{creator-team.png}}" data-src="{{creator-team.mp4}}"></video><span class="clock">0:06</span><span class="playicon">▶</span></button>
+<p>Creator Team ✨<br>An AI content team for creators.<br>Launch: 01.01.2027.</p></div>
+<div class="sent">9:41 <svg viewBox="0 0 20 12"><path d="m1 6 4 4 9-9M8 8l2 2 9-9"/></svg></div>
+</div>
+</div>
+<div class="composer" aria-hidden="true"><svg><use href="#clip"/></svg><span>Сообщение</span><svg><use href="#mic"/></svg></div>
+<div class="gesture"></div></div></div>
+</div>
+</section>
+<section id="how" class="block">
+<div class="sectionhead"><h2>Как использовать</h2><a class="textlink" href="https://girisimciler.zgo.design/en/" target="_blank" rel="noopener">Открыть сайт</a></div>
+<div class="instructions">
+<article><span class="kicker">Для сайта</span><h3>Настроить превью ссылки</h3>
+<ol><li>Загрузите PNG и MP4 в <code>/assets/</code> на <strong>girisimciler.zgo.design</strong>. Проверьте, что оба файла открываются по HTTPS.</li>
+<li>Замените теги Open Graph и Twitter в <code>&lt;head&gt;</code> страницы <code>/en/</code>. Если сборщик изменил имена файлов, обновите адреса в коде.</li>
+<li>Вставьте URL в «Избранное» в Telegram. Если доступен выбор размера, выберите крупную картинку. Проверьте, что видна новая обложка целиком.</li></ol>
+<button class="textlink" id="showcode"><svg><use href="#code"/></svg>Посмотреть метатеги</button>
+</article>
+<article><span class="kicker">Для публикации</span><h3>Отправить анимацию</h3>
+<ol><li>Скачайте MP4 и прикрепите его к сообщению как видео. Ролик длится шесть секунд и идёт без звука. Для такого поста достаточно видео и ссылки.</li>
+<li>Вставьте подпись со ссылкой на сайт. Если Telegram добавил отдельное превью ссылки, его можно убрать.</li>
+<li>Отправьте тест в «Избранное». Проверьте, что ролик можно посмотреть, а ссылка в подписи открывает английскую страницу.</li></ol>
+<button class="textlink" id="caption"><svg><use href="#copy"/></svg>Скопировать подпись</button>
+</article>
+</div>
+<details><summary>Почему анимация доступна не у всех?</summary>
+<p>Для обычной ссылки Telegram сам выбирает медиа. Тег <code>og:video</code> указывает на ролик, но не гарантирует его показ. Поэтому в макете ссылки показана статичная обложка. В посте с вложением видео доступно отдельно. Автозапуск зависит от настроек получателя, а интерфейс чата может отличаться от макета.</p>
+<a href="https://telegram.org/blog/reply-revolution#adjustable-link-previews" target="_blank" rel="noopener">Превью ссылок в Telegram</a> <a href="https://core.telegram.org/constructor/webPage" target="_blank" rel="noopener">Типы карточек</a> <a href="https://ogp.me/" target="_blank" rel="noopener">Open Graph</a></details>
+<details><summary>Что делать, если видна старая картинка?</summary><p>Проверьте адрес <code>og:image</code> в исходном HTML и удалите дублирующие теги. Для проверки отправьте в «Избранное» ссылку с новым параметром <code>?preview=ct2</code>. Telegram может временно сохранять предыдущую карточку в кеше.</p></details>
+</section>
+<section id="qa" class="block">
+<div class="sectionhead"><h2>Проверка перед запуском</h2><span id="progress" aria-live="polite">0 из 4</span></div>
+<div class="qa">
+<label><input type="checkbox"><span>Обложка и ролик открываются по адресам из метатегов.</span></label>
+<label><input type="checkbox"><span>В новой карточке видно обоих героев и название без чёрных полей.</span></label>
+<label><input type="checkbox"><span>Видео в тестовом посте проигрывается до конца без звука.</span></label>
+<label><input type="checkbox"><span>Карточка и ссылка в подписи открывают страницу <code>/en/</code>.</span></label>
+</div>
+<p class="subnote">Отмечайте пункты после проверки в Telegram. Отметки действуют, пока открыта страница.</p>
+</section>
+<section id="files" class="block">
+<div class="sectionhead"><h2>Материалы</h2><a class="textlink" href="{{Creator-Team.zip}}" data-file="zip" download="Creator-Team.zip"><svg><use href="#down"/></svg>Готовые файлы · 1,8 МБ</a></div>
+<div class="filegrid">
+<a href="{{creator-team.png}}" data-file="cover" download="creator-team.png"><div><img id="thumb" src="{{creator-team.png}}" alt=""></div><span><b>Обложка PNG</b><small>1200 × 630 · 253 КБ</small></span><svg><use href="#down"/></svg></a>
+<a href="{{creator-team.mp4}}" data-file="mp4" download="creator-team.mp4"><div><svg><use href="#movie"/></svg></div><span><b>Видео MP4</b><small>6 с · 30 к/с · 589 КБ</small></span><svg><use href="#down"/></svg></a>
+<a href="{{creator-team.gif}}" data-file="gif" download="creator-team.gif"><div>GIF</div><span><b>Анимация GIF</b><small>720 × 378 · 984 КБ</small></span><svg><use href="#down"/></svg></a>
+<a href="{{social-en.html}}" data-file="source" download="social-en.html"><div><svg><use href="#code"/></svg></div><span><b>Метатеги HTML</b><small>Для /en/ · 2 КБ</small></span><svg><use href="#down"/></svg></a>
+</div>
+</section>
+<footer><span>Creator Team · Макет для Telegram</span><a href="#mock">К макету</a></footer>
+</main>
+<dialog aria-labelledby="modaltitle"><div class="sectionhead"><h3 id="modaltitle">Метатеги для /en/</h3><button id="closeModal" aria-label="Закрыть"><svg><use href="#close"/></svg></button></div><pre tabindex="0" id="codeblock"></pre><button class="btn blue" id="copycode"><svg><use href="#copy"/></svg>Скопировать код</button></dialog>
+<div class="toast" role="status"></div>
+<textarea id="share-meta" hidden>&lt;meta property="og:type" content="website">
+&lt;meta property="og:site_name" content="Creator Team">
+&lt;meta property="og:title" content="Creator Team | An AI content team for creators">
+&lt;meta property="og:description" content="An AI content team for creators. Time to launch: 01.01.2027.">
+&lt;meta property="og:url" content="https://girisimciler.zgo.design/en/">
+&lt;meta property="og:locale" content="en_US">
+&lt;meta property="og:image" content="https://girisimciler.zgo.design/assets/creator-team.png">
+&lt;meta property="og:image:type" content="image/png">
+&lt;meta property="og:image:width" content="1200">
+&lt;meta property="og:image:height" content="630">
+&lt;meta property="og:image:alt" content="Gleb and Sude at their desks against the Dahab sunset and Istanbul skyline. A golden star shines over Creator Team.">
+&lt;meta property="og:video" content="https://girisimciler.zgo.design/assets/creator-team.mp4">
+&lt;meta property="og:video:secure_url" content="https://girisimciler.zgo.design/assets/creator-team.mp4">
+&lt;meta property="og:video:type" content="video/mp4">
+&lt;meta property="og:video:width" content="1200">
+&lt;meta property="og:video:height" content="630">
+&lt;meta name="twitter:card" content="summary_large_image">
+&lt;meta name="twitter:image" content="https://girisimciler.zgo.design/assets/creator-team.png">
+&lt;meta name="twitter:image:alt" content="Gleb and Sude at their desks against the Dahab sunset and Istanbul skyline. A golden star shines over Creator Team.">
+</textarea>
+
+<script src="{{telegram.js}}"></script>
+</body></html>

@@ -14,6 +14,7 @@ import html
 import io
 import json
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -60,6 +61,7 @@ GISCUS = {
     "category": "Announcements",
     "category_id": "DIC_kwDOWNPK684DNX05",
 }
+CSP_BASE = CSP                                       # pages without comments
 if GISCUS["category_id"]:
     CSP = CSP.replace("script-src 'self'", "script-src 'self' https://giscus.app") + "; frame-src https://giscus.app"
 
@@ -323,12 +325,21 @@ def hashed(path, data):
     return f"assets/{out.name}"
 
 
+ENTRIES = {
+    "src/scripts/main.js": "app.js", "src/styles/site.css": "site.css",
+    "src/scripts/telegram/main.js": "telegram.js", "src/scripts/telegram/boot.js": "telegram-boot.js",
+    "src/styles/telegram.css": "telegram.css",
+}
+
+
 def bundle():
     """Bundle and minify JS (ES modules -> one file) and CSS with esbuild; fonts and
     images referenced from CSS are copied with hashed names. Returns logical -> URL."""
     meta = ASSETS / ".meta.json"
     subprocess.run([
         str(BIN / "esbuild"), "app=src/scripts/main.js", "site=src/styles/site.css",
+        "telegram=src/scripts/telegram/main.js", "telegram-boot=src/scripts/telegram/boot.js",
+        "telegram=src/styles/telegram.css",
         "--bundle", "--minify", "--legal-comments=none", "--target=es2019,safari13",
         "--outdir=assets", "--entry-names=[name].[hash]", "--asset-names=[name].[hash]",
         "--loader:.woff2=file", "--loader:.png=file", f"--metafile={meta}", "--log-level=warning",
@@ -339,7 +350,7 @@ def bundle():
     for out, info in outputs.items():
         name = pathlib.Path(out).name
         if info.get("entryPoint"):
-            urls[{"src/scripts/main.js": "app.js", "src/styles/site.css": "site.css"}[info["entryPoint"]]] = out
+            urls[ENTRIES[info["entryPoint"]]] = out
         else:
             stem = name.split(".")[0]
             urls[f"{stem}{pathlib.Path(name).suffix}"] = out
@@ -381,6 +392,28 @@ def images(urls):
     return urls
 
 
+def telegram(a):
+    """/telegram/: the Creator Team Telegram preview with its joke entry gate (ru/en/tr).
+
+    An internal, unlisted review page (noindex, not in the sitemap). The template
+    src/telegram/index.html names files as {{name}}; they are served from assets/ with
+    hashed names, the page's own script and styles come from the esbuild bundle above."""
+    for f in sorted((SRC / "telegram" / "media").iterdir()):
+        a[f.name] = hashed(f, f.read_bytes())
+    csp = CSP_BASE.replace("img-src 'self' data:", "img-src 'self' data:; media-src 'self'")
+    values = {"csp": csp, "page-url": SITE_URL + "telegram/"}
+
+    def fill(m):
+        key = m.group(1)
+        if key in values:
+            return values[key]
+        if key.startswith("abs:"):
+            return SITE_URL + a[key[4:]]
+        return "/" + a[key]
+
+    return re.sub(r"\{\{([^}]+)\}\}", fill, (SRC / "telegram" / "index.html").read_text(encoding="utf-8"))
+
+
 def minify_html(text):
     return subprocess.run([
         str(BIN / "html-minifier-terser"), "--collapse-whitespace",
@@ -405,6 +438,7 @@ def main():
     write("index.html", page("tr", a, data))
     write("en/index.html", page("en", a, data))
     write("404.html", not_found(a))
+    write("telegram/index.html", telegram(a))
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", minify=False)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
