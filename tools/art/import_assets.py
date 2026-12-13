@@ -7,8 +7,8 @@ source commit and blob SHA of every file.
 
     python3 tools/art/import_assets.py /path/to/design-assets [commit]
 
-Object sprites (projects/office-scene/objects/<id>.png, keyed by the stable IDs of the
-object catalog) are fitted into their catalog box, keeping the aspect ratio, and written to
+Object sprites (projects/office-scene/objects/<id>.png or <id>.vN.png, keyed by the stable IDs of
+the object catalog) are fitted into their slot from tools/art/sprites/slots.json, keeping the aspect ratio, and written to
 tools/art/sprites/objects/<id>.png; office_v2.py then hides the old scene pixels of every
 object that has one and anchors the sprite bottom-centre in its box.
 """
@@ -39,7 +39,6 @@ SPRITES = {
 
 
 OBJECTS_DIR = 'projects/office-scene/objects'
-OBJECTS_CATALOG = f'{OBJECTS_DIR}/objects.json'
 
 
 def git_bytes(repo, commit, path):
@@ -47,19 +46,29 @@ def git_bytes(repo, commit, path):
 
 
 def objects(repo, commit):
-    """Every <id>.png delivered next to the catalog, fitted into the catalog box at 5 px per scene px."""
+    """Every <id>.png (or its newest <id>.vN.png) delivered to the objects folder, fitted into its slot at 5 px per scene px."""
     names = subprocess.check_output(['git', '-C', str(repo), 'ls-tree', '--name-only', commit, f'{OBJECTS_DIR}/'],
                                     text=True).split()
-    catalog = {o['id']: o for o in json.loads(git_bytes(repo, commit, OBJECTS_CATALOG))['objects']}
+    slots = json.loads((OUT / 'slots.json').read_text())['slots']
+    latest = {}
+    for path in sorted(n for n in names if n.endswith('.png')):
+        stem = pathlib.PurePosixPath(path).stem
+        oid, _, ver = stem.partition('.v')
+        rank = int(ver) if ver.isdigit() else 1
+        if oid in latest and latest[oid][0] >= rank:
+            continue
+        latest[oid] = (rank, path)
     out = OUT / 'objects'
     out.mkdir(parents=True, exist_ok=True)
     meta = {}
-    for path in sorted(n for n in names if n.endswith('.png')):
-        oid = pathlib.PurePosixPath(path).stem
-        if oid not in catalog:
-            print(f'skip {path}: no such ID in the catalog')
+    for oid, (_, path) in sorted(latest.items()):
+        if oid not in slots:
+            print(f'skip {path}: no slot for this ID')
             continue
-        x0, y0, x1, y1 = catalog[oid]['box_scene']
+        slot = slots[oid]
+        if 'file' in slot:                                          # a specific delivered version is pinned
+            path = f'{OBJECTS_DIR}/{slot["file"]}'
+        x0, y0, x1, y1 = slot['box_scene']
         tmp = out / f'.{oid}.src.png'
         tmp.write_bytes(git_bytes(repo, commit, path))
         im = Image.open(tmp).convert('RGBA')
@@ -73,6 +82,8 @@ def objects(repo, commit):
         sp.save(out / f'{oid}.png')
         meta[oid] = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'crop': list(box),
                      'size': [w, h], 'box_scene': [x0, y0, x1, y1]}
+        if 'anchor' in slot:
+            meta[oid]['anchor'] = slot['anchor']
         print(f'object {oid}: {path} -> {w}x{h} in box {x0},{y0},{x1},{y1}')
     return meta
 

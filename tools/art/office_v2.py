@@ -164,8 +164,8 @@ box(104, 2, 130, 8, '#f4f2ee'); rect(107, 6, 127, 6, '#c9c4bc'); px([(126, 4)], 
 box(100, 24, 152, 26, '#d9a45c')                                                                         # pine shelf
 if 'creatine' not in NEW: box(104, 16, 112, 23, '#f4f2ee'); rect(105, 18, 111, 21, '#3f8a3a'); rect(105, 19, 111, 19, '#a8d070')   # creatine
 if 'creed' not in NEW: box(115, 18, 120, 23, '#dfe6ea'); box(116, 15, 119, 18, '#c9ccd2'); rect(116, 20, 119, 22, '#b0505a')    # Creed
-box(123, 12, 129, 23, '#8fa6c4'); rect(124, 10, 128, 11, '#c9ccd2'); [rect(x, 14, x, 22, '#7a90b0') for x in (124, 126, 128)]
-part(lambda d: d.ellipse((132, 19, 136, 23)), '#2a2a40'); part(lambda d: d.ellipse((136, 19, 140, 23)), '#2a2a40')   # sunglasses
+if 'shelf-bottle' not in NEW: box(123, 12, 129, 23, '#8fa6c4'); rect(124, 10, 128, 11, '#c9ccd2'); [rect(x, 14, x, 22, '#7a90b0') for x in (124, 126, 128)]
+if 'sunglasses' not in NEW: part(lambda d: d.ellipse((132, 19, 136, 23)), '#2a2a40'); part(lambda d: d.ellipse((136, 19, 140, 23)), '#2a2a40')   # sunglasses
 box(120, 46, 152, 111, '#d9a45c')                                                                         # pine wardrobe
 rect(136, 48, 136, 109, '#b8823e'); box(123, 50, 133, 106, '#dcaa64', shade=False); box(139, 50, 149, 106, '#dcaa64', shade=False)
 for (x, y) in ((126, 60), (144, 72), (128, 90), (146, 96)): px([(x, y), (x + 1, y)], '#9a6a30')
@@ -277,22 +277,23 @@ for y in range(96, AH, 20): rect(0, y, DOOR - 1, y, '#bfb9ae', tgt=EL)
 # Arabic floor-seating lounge along the parapet: yellow Bedouin mattresses, back cushions, bolsters, rug, brass tray, lantern
 lounge_snap = emisL.copy()
 YEL = '#ffd02e'
-part(lambda d: d.rectangle((4, 95, 74, 101)), '#b8342a', tgt=EL)                              # red Bedouin rug
-for x in range(6, 73, 6):
-    px([(x, 97), (x + 1, 98), (x + 2, 97), (x + 1, 96)], '#ffd02e', tgt=EL); px([(x + 3, 98)], '#2a6a7a', tgt=EL)
-for x in range(5, 74, 2): px([(x, 102)], '#f0d8a8', tgt=EL)                                    # fringe
-for (x0, x1) in ((0, 36), (38, 76)):                                                           # floor mattresses
-    part(lambda d, x0=x0, x1=x1: d.rectangle((x0, 87, x1, 94)), YEL, tgt=EL)
-    rect(x0 + 1, 91, x1 - 1, 91, '#c8342a', tgt=EL); rect(x0 + 1, 92, x1 - 1, 92, '#2a7a8a', tgt=EL)   # woven band
-    for x in range(x0 + 2, x1 - 1, 4): px([(x, 91), (x + 1, 92)], '#fff4c0', tgt=EL)
-for i, x0 in enumerate(range(1, 74, 12)):                                                      # back cushions against the parapet
-    c = (YEL, '#f0a020', YEL, '#e06a2a', YEL, '#f0a020', YEL)[i]
-    part(lambda d, x0=x0: d.rounded_rectangle((x0, 77, x0 + 11, 88), 3), c, tgt=EL)
-    for k in range(3): px([(x0 + 5 - k, 81 + k), (x0 + 5 + k, 81 + k), (x0 + 5 - k, 85 - k), (x0 + 5 + k, 85 - k)], '#c8342a', tgt=EL)   # diamond motif
-    px([(x0 + 5, 83)], '#2a7a8a', tgt=EL)
-for x0 in (0, 70):                                                                            # bolsters at the ends
-    part(lambda d, x0=x0: d.ellipse((x0, 84, x0 + 6, 92)), '#c8342a', tgt=EL)
-    px([(x0 + 3, 86), (x0 + 3, 88), (x0 + 3, 90)], YEL, tgt=EL)
+if 'lounge' not in NEW:
+    part(lambda d: d.rectangle((4, 95, 74, 101)), '#b8342a', tgt=EL)                              # red Bedouin rug
+    for x in range(6, 73, 6):
+        px([(x, 97), (x + 1, 98), (x + 2, 97), (x + 1, 96)], '#ffd02e', tgt=EL); px([(x + 3, 98)], '#2a6a7a', tgt=EL)
+    for x in range(5, 74, 2): px([(x, 102)], '#f0d8a8', tgt=EL)                                    # fringe
+    for (x0, x1) in ((0, 36), (38, 76)):                                                           # floor mattresses
+        part(lambda d, x0=x0, x1=x1: d.rectangle((x0, 87, x1, 94)), YEL, tgt=EL)
+        rect(x0 + 1, 91, x1 - 1, 91, '#c8342a', tgt=EL); rect(x0 + 1, 92, x1 - 1, 92, '#2a7a8a', tgt=EL)   # woven band
+        for x in range(x0 + 2, x1 - 1, 4): px([(x, 91), (x + 1, 92)], '#fff4c0', tgt=EL)
+    for i, x0 in enumerate(range(1, 74, 12)):                                                      # back cushions against the parapet
+        c = (YEL, '#f0a020', YEL, '#e06a2a', YEL, '#f0a020', YEL)[i]
+        part(lambda d, x0=x0: d.rounded_rectangle((x0, 77, x0 + 11, 88), 3), c, tgt=EL)
+        for k in range(3): px([(x0 + 5 - k, 81 + k), (x0 + 5 + k, 81 + k), (x0 + 5 - k, 85 - k), (x0 + 5 + k, 85 - k)], '#c8342a', tgt=EL)   # diamond motif
+        px([(x0 + 5, 83)], '#2a7a8a', tgt=EL)
+    for x0 in (0, 70):                                                                            # bolsters at the ends
+        part(lambda d, x0=x0: d.ellipse((x0, 84, x0 + 6, 92)), '#c8342a', tgt=EL)
+        px([(x0 + 3, 86), (x0 + 3, 88), (x0 + 3, 90)], YEL, tgt=EL)
 if 'tea' not in NEW:
     part(lambda d: d.ellipse((60, 96, 74, 101)), '#d8a040', tgt=EL)                               # low brass tray table between the chairs and the door
     part(lambda d: d.ellipse((62, 97, 72, 100)), '#f0c860', line=False, shade=False, tgt=EL)
@@ -326,12 +327,14 @@ part(lambda d: d.polygon([(DOOR - 4, 6), (DOOR - 16, 12), (DOOR - 16, 104), (DOO
 part(lambda d: d.polygon([(DOOR - 6, 14), (DOOR - 14, 18), (DOOR - 14, 52), (DOOR - 6, 50)]), '#dcaa64', shade=False, tgt=EL)
 part(lambda d: d.polygon([(DOOR - 6, 60), (DOOR - 14, 62), (DOOR - 14, 98), (DOOR - 6, 100)]), '#dcaa64', shade=False, tgt=EL)
 px([(DOOR - 13, 58), (DOOR - 13, 59)], '#c9a063', tgt=EL)
-for (x, y, r) in ((60, 4, 5), (70, 2, 6), (80, 5, 5), (89, 3, 6), (95, 8, 4), (52, 2, 4), (91, 14, 3), (94, 20, 3)):   # bougainvillea over the door
-    part(lambda d, a=(x - r, y - r // 2 - 1, x + r, y + r // 2 + 1): d.ellipse(a), '#2f6a34', line=False, tgt=EL)
-    for k in range(r): px([(x - r + 1 + 2 * k % (2 * r), y - 1 + (k % 3)), (x + (k * 3) % r - r // 2, y + (k % 2))], R.choice(['#ff3aa0', '#e8288a', '#ff6ac0']), tgt=EL)
+if 'bougainvillea' not in NEW:
+    for (x, y, r) in ((60, 4, 5), (70, 2, 6), (80, 5, 5), (89, 3, 6), (95, 8, 4), (52, 2, 4), (91, 14, 3), (94, 20, 3)):   # bougainvillea over the door
+        part(lambda d, a=(x - r, y - r // 2 - 1, x + r, y + r // 2 + 1): d.ellipse(a), '#2f6a34', line=False, tgt=EL)
+        for k in range(r): px([(x - r + 1 + 2 * k % (2 * r), y - 1 + (k % 3)), (x + (k * 3) % r - r // 2, y + (k % 2))], R.choice(['#ff3aa0', '#e8288a', '#ff6ac0']), tgt=EL)
 for (x, c) in ((8, '#3f9a4a'), (30, '#4aa05a'), (52, '#3f9a4a')):                                # potted herbs on the parapet
     box(x, 63, x + 5, 67, '#c86a3a', tgt=EL)
     part(lambda d, x=x, c=c: d.ellipse((x - 2, 57, x + 7, 64)), c, tgt=EL)
+terrace_done = emisL.copy()                                     # the lounge plus everything standing in front of it
 # golden-hour grade on everything in front of the view: warm, with long low-sun contrast
 SP, EP = sunset_snap.load(), emisL.load(); LS, LD = lounge_snap.load(), lounge_done.load()
 for y in range(AH):
@@ -370,30 +373,31 @@ for x0, h, tea in (() if 'glasses' in NEW else ((44, 18, False), (51, 12, True))
     for xx in range(x0 + 1, x0 + 5, 2): rect(xx, 147 - h, xx, 145, '#a9aeb8')
     if tea: rect(x0 + 1, 140, x0 + 4, 145, '#6a3418')
 if 'airpods' not in NEW: box(60, 141, 74, 149, '#f2a6b8'); box(64, 142, 70, 147, '#f8f8fa')                                     # pink towel + AirPods
-part(lambda d: d.polygon([(78, 124), (96, 124), (98, 140), (80, 140)]), '#2a2a30')                     # iPad on its keyboard
-box(78, 140, 99, 143, '#2a2a30')
-box(100, 126, 120, 140, '#1c1c22'); box(98, 140, 122, 143, '#2a2a30'); px([(109, 132), (110, 132)], '#c9ccd2')   # black MacBook
+if 'gleb-ipad' not in NEW:
+    part(lambda d: d.polygon([(78, 124), (96, 124), (98, 140), (80, 140)]), '#2a2a30')                 # iPad on its keyboard
+    box(78, 140, 99, 143, '#2a2a30')
+if 'macbook' not in NEW: box(100, 126, 120, 140, '#1c1c22'); box(98, 140, 122, 143, '#2a2a30'); px([(109, 132), (110, 132)], '#c9ccd2')   # black MacBook
 if 'errrkeeek' not in NEW: rect(113, 129, 118, 132, '#e30a17'); px([(114, 130), (116, 130), (115, 131)], '#fff3dc')                      # ERRRKEEEK! sticker
 if 'xr' not in NEW: part(lambda d: d.polygon([(38, 155), (52, 153), (56, 158), (40, 160)]), '#1a1a20')                    # XR glasses + cable
 eline([(56, 157), (66, 160), (76, 156)], '#1a1a20', front); P = front.load()
-box(62, 151, 67, 156, '#f4f4f6')                                                                       # charger
+if 'charger' not in NEW: box(62, 151, 67, 156, '#f4f4f6')                                                                       # charger
 if 'knife' not in NEW: part(lambda d: d.polygon([(70, 160), (78, 155), (84, 157), (76, 162)]), '#c8e832'); rect(79, 155, 84, 156, '#c9ccd2')   # Spyderco
 if 'ssd' not in NEW: box(88, 151, 97, 158, '#e30a17'); [px([(x, y)], '#a80a14') for x in (90, 93, 96) for y in (153, 156)]                  # Samsung SSD
-for i, c in enumerate(('#e0306a', '#ffd03a', '#2b6ed8', '#3f9a3a', '#c9ccd2')): rect(100 + i, 161 - i, 114 + i, 161 - i, c)   # glitter pens
+for i, c in enumerate(() if 'pens' in NEW else ('#e0306a', '#ffd03a', '#2b6ed8', '#3f9a3a', '#c9ccd2')): rect(100 + i, 161 - i, 114 + i, 161 - i, c)   # glitter pens
 if 'pin' not in NEW: part(lambda d: d.ellipse((116, 151, 124, 159)), '#1a1a20'); px([(118, 154), (120, 154), (119, 156), (121, 155)], '#e30a17')  # Girco pin
 # Gleb's green tactical backpack: hi-res sprite (props.tactical_backpack), composited after the bloom
 # Sude's desk (Istanbul)
 # Sude's iPad + Magic Keyboard: original ChatGPT sprite (ipad_rear), composited after the bloom
-part(lambda d: d.polygon([(204, 146), (208, 146), (207, 149), (208, 154), (204, 154), (205, 149)]), '#b8521c', shade=False)
-box(224, 141, 236, 150, '#f4f4f4'); rect(224, 141, 236, 143, '#e30a17'); rect(227, 146, 233, 146, '#9a9aa8')
-part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 158)]), '#f2c200')                     # Lamborghini
-rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
-part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
-box(266, 146, 273, 155, '#e9e2d6'); px([(274, 149), (274, 150)], '#1a1016')
+if 'sude-tea' not in NEW: part(lambda d: d.polygon([(204, 146), (208, 146), (207, 149), (208, 154), (204, 154), (205, 149)]), '#b8521c', shade=False)
+if 'badge' not in NEW: box(224, 141, 236, 150, '#f4f4f4'); rect(224, 141, 236, 143, '#e30a17'); rect(227, 146, 233, 146, '#9a9aa8')
+if 'lambo' not in NEW: part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 158)]), '#f2c200')                     # Lamborghini
+if 'lambo' not in NEW: rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
+if 'duck' not in NEW: part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
+if 'mug' not in NEW: box(266, 146, 273, 155, '#e9e2d6'); px([(274, 149), (274, 150)], '#1a1016')
 if 'ipad' not in NEW: part(lambda d: d.polygon([(240, 124), (254, 124), (256, 140), (242, 140)]), '#2a2a30')                        # iPad on a stand
 if 'ipad' not in NEW: box(244, 140, 256, 143, '#3a3a44'); rect(258, 128, 258, 141, '#f4f4f6'); px([(258, 127)], '#9a9aa8')           # stylus
-box(258, 130, 264, 142, '#1a1a20'); box(257, 142, 265, 144, '#3a3a44')                                        # phone on a stand
-box(146, 167, 174, 171, '#e30a17'); [px([(x, 169)], '#fff3dc') for x in range(149, 172, 3)]                     # Girco partner plaque
+if 'phone' not in NEW: box(258, 130, 264, 142, '#1a1a20'); box(257, 142, 265, 144, '#3a3a44')                                        # phone on a stand
+if 'partner' not in NEW: box(146, 167, 174, 171, '#e30a17'); [px([(x, 169)], '#fff3dc') for x in range(149, 172, 3)]                     # Girco partner plaque
 # flip clock on the cut
 CX0, CY0, CX1, CY1 = 126, 108, 192, 142
 box(CX0, CY0, CX1, CY1, '#2a2522'); rect(CX0 + 1, CY0 + 1, CX1 - 1, CY0 + 1, '#4a423c')
@@ -404,9 +408,10 @@ for i in range(4):
     rect(x + 1, CY0 + 14, x + 13, CY0 + 23, '#221d1b'); rect(x, CY0 + 14, x + 14, CY0 + 14, '#0d0a09')
     cards.append((x, CY0 + 4, x + 14, CY0 + 24))
 box(CX0 + 6, CY1, CX0 + 12, CY1 + 3, '#1a1416'); box(CX1 - 12, CY1, CX1 - 6, CY1 + 3, '#1a1416')
-eline([(282, 150), (282, 112), (276, 106)], '#2a2232', front); eline([(283, 150), (283, 112), (277, 106)], '#2a2232', front); P = front.load()
-box(276, 148, 288, 152, '#2a2232')
-part(lambda d: d.polygon([(264, 104), (276, 102), (278, 110), (266, 114)]), '#2a2232')
+if 'desklamp' not in NEW:
+    eline([(282, 150), (282, 112), (276, 106)], '#2a2232', front); eline([(283, 150), (283, 112), (277, 106)], '#2a2232', front); P = front.load()
+    box(276, 148, 288, 152, '#2a2232')
+    part(lambda d: d.polygon([(264, 104), (276, 102), (278, 110), (266, 114)]), '#2a2232')
 
 # ================= lighting (one light map per panel) =================
 BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
@@ -560,10 +565,11 @@ for dx, dy in ((0, -1), (0, 0), (0, 1), (-1, 0), (1, 0)): px([(307 + dx, 37 + dy
 # red member pins blinking in the city behind the glass
 for (x, y) in ((96, 58), (134, 56), (168, 60), (205, 55), (236, 59), (150, 63)):
     px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff9aa0', tgt=E)
-rect(265, 110, 274, 111, '#fff0c8', tgt=E2)
-for y in range(126, 139):                                                    # iPad screen: photo grid
-    for x in range(81, 96):
-        if (x - 81) % 4 != 3 and (y - 126) % 4 != 3: px([(x, y)], R.choice(['#e8a0b0', '#7a9ad8', '#f0d080', '#5a5a6a', '#a0d0a0', '#d08060']), tgt=E2)
+if 'desklamp' not in NEW: rect(265, 110, 274, 111, '#fff0c8', tgt=E2)   # old lamp bulb
+if 'gleb-ipad' not in NEW:
+    for y in range(126, 139):                                                    # iPad screen: photo grid
+        for x in range(81, 96):
+            if (x - 81) % 4 != 3 and (y - 126) % 4 != 3: px([(x, y)], R.choice(['#e8a0b0', '#7a9ad8', '#f0d080', '#5a5a6a', '#a0d0a0', '#d08060']), tgt=E2)
 rect(MID + 1, TF + 6, TX1 - 1, TF + 6, '#ff3a4a', tgt=E2)
 if 'ipad' not in NEW:
     for y in range(126, 139):                                                    # Sude's iPad: a sketch in progress
@@ -571,9 +577,10 @@ if 'ipad' not in NEW:
             px([(x, y)], '#f4eef6', tgt=E2)
     for (x, y) in ((245, 129), (246, 130), (247, 130), (248, 131), (249, 131), (250, 132), (246, 134), (247, 135), (248, 135), (249, 134), (251, 136)):
         px([(x, y)], R.choice(['#c0407a', '#7a44b0']), tgt=E2)
-for y in range(132, 141):                                                    # phone: Instagram gradient, 30K
-    for x in range(259, 264): px([(x, y)], ['#f8b04a', '#e8406a', '#b03ab0', '#6a44c8'][min(3, (y - 132) // 2)], tgt=E2)
-rect(260, 136, 262, 136, '#ffffff', tgt=E2)
+if 'phone' not in NEW:
+    for y in range(132, 141):                                                    # phone: Instagram gradient, 30K
+        for x in range(259, 264): px([(x, y)], ['#f8b04a', '#e8406a', '#b03ab0', '#6a44c8'][min(3, (y - 132) // 2)], tgt=E2)
+    rect(260, 136, 262, 136, '#ffffff', tgt=E2)
 
 # ================= the two panels, cut by a comic gutter =================
 left = baseL.copy(); left.alpha_composite(emisL)
@@ -606,7 +613,8 @@ for y in range(car.height):
     for x in range(car.width):
         r, g, b, a = cp[x, y]
         if a: cp[x, y] = (int(r * .78), int(g * .72), int(b * .86), a)
-big = big.convert('RGBA'); big.alpha_composite(car.resize((car.width * 2, car.height * 2), Image.NEAREST), (263 * S, 46 * S))
+big = big.convert('RGBA')
+if 'challenger' not in NEW: big.alpha_composite(car.resize((car.width * 2, car.height * 2), Image.NEAREST), (263 * S, 46 * S))
 def put(sprite, ax, ay, tint=(.78, .72, .86)):
     sp = sprite.copy(); q = sp.load()
     for yy in range(sp.height):
@@ -633,16 +641,22 @@ put_hi('study_books', 261.6, 82.4)
 put_hi('girco_notebook', 192.5, 160.5, tint=(.84, .8, .94))
 put_hi('challenger_card', 209.6, 156.5, tint=(.84, .8, .94))
 put_hi('ipad_rear', 194.0, 143.6, tint=(.86, .84, .96))      # Sude's iPad + Magic Keyboard, back to the viewer, on the desk
-big.alpha_composite(Image.new('RGBA', (int(4.6 * S), int(4.6 * S)), (255, 224, 102, 255)), (int(209.2 * S), int(130.2 * S)))   # 'Önce MVP' sticky note on its back
-big.alpha_composite(Image.new('RGBA', (int(3.2 * S), int(.6 * S)), (138, 122, 64, 255)), (int(209.9 * S), int(132.2 * S)))
-put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
-put(props.monster_ultra_white(), 126.6, 139.6, tint=(1.0, .9, .8))                # Gleb's Monster Zero Ultra (white)
-put(props.redbull_sugarfree(), 132.4, 143.6, tint=(1.0, .9, .8))                  # and a Red Bull Sugarfree in front of it
+if 'mvp' not in NEW: big.alpha_composite(Image.new('RGBA', (int(4.6 * S), int(4.6 * S)), (255, 224, 102, 255)), (int(209.2 * S), int(130.2 * S)))   # 'Önce MVP' sticky note on its back
+if 'mvp' not in NEW: big.alpha_composite(Image.new('RGBA', (int(3.2 * S), int(.6 * S)), (138, 122, 64, 255)), (int(209.9 * S), int(132.2 * S)))
+if 'bookstack' not in NEW: put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
+if 'monster' not in NEW: put(props.monster_ultra_white(), 126.6, 139.6, tint=(1.0, .9, .8))                # Gleb's Monster Zero Ultra (white)
+if 'redbull-sf' not in NEW: put(props.redbull_sugarfree(), 132.4, 143.6, tint=(1.0, .9, .8))                  # and a Red Bull Sugarfree in front of it
 # original object sprites by catalog ID, bottom-centre in their box, lit for their side of the cut
 BEHIND = {'creatine', 'creed', 'cap', 'trophy', 'monstera', 'tea', 'yacht', 'coldbrew', 'salep'}
 FRONT_A = front.split()[3].resize((AW * S, AH * S), Image.NEAREST)
+TERRACE = {'lounge'}                                            # behind the terrace table, chairs, door and the room's front
+_furn = ImageChops.difference(terrace_done.convert('RGB'), lounge_done.convert('RGB')).convert('L').point(lambda v: 255 if v else 0)
+FURN_A = ImageChops.lighter(_furn.resize((AW * S, AH * S), Image.NEAREST), FRONT_A)
+PLACED = {}
+FIRST = ['lounge', 'macbook', 'gleb-ipad', 'desklamp']          # big things first, the small ones lie on or in front of them
 def put_obj(oid):
     x0, y0, x1, y1 = OBJECTS[oid]['box_scene']
+    top = OBJECTS[oid].get('anchor') == 'top'
     sp = Image.open(HERE / 'sprites' / 'objects' / f'{oid}.png').convert('RGBA')
     tint = (1.0, .93, .86) if x1 <= 160 else (.86, .84, .96)
     q = sp.load()
@@ -650,12 +664,13 @@ def put_obj(oid):
         for xx in range(sp.width):
             r, g, b2, a = q[xx, yy]
             if a: q[xx, yy] = (int(r * tint[0]), int(g * tint[1]), int(b2 * tint[2]), a)
-    pos = (int((x0 + x1) / 2 * S - sp.width / 2), int(y1 * S) - sp.height)
-    if oid in BEHIND:                                           # in the room: chairs, characters and the desk stay in front
-        cover = FRONT_A.crop((pos[0], pos[1], pos[0] + sp.width, pos[1] + sp.height))
+    pos = (int((x0 + x1) / 2 * S - sp.width / 2), int(y0 * S) if top else int(y1 * S) - sp.height)
+    PLACED[oid] = [round(pos[0] / S), round(pos[1] / S), round((pos[0] + sp.width) / S), round((pos[1] + sp.height) / S)]
+    if oid in BEHIND or oid in TERRACE:                                           # in the room: chairs, characters and the desk stay in front
+        cover = (FRONT_A if oid in BEHIND else FURN_A).crop((pos[0], pos[1], pos[0] + sp.width, pos[1] + sp.height))
         sp.putalpha(ImageChops.subtract(sp.split()[3], cover))
     big.alpha_composite(sp, pos)
-for oid in sorted(NEW - {'heater'}): put_obj(oid)
+for oid in [o for o in FIRST if o in NEW] + sorted(NEW - {'heater'} - set(FIRST)): put_obj(oid)
 bag = Image.open(ROOT / 'tools/art/sprites/backpack_closed.png').convert('RGBA')   # original ChatGPT roll-top (design-assets 3e48624)
 bag = bag.rotate(-7, resample=Image.NEAREST, expand=True)                          # leaning a little to the right
 desk_snap = big.copy()
@@ -671,7 +686,7 @@ if '--site' in sys.argv:
     meta = dict(
         size=[AW, AH], cards=[list(c) for c in cards], clock=[CX0, CY0, CX1, CY1],
         chips=dict(gleb=[96, 92], sude=[224, 92]),
-        tags=dict(roadmap=[262, 44]),
+        tags=dict(roadmap=[262, 37]),
         captions=dict(gleb=[60, 8, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
         pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
@@ -687,6 +702,15 @@ if '--site' in sys.argv:
             dict(id='creed', r=[114, 14, 121, 24], tr='Creed Royal Water', en='Creed Royal Water'),
             dict(id='cap', r=[119, 33, 144, 49], tr='Hackathon kepi · imzalı', en='Hackathon cap · signed'),
             dict(id='trophy', r=[142, 35, 154, 47], tr='Hackathon kupası', en='Hackathon trophy'),
+            dict(id='macbook', r=[98, 126, 122, 143], tr='Gleb\'in MacBook\'u', en='Gleb\'s MacBook'),
+            dict(id='gleb-ipad', r=[78, 124, 99, 143], tr='Gleb\'in iPad\'i · fotoğraflar', en='Gleb\'s iPad · photos'),
+            dict(id='charger', r=[62, 151, 67, 156], tr='Şarj aleti', en='Charger'),
+            dict(id='pens', r=[102, 155, 116, 162], tr='Simli jel kalemler', en='Glitter gel pens'),
+            dict(id='sunglasses', r=[131, 18, 141, 24], tr='Güneş gözlüğü', en='Sunglasses'),
+            dict(id='shelf-bottle', r=[123, 10, 130, 24], tr='Su şişesi', en='Water bottle'),
+            dict(id='desklamp', r=[264, 102, 289, 153], tr='Masa lambası', en='Desk lamp'),
+            dict(id='sude-tea', r=[203, 145, 209, 155], tr='Sude\'nin çayı', en='Sude\'s tea'),
+            dict(id='mug', r=[265, 145, 275, 156], tr='Kupa', en='Mug'),
             dict(id='heater', r=[115, 171, 151, 199], tr='Dahab kışı: kuvars ısıtıcı', en='Dahab winter: quartz heater'),
             dict(id='thermos', r=[35, 123, 42, 147], tr='Girişimciler Co. termosu', en='Girişimciler Co. thermos'),
             dict(id='glasses', r=[43, 127, 57, 147], tr='Çay', en='Tea'),
@@ -720,6 +744,8 @@ if '--site' in sys.argv:
             dict(id='card', r=[210, 150, 218, 156], tr='Challenger kartı', en='Challenger card'),
         ],
     )
+    for egg in meta['eggs']:
+        if egg['id'] in PLACED: egg['r'] = PLACED[egg['id']]            # the hitbox follows the sprite as placed
     (site / 'office.json').write_text(json.dumps(meta, ensure_ascii=False), encoding='utf-8')
     print('site export:', (site / 'office.webp').stat().st_size, 'bytes'); sys.exit(0)
 OUT.mkdir(parents=True, exist_ok=True)

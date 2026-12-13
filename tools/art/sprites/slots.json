@@ -1,0 +1,408 @@
+{
+ "about": "Placement slot of every object ID in the 320x200 scene (from design-assets brief v2). anchor: bottom-centre unless \"top\". file: pin a delivered version.",
+ "slots": {
+  "airpods": {
+   "box_scene": [
+    59,
+    140,
+    75,
+    150
+   ]
+  },
+  "backpack": {
+   "box_scene": [
+    60,
+    166,
+    88,
+    199
+   ]
+  },
+  "badge": {
+   "box_scene": [
+    223,
+    140,
+    237,
+    151
+   ]
+  },
+  "books": {
+   "box_scene": [
+    262,
+    71,
+    272,
+    82
+   ]
+  },
+  "bookstack": {
+   "box_scene": [
+    160,
+    138,
+    192,
+    160
+   ]
+  },
+  "bougainvillea": {
+   "box_scene": [
+    48,
+    0,
+    98,
+    22
+   ],
+   "anchor": "top"
+  },
+  "cap": {
+   "box_scene": [
+    119,
+    33,
+    144,
+    49
+   ]
+  },
+  "card": {
+   "box_scene": [
+    210,
+    150,
+    218,
+    156
+   ]
+  },
+  "challenger": {
+   "box_scene": [
+    262,
+    44,
+    304,
+    59
+   ]
+  },
+  "charger": {
+   "box_scene": [
+    62,
+    151,
+    67,
+    156
+   ]
+  },
+  "coldbrew": {
+   "box_scene": [
+    269,
+    81,
+    275,
+    98
+   ]
+  },
+  "creatine": {
+   "box_scene": [
+    103,
+    15,
+    113,
+    24
+   ]
+  },
+  "creed": {
+   "box_scene": [
+    114,
+    14,
+    121,
+    24
+   ]
+  },
+  "desklamp": {
+   "box_scene": [
+    264,
+    102,
+    289,
+    153
+   ]
+  },
+  "duck": {
+   "box_scene": [
+    251,
+    143,
+    264,
+    157
+   ]
+  },
+  "errrkeeek": {
+   "box_scene": [
+    112,
+    128,
+    119,
+    133
+   ]
+  },
+  "girconote": {
+   "box_scene": [
+    192,
+    155,
+    203,
+    159
+   ]
+  },
+  "glasses": {
+   "box_scene": [
+    43,
+    127,
+    57,
+    147
+   ]
+  },
+  "gleb-ipad": {
+   "box_scene": [
+    78,
+    124,
+    99,
+    143
+   ]
+  },
+  "heater": {
+   "box_scene": [
+    115,
+    171,
+    151,
+    199
+   ]
+  },
+  "ipad": {
+   "box_scene": [
+    239,
+    123,
+    259,
+    144
+   ]
+  },
+  "ipad-sude": {
+   "box_scene": [
+    194,
+    127,
+    218,
+    144
+   ]
+  },
+  "jacket": {
+   "box_scene": [
+    294,
+    89,
+    317,
+    117
+   ]
+  },
+  "kilim": {
+   "box_scene": [
+    287,
+    113,
+    319,
+    119
+   ]
+  },
+  "knife": {
+   "box_scene": [
+    69,
+    154,
+    85,
+    163
+   ]
+  },
+  "lambo": {
+   "box_scene": [
+    221,
+    150,
+    249,
+    160
+   ]
+  },
+  "lounge": {
+   "box_scene": [
+    0,
+    76,
+    76,
+    102
+   ]
+  },
+  "macbook": {
+   "box_scene": [
+    98,
+    126,
+    122,
+    143
+   ]
+  },
+  "monster": {
+   "box_scene": [
+    126,
+    139,
+    132,
+    153
+   ]
+  },
+  "monstera": {
+   "box_scene": [
+    98,
+    66,
+    122,
+    112
+   ]
+  },
+  "mug": {
+   "box_scene": [
+    265,
+    145,
+    275,
+    156
+   ]
+  },
+  "mvp": {
+   "box_scene": [
+    209,
+    130,
+    214,
+    135
+   ]
+  },
+  "partner": {
+   "box_scene": [
+    145,
+    166,
+    175,
+    172
+   ]
+  },
+  "pens": {
+   "box_scene": [
+    102,
+    155,
+    116,
+    162
+   ]
+  },
+  "phone": {
+   "box_scene": [
+    256,
+    129,
+    266,
+    145
+   ]
+  },
+  "pin": {
+   "box_scene": [
+    115,
+    150,
+    125,
+    160
+   ],
+   "file": "pin.png",
+   "why": "pin.v2 mark reads as a third-party logo; wait for the real Girişimciler Co. logo"
+  },
+  "redbull": {
+   "box_scene": [
+    308,
+    70,
+    316,
+    82
+   ]
+  },
+  "redbull-sf": {
+   "box_scene": [
+    132,
+    143,
+    137,
+    155
+   ]
+  },
+  "salep": {
+   "box_scene": [
+    278,
+    88,
+    287,
+    98
+   ]
+  },
+  "shelf-bottle": {
+   "box_scene": [
+    123,
+    10,
+    130,
+    24
+   ]
+  },
+  "ssd": {
+   "box_scene": [
+    87,
+    150,
+    98,
+    159
+   ]
+  },
+  "sude-tea": {
+   "box_scene": [
+    203,
+    145,
+    209,
+    155
+   ]
+  },
+  "sunglasses": {
+   "box_scene": [
+    131,
+    18,
+    141,
+    24
+   ]
+  },
+  "tea": {
+   "box_scene": [
+    59,
+    91,
+    82,
+    106
+   ]
+  },
+  "terrace": {
+   "box_scene": [
+    0,
+    103,
+    64,
+    124
+   ]
+  },
+  "thermos": {
+   "box_scene": [
+    35,
+    123,
+    42,
+    147
+   ]
+  },
+  "torii": {
+   "box_scene": [
+    305,
+    50,
+    314,
+    58
+   ]
+  },
+  "trophy": {
+   "box_scene": [
+    142,
+    35,
+    154,
+    47
+   ]
+  },
+  "xr": {
+   "box_scene": [
+    37,
+    152,
+    57,
+    161
+   ]
+  },
+  "yacht": {
+   "box_scene": [
+    269,
+    61,
+    307,
+    85
+   ]
+  }
+ }
+}

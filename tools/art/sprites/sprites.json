@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "d08d02911af5fdbd1d22300dfa4aab619ab97166",
+ "source_commit": "35c3e2c3ee036f771a564f66ed8b288fbe99896a",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -160,6 +160,67 @@
     150
    ]
   },
+  "badge": {
+   "source": "projects/office-scene/objects/badge.png",
+   "blob_sha": "ab55a9a8f5e90168d65deaffd5552a177c96c304",
+   "crop": [
+    117,
+    102,
+    1252,
+    971
+   ],
+   "size": [
+    70,
+    54
+   ],
+   "box_scene": [
+    223,
+    140,
+    237,
+    151
+   ]
+  },
+  "bookstack": {
+   "source": "projects/office-scene/objects/bookstack.png",
+   "blob_sha": "159bb0eb32f98aacf9882ce1278bab5414b01f76",
+   "crop": [
+    108,
+    11,
+    1326,
+    1071
+   ],
+   "size": [
+    126,
+    110
+   ],
+   "box_scene": [
+    160,
+    138,
+    192,
+    160
+   ]
+  },
+  "bougainvillea": {
+   "source": "projects/office-scene/objects/bougainvillea.png",
+   "blob_sha": "02c2fa2597dd537cd1ee974e103d3674ab06be39",
+   "crop": [
+    7,
+    77,
+    1664,
+    761
+   ],
+   "size": [
+    250,
+    103
+   ],
+   "box_scene": [
+    48,
+    0,
+    98,
+    22
+   ],
+   "anchor": "top"
+  },
   "cap": {
    "source": "projects/office-scene/objects/cap.png",
    "blob_sha": "c9cbb5cf719ca6eb9367b51947403482875060c4",
@@ -178,6 +239,46 @@
     33,
     144,
     49
+   ]
+  },
+  "challenger": {
+   "source": "projects/office-scene/objects/challenger.png",
+   "blob_sha": "c0b4583848a2c55a19c8b175c49d579ad4eb9db9",
+   "crop": [
+    112,
+    14,
+    2051,
+    710
+   ],
+   "size": [
+    209,
+    75
+   ],
+   "box_scene": [
+    262,
+    44,
+    304,
+    59
+   ]
+  },
+  "charger": {
+   "source": "projects/office-scene/objects/charger.png",
+   "blob_sha": "150d5af5047a40f8f6e04dd2f16ed5b6ba252656",
+   "crop": [
+    306,
+    125,
+    941,
+    1169
+   ],
+   "size": [
+    15,
+    25
+   ],
+   "box_scene": [
+    62,
+    151,
+    67,
+    156
    ]
   },
   "coldbrew": {
@@ -240,6 +341,46 @@
     24
    ]
   },
+  "desklamp": {
+   "source": "projects/office-scene/objects/desklamp.png",
+   "blob_sha": "c2a14718af728224cb8196ca3ae1987e1afe05b2",
+   "crop": [
+    47,
+    175,
+    893,
+    1510
+   ],
+   "size": [
+    125,
+    197
+   ],
+   "box_scene": [
+    264,
+    102,
+    289,
+    153
+   ]
+  },
+  "duck": {
+   "source": "projects/office-scene/objects/duck.png",
+   "blob_sha": "45169dc6713d55a05547a67d2efb9ad43891a124",
+   "crop": [
+    257,
+    195,
+    1006,
+    1061
+   ],
+   "size": [
+    61,
+    70
+   ],
+   "box_scene": [
+    251,
+    143,
+    264,
+    157
+   ]
+  },
   "errrkeeek": {
    "source": "projects/office-scene/objects/errrkeeek.png",
    "blob_sha": "da5f0f3e18b5756532106866e2b67de217e01027",
@@ -278,6 +419,26 @@
     127,
     57,
     147
+   ]
+  },
+  "gleb-ipad": {
+   "source": "projects/office-scene/objects/gleb-ipad.png",
+   "blob_sha": "be4368de920f74585952f4b59844af174ac4bbf7",
+   "crop": [
+    139,
+    107,
+    1110,
+    1139
+   ],
+   "size": [
+    89,
+    95
+   ],
+   "box_scene": [
+    78,
+    124,
+    99,
+    143
    ]
   },
   "heater": {
@@ -321,23 +482,103 @@
    ]
   },
   "knife": {
-   "source": "projects/office-scene/objects/knife.png",
-   "blob_sha": "41ade2262ae5292960853a18f8115b78d67a70b9",
+   "source": "projects/office-scene/objects/knife.v2.png",
+   "blob_sha": "d3c05f3cf1706530d3cbcac3cfc7e51484775445",
    "crop": [
-    148,
-    237,
-    1521,
-    711
+    140,
+    216,
+    1531,
+    715
    ],
    "size": [
     80,
-    28
+    29
    ],
    "box_scene": [
     69,
     154,
     85,
     163
+   ]
+  },
+  "lambo": {
+   "source": "projects/office-scene/objects/lambo.png",
+   "blob_sha": "2c4a8bf33a1523b7e7e02e707e68ff28129e58ff",
+   "crop": [
+    100,
+    87,
+    2067,
+    676
+   ],
+   "size": [
+    140,
+    42
+   ],
+   "box_scene": [
+    221,
+    150,
+    249,
+    160
+   ]
+  },
+  "lounge": {
+   "source": "projects/office-scene/objects/lounge.png",
+   "blob_sha": "736e0c4536f79c6e6c8a356220b80327f3dbc855",
+   "crop": [
+    13,
+    256,
+    2161,
+    699
+   ],
+   "size": [
+    380,
+    78
+   ],
+   "box_scene": [
+    0,
+    76,
+    76,
+    102
+   ]
+  },
+  "macbook": {
+   "source": "projects/office-scene/objects/macbook.png",
+   "blob_sha": "5a557e796a1cd19a604d3b1f96b171a794eb141d",
+   "crop": [
+    115,
+    147,
+    1332,
+    939
+   ],
+   "size": [
+    120,
+    78
+   ],
+   "box_scene": [
+    98,
+    126,
+    122,
+    143
+   ]
+  },
+  "monster": {
+   "source": "projects/office-scene/objects/monster.png",
+   "blob_sha": "401996ca909fbea3fc8624a074c2e17135e13282",
+   "crop": [
+    216,
+    166,
+    726,
+    1531
+   ],
+   "size": [
+    26,
+    70
+   ],
+   "box_scene": [
+    126,
+    139,
+    132,
+    153
    ]
   },
   "monstera": {
@@ -360,6 +601,106 @@
     112
    ]
   },
+  "mug": {
+   "source": "projects/office-scene/objects/mug.png",
+   "blob_sha": "33a7d9a2d23016bbc353c97dc326d59297d30f3a",
+   "crop": [
+    205,
+    193,
+    1083,
+    1052
+   ],
+   "size": [
+    50,
+    49
+   ],
+   "box_scene": [
+    265,
+    145,
+    275,
+    156
+   ]
+  },
+  "mvp": {
+   "source": "projects/office-scene/objects/mvp.png",
+   "blob_sha": "eb7a67dce2ae03759f8c01143287b0a6a3fccd11",
+   "crop": [
+    196,
+    205,
+    1056,
+    1050
+   ],
+   "size": [
+    25,
+    25
+   ],
+   "box_scene": [
+    209,
+    130,
+    214,
+    135
+   ]
+  },
+  "partner": {
+   "source": "projects/office-scene/objects/partner.png",
+   "blob_sha": "4eab1a1344b840afb4df2e270ef94d6410de1c3d",
+   "crop": [
+    48,
+    183,
+    2118,
+    538
+   ],
+   "size": [
+    150,
+    26
+   ],
+   "box_scene": [
+    145,
+    166,
+    175,
+    172
+   ]
+  },
+  "pens": {
+   "source": "projects/office-scene/objects/pens.png",
+   "blob_sha": "e4fdec21c932ed021d4d74b2264831ad509b5c39",
+   "crop": [
+    131,
+    111,
+    1545,
+    839
+   ],
+   "size": [
+    68,
+    35
+   ],
+   "box_scene": [
+    102,
+    155,
+    116,
+    162
+   ]
+  },
+  "phone": {
+   "source": "projects/office-scene/objects/phone.png",
+   "blob_sha": "ca838bbc54e62e0e163aff188a29b5466a6bbd62",
+   "crop": [
+    134,
+    94,
+    802,
+    1593
+   ],
+   "size": [
+    36,
+    80
+   ],
+   "box_scene": [
+    256,
+    129,
+    266,
+    145
+   ]
+  },
   "pin": {
    "source": "projects/office-scene/objects/pin.png",
    "blob_sha": "9c81385b4b86ec72dca7ae381b8a0d7dc309a674",
@@ -378,6 +719,26 @@
     150,
     125,
     160
+   ]
+  },
+  "redbull-sf": {
+   "source": "projects/office-scene/objects/redbull-sf.png",
+   "blob_sha": "8a7b063a676205b77ab6fca70c09a44dd2500924",
+   "crop": [
+    246,
+    211,
+    691,
+    1414
+   ],
+   "size": [
+    22,
+    60
+   ],
+   "box_scene": [
+    132,
+    143,
+    137,
+    155
    ]
   },
   "salep": {
@@ -400,6 +761,26 @@
     98
    ]
   },
+  "shelf-bottle": {
+   "source": "projects/office-scene/objects/shelf-bottle.png",
+   "blob_sha": "c98b303de17a4781de7fcb24248c6c36e20785ec",
+   "crop": [
+    179,
+    120,
+    709,
+    1685
+   ],
+   "size": [
+    24,
+    70
+   ],
+   "box_scene": [
+    123,
+    10,
+    130,
+    24
+   ]
+  },
   "ssd": {
    "source": "projects/office-scene/objects/ssd.png",
    "blob_sha": "cddca57d2b9ef4b1412e17e2b23198cf2c0e8db9",
@@ -418,6 +799,46 @@
     150,
     98,
     159
+   ]
+  },
+  "sude-tea": {
+   "source": "projects/office-scene/objects/sude-tea.png",
+   "blob_sha": "19b0b6dc4919a61e797ec62666b2d6bc66bd9e7e",
+   "crop": [
+    44,
+    334,
+    880,
+    1283
+   ],
+   "size": [
+    30,
+    34
+   ],
+   "box_scene": [
+    203,
+    145,
+    209,
+    155
+   ]
+  },
+  "sunglasses": {
+   "source": "projects/office-scene/objects/sunglasses.png",
+   "blob_sha": "138fccc4b2102062add61d779dc9a5cf408a7e48",
+   "crop": [
+    364,
+    199,
+    1620,
+    597
+   ],
+   "size": [
+    50,
+    16
+   ],
+   "box_scene": [
+    131,
+    18,
+    141,
+    24
    ]
   },
   "tea": {
