@@ -162,7 +162,7 @@ def page(lang, a, data):
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}{a['og.png']}">
+<meta property="og:image" content="{SITE_URL}{a['og.jpg']}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
@@ -342,7 +342,9 @@ def images(urls):
     card = Image.new("RGB", (1200, 630), (10, 9, 8))
     w = 1008
     card.paste(art.resize((w, w * art.height // art.width), Image.LANCZOS), ((1200 - w) // 2, 0))
-    urls["og.png"] = png(card, "og.png")
+    buf = io.BytesIO()
+    card.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
+    urls["og.jpg"] = hashed(pathlib.Path("og.jpg"), buf.getvalue())
     return urls
 
 
