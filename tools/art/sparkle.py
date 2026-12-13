@@ -5,7 +5,13 @@ The big star rests small and twinkles, then flares like the stars in the referen
 reel: it grows from a point into a large concave star with a glow, turns as it
 spins (0° to 40° and back), and shrinks back to a point.
 
-    python3 tools/art/sparkle.py     # writes src/images/sparkle.png (FRAMES x 24 px)
+Two variants, one per sheet row, both 24 frames x 100 ms (2.4 s):
+  row 0 "flare"   - the flare described above;
+  row 1 "twinkle" - the first favicon: a 16 px star whose core glints while a
+                    small red spark hops between corners.
+The page picks a variant at random for every cycle (src/scripts/sparkle.js).
+
+    python3 tools/art/sparkle.py     # writes src/images/sparkle.png (FRAMES x 24 px, 2 rows)
 """
 import math
 import pathlib
@@ -70,13 +76,60 @@ def frame(i):
     return img
 
 
+# --- row 1: the classic twinkle (the first favicon), 4 poses held 6 frames each ---
+TWINKLE_STAR = [
+    '................',
+    '.......YY.......',
+    '.......YY.......',
+    '......YWWY......',
+    '......YWWY......',
+    '.....YYWWYY.....',
+    '..YYYYWWWWYYYY..',
+    'YYWWWWWWWWWWWWYY',
+    'YYWWWWWWWWWWWWYY',
+    '..YYYYWWWWYYYY..',
+    '.....YYWWYY.....',
+    '......YWWY......',
+    '......YWWY......',
+    '.......YY.......',
+    '.......YY.......',
+    '................',
+]
+TWINKLE_POSES = [
+    {'Y': (255, 196, 40), 'W': (255, 240, 170), 'spark': (13, 11)},
+    {'Y': (255, 214, 80), 'W': (255, 251, 230), 'spark': (13, 11), 'glint': True},
+    {'Y': (255, 196, 40), 'W': (255, 240, 170), 'spark': (2, 3)},
+    {'Y': (232, 168, 24), 'W': (255, 224, 138), 'spark': None},
+]
+SPARK_CROSS = ((0, -1), (-1, 0), (0, 0), (1, 0), (0, 1))
+
+
+def twinkle_frame(i):
+    pose = TWINKLE_POSES[(i // (FRAMES // len(TWINKLE_POSES))) % len(TWINKLE_POSES)]
+    img = Image.new('RGBA', (GRID, GRID), (0, 0, 0, 0))
+    px, off = img.load(), (GRID - 16) // 2
+    for y, row in enumerate(TWINKLE_STAR):
+        for x, cell in enumerate(row):
+            if cell in pose:
+                px[x + off, y + off] = pose[cell] + (255,)
+    if pose.get('glint'):
+        for x, y in ((7, 7), (8, 7), (7, 8), (8, 8)):
+            px[x + off, y + off] = (255, 255, 255, 255)
+    if pose['spark']:
+        sx, sy = pose['spark']
+        for dx, dy in SPARK_CROSS:
+            px[sx + dx + off, sy + dy + off] = (227, 10, 23, 255)
+    return img
+
+
 def sheet():
-    out = Image.new('RGBA', (GRID * FRAMES, GRID), (0, 0, 0, 0))
+    out = Image.new('RGBA', (GRID * FRAMES, GRID * 2), (0, 0, 0, 0))
     for i in range(FRAMES):
         out.alpha_composite(frame(i), (i * GRID, 0))
+        out.alpha_composite(twinkle_frame(i), (i * GRID, GRID))
     return out
 
 
 if __name__ == '__main__':
     sheet().save(OUT, optimize=True)
-    print(f'{OUT.relative_to(ROOT)}: {FRAMES} frames x {GRID}px, {FRAME_MS} ms each')
+    print(f'{OUT.relative_to(ROOT)}: 2 variants x {FRAMES} frames x {GRID}px, {FRAME_MS} ms each')
