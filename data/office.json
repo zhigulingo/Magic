@@ -25,7 +25,7 @@
   {"id": "e8", "at": "2026-12-09T21:00:00Z", "type": "task_added", "who": "gleb", "ref": "t3"},
   {"id": "e9", "at": "2026-12-09T21:05:00Z", "type": "task_added", "who": "agent", "ref": "t4"},
   {"id": "e10", "at": "2026-12-13T13:40:00Z", "type": "status", "who": "sude", "text": {"tr": "Bugün önemli bir sınavı var, ders çalışıyor", "en": "Big exam today, she is studying"}},
-  {"id": "e11", "at": "2026-12-13T13:41:00Z", "type": "funding", "who": "team", "text": {"tr": "Hackathon 4.lüğü için OpenAI'dan 2.500 $ kredi. Yeni ekonomide ilk yatırımımız!", "en": "$2,500 in OpenAI credits for 4th place at the hackathon. Our first investment in the new economy!"}}
+  {"id": "e11", "at": "2026-12-13T13:41:00Z", "type": "award", "who": "team", "text": {"tr": "Bilge ile hackathon'da 4. olduk! Ödül: OpenAI'dan 2.500 $ kredi", "en": "4th place at the hackathon with Bilge! Prize: $2,500 in OpenAI credits"}}
  ],
  "presence": {
   "gleb": {"zone": "table", "doing": {"tr": "Ofis sahnesini kuruyor", "en": "Building the office scene"}},

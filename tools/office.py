@@ -19,6 +19,7 @@ new event.
     python3 tools/office.py note "Not" "Note" --by agent
     python3 tools/office.py status "Sınavı var" "Exam today" --by sude
     python3 tools/office.py funding "2.500 $ kredi" "$2,500 in credits" --by team
+    python3 tools/office.py award "4. olduk" "4th place" --by team --url https://www.instagram.com/p/…
     python3 tools/office.py show
 """
 import argparse
@@ -46,17 +47,18 @@ STATUS_NAMES = {"tr": dict(todo="yapılacak", doing="sürüyor", done="bitti"),
 EVENT_TEXT = {
     "tr": dict(task_added="plana görev ekledi: {t}", task_moved="görevi taşıdı ({s}): {t}",
                doc_added="arşive belge ekledi: {t}", milestone_added="yol haritasına ekledi: {t}",
-               milestone_done="kilometre taşını tamamladı: {t}", funding="yatırım aldı: {t}",
+               milestone_done="kilometre taşını tamamladı: {t}", funding="yatırım aldı: {t}", award="· {t}",
                status="· {t}", note="{t}"),
     "en": dict(task_added="added a task to the plan: {t}", task_moved="moved a task ({s}): {t}",
                doc_added="added a doc to the archive: {t}", milestone_added="added to the roadmap: {t}",
-               milestone_done="completed a milestone: {t}", funding="raised funds: {t}",
+               milestone_done="completed a milestone: {t}", funding="raised funds: {t}", award="· {t}",
                status="· {t}", note="{t}"),
 }
 PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
 # feed colour per event: the same groups as the cards over the scene
 KIND = dict(task_added="plan", task_moved="plan", doc_added="archive", milestone_added="roadmap",
-            milestone_done="roadmap", funding="funding", status="status")
+            milestone_done="roadmap", funding="funding", award="funding", status="status")
+POST = {"tr": "gönderi →", "en": "post →"}
 FEED_HEAD = {"tr": ("OFİSTE ŞİMDİ", "Ofis henüz boş."), "en": ("IN THE OFFICE NOW", "The office is still empty.")}
 
 
@@ -169,7 +171,11 @@ def feed(lang, d):
     for ev in reversed(d["events"][-4:]):
         who, line = event_line(d, ev, lang)
         stamp = ev["at"][8:10] + "." + ev["at"][5:7] + " " + ev["at"][11:16]
-        items.append(f'<li data-kind="{KIND.get(ev["type"], "note")}"><b>{html.escape(who)}</b> {html.escape(line)} <time datetime="{ev["at"]}">{stamp}</time></li>')
+        link = ev.get("url", "")
+        more = (f' <a href="{html.escape(link)}" target="_blank" rel="noopener noreferrer">{POST[lang]}</a>'
+                if link.startswith("https://") else "")
+        items.append(f'<li data-kind="{KIND.get(ev["type"], "note")}"><b>{html.escape(who)}</b> {html.escape(line)}{more} '
+                     f'<time datetime="{ev["at"]}">{stamp}</time></li>')
     body = "".join(items) or f"<li>{empty}</li>"
     return (f'<section class="feed" aria-labelledby="feed-h"><h2 id="feed-h" class="feed-head"><span class="feed-dot" aria-hidden="true"></span>{head}</h2>'
             f'<ol class="feed-list" aria-live="polite" data-feed>{body}</ol></section>')
@@ -188,8 +194,9 @@ def cli():
     a = ms.add_parser("add"); a.add_argument("tr"); a.add_argument("en", nargs="?"); a.add_argument("--by", choices=WHO, required=True); a.add_argument("--date")
     m = ms.add_parser("done"); m.add_argument("id"); m.add_argument("--by", choices=WHO, required=True)
     p = sub.add_parser("presence"); p.add_argument("who", choices=("gleb", "sude")); p.add_argument("tr"); p.add_argument("en", nargs="?"); p.add_argument("--zone", default="table")
-    for kind in ("note", "status", "funding"):
+    for kind in ("note", "status", "funding", "award"):
         n = sub.add_parser(kind); n.add_argument("tr"); n.add_argument("en", nargs="?"); n.add_argument("--by", choices=WHO, required=True)
+        n.add_argument("--url", help="https link to the post about it")
     sub.add_parser("show")
     args = ap.parse_args()
 
@@ -220,8 +227,9 @@ def cli():
         event(d, "milestone_done", args.by, ms_["id"])
     elif args.cmd == "presence":
         d["presence"][args.who] = {"zone": args.zone, "doing": text(args.tr, args.en)}
-    elif args.cmd in ("note", "status", "funding"):
-        event(d, args.cmd, args.by, text=text(args.tr, args.en))
+    elif args.cmd in ("note", "status", "funding", "award"):
+        extra = {"url": args.url} if args.url else {}
+        event(d, args.cmd, args.by, text=text(args.tr, args.en), **extra)
     save(d)
     print("office updated:", d["updated"])
 

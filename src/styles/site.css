@@ -548,6 +548,13 @@ h1 em {
 .feed-list b {
   color: #fff4e6;
 }
+.feed-list a {
+  color: var(--red-hi);
+  text-decoration: none;
+}
+.feed-list a:hover {
+  text-decoration: underline;
+}
 .feed-list time {
   color: #8a8276;
   margin-left: 4px;

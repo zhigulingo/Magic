@@ -20,6 +20,7 @@ const ZONE = {
   milestone_added: 'roadmap',
   milestone_done: 'roadmap',
   funding: 'funding',
+  award: 'funding',
   status: 'status',
 };
 // Bottom-left corner of the event card, in scene pixels: over the glass, clear of the faces.
@@ -35,6 +36,7 @@ const ANCHOR = {
 const COPY = {
   tr: {
     who: { gleb: 'Gleb', sude: 'Sude', agent: 'Ajan', team: 'Ekip' },
+    post: 'gönderi →',
     status: { todo: 'yapılacak', doing: 'sürüyor', done: 'bitti' },
     line: {
       task_added: 'plana görev ekledi: ',
@@ -43,6 +45,7 @@ const COPY = {
       milestone_added: 'yol haritasına ekledi: ',
       milestone_done: 'kilometre taşını tamamladı: ',
       funding: 'yatırım aldı: ',
+      award: '· ',
       status: '· ',
       note: '',
     },
@@ -53,6 +56,7 @@ const COPY = {
       milestone_added: 'YOL HARİTASI · YENİ HEDEF',
       milestone_done: 'YOL HARİTASI · TAMAMLANDI',
       funding: 'FONLAMA · İLK YATIRIM',
+      award: 'ÖDÜL · HACKATHON',
       status: 'DURUM',
       note: 'NOT',
     },
@@ -81,6 +85,7 @@ const COPY = {
   },
   en: {
     who: { gleb: 'Gleb', sude: 'Sude', agent: 'Agent', team: 'Team' },
+    post: 'post →',
     status: { todo: 'to do', doing: 'in progress', done: 'done' },
     line: {
       task_added: 'added a task to the plan: ',
@@ -89,6 +94,7 @@ const COPY = {
       milestone_added: 'added to the roadmap: ',
       milestone_done: 'completed a milestone: ',
       funding: 'raised funds: ',
+      award: '· ',
       status: '· ',
       note: '',
     },
@@ -99,6 +105,7 @@ const COPY = {
       milestone_added: 'ROADMAP · NEW GOAL',
       milestone_done: 'ROADMAP · DONE',
       funding: 'FUNDRAISING · FIRST INVESTMENT',
+      award: 'PRIZE · HACKATHON',
       status: 'STATUS',
       note: 'NOTE',
     },
@@ -283,7 +290,16 @@ export function initOffice({ office, base }) {
         time.dateTime = ev.at;
         time.textContent = ago(ev.at);
         const verb = (t.line[ev.type] || '').replace('{s}', t.status[ev.to] || '');
-        li.append(who, ` ${verb}${titleOf(ev)} `, time);
+        li.append(who, ` ${verb}${titleOf(ev)} `);
+        if (typeof ev.url === 'string' && ev.url.startsWith('https://')) {
+          const a = document.createElement('a');
+          a.href = ev.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = t.post;
+          li.append(a, ' ');
+        }
+        li.append(time);
         return li;
       });
     list.replaceChildren(...items);
