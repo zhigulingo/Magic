@@ -11,7 +11,6 @@ minified, and every asset name carries a content hash, so caches never go stale.
 import base64
 import hashlib
 import html
-import io
 import json
 import pathlib
 import re
@@ -19,8 +18,7 @@ import shutil
 import subprocess
 import sys
 
-from fontTools.ttLib import TTFont
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -94,6 +92,7 @@ T = {
         live="1 Ocak 2027 geldi. Platform yayında.",
         foot="9 Aralık 2026'da hazırlandı. Şimdilik hiçbir şey satmıyor, hiçbir şey bağlamıyoruz.",
         skip="İçeriğe geç",
+        cover_alt="Gleb ve Sude masalarında; arkada Dahab'da gün batımı ve İstanbul silueti. Creator Team'in üzerinde altın bir yıldız parlıyor.",
         prefix="",
     ),
     "en": dict(
@@ -111,6 +110,7 @@ T = {
         live="1 January 2027 is here. The platform is live.",
         foot="Prepared on 9 December 2026. We are not selling anything yet, and not connecting anything yet.",
         skip="Skip to content",
+        cover_alt="Gleb and Sude at their desks against the Dahab sunset and Istanbul skyline. A golden star shines over Creator Team.",
         prefix="../",
     ),
 }
@@ -216,11 +216,20 @@ def page(lang, a, data):
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{SITE_URL}{a['og.jpg']}">
+<meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
+<meta property="og:image" content="{SITE_URL}{a['creator-team.png']}">
+<meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
+<meta property="og:image:alt" content="{esc(t['cover_alt'])}">
+<meta property="og:video" content="{SITE_URL}{a['creator-team.mp4']}">
+<meta property="og:video:secure_url" content="{SITE_URL}{a['creator-team.mp4']}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{SITE_URL}{a['creator-team.png']}">
+<meta name="twitter:image:alt" content="{esc(t['cover_alt'])}">
 <link rel="preload" href="{p}{a['pixelify-700.woff2']}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}{a['office.webp']}" as="image" type="image/webp">
 <link rel="stylesheet" href="{p}{a['site.css']}">
@@ -306,17 +315,6 @@ def not_found(a):
 
 
 # --- assets -------------------------------------------------------------------
-def woff2_to_ttf(path):
-    """PIL reads TrueType, not WOFF2: decompress in memory."""
-    font = TTFont(path)
-    font.flavor = None
-    buf = io.BytesIO()
-    font.save(buf)
-    buf.seek(0)
-    return buf
-
-
-
 def hashed(path, data):
     """Write `data` as assets/<stem>.<hash><suffix> and return the site-relative URL."""
     digest = base64.b32encode(hashlib.sha256(data).digest()).decode()[:8]   # same style as esbuild
@@ -358,12 +356,9 @@ def bundle():
 
 
 def images(urls):
-    """Scene image, favicon, touch icon and the social share card, all hashed."""
+    """Scene image, favicon, touch icon and the link-preview cover and clip, all hashed."""
     scene = SRC / "images" / "office.webp"
     urls["office.webp"] = hashed(scene, scene.read_bytes())
-    art = Image.open(scene).convert("RGB")
-    S = art.width // 320  # output pixels per scene pixel
-
     def png(img, name):
         tmp = ASSETS / name
         img.save(tmp, "PNG", optimize=True)
@@ -377,18 +372,10 @@ def images(urls):
     touch = Image.new("RGBA", (180, 180), (10, 9, 8, 255))
     touch.alpha_composite(rest.resize((168, 168), Image.NEAREST), (6, 6))
     urls["apple-touch-icon.png"] = png(touch.convert("RGB"), "apple-touch-icon.png")
-    # share card 1200x630: the whole split scene with the launch date on the flip clock
-    meta = json.loads((SRC / "images" / "office.json").read_text(encoding="utf-8"))
-    draw = ImageDraw.Draw(art)
-    digits = ImageFont.truetype(woff2_to_ttf(SRC / "fonts" / "pixelify-700.woff2"), 10 * S)
-    for (x0, y0, x1, y1), text in zip(meta["cards"], ("01", "01", "20", "27")):
-        draw.text(((x0 + x1) / 2 * S, (y0 + y1) / 2 * S), text, font=digits, fill=(255, 243, 220), anchor="mm")
-    card = Image.new("RGB", (1200, 630), (10, 9, 8))
-    w = 1008
-    card.paste(art.resize((w, w * art.height // art.width), Image.LANCZOS), ((1200 - w) // 2, 0))
-    buf = io.BytesIO()
-    card.save(buf, "JPEG", quality=86, optimize=True, progressive=True)
-    urls["og.jpg"] = hashed(pathlib.Path("og.jpg"), buf.getvalue())
+    # link preview: ChatGPT's Creator Team cover (1200x630) and its 6-second clip (design-assets
+    # creator-team-source.zip); /telegram/ shows and offers the same two files
+    for f in sorted((SRC / "images" / "share").iterdir()):
+        urls[f.name] = hashed(f, f.read_bytes())
     return urls
 
 
