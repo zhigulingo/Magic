@@ -374,15 +374,13 @@ for i, c in enumerate(('#e0306a', '#ffd03a', '#2b6ed8', '#3f9a3a', '#c9ccd2')): 
 part(lambda d: d.ellipse((116, 151, 124, 159)), '#1a1a20'); px([(118, 154), (120, 154), (119, 156), (121, 155)], '#e30a17')  # Girco pin
 # Gleb's green tactical backpack: hi-res sprite (props.tactical_backpack), composited after the bloom
 # Sude's desk (Istanbul)
-box(196, 126, 216, 140, '#a4a8b0'); box(194, 140, 218, 143, '#7a808a')
-px([(200, 129), (201, 129), (200, 130), (201, 130)], '#e30a17'); px([(210, 132), (211, 132), (211, 133)], '#ffd03a')
+# Sude's iPad + Magic Keyboard: original ChatGPT sprite (ipad_rear), composited after the bloom
 part(lambda d: d.polygon([(204, 146), (208, 146), (207, 149), (208, 154), (204, 154), (205, 149)]), '#b8521c', shade=False)
 box(224, 141, 236, 150, '#f4f4f4'); rect(224, 141, 236, 143, '#e30a17'); rect(227, 146, 233, 146, '#9a9aa8')
 part(lambda d: d.polygon([(222, 158), (226, 153), (236, 151), (244, 154), (248, 158)]), '#f2c200')                     # Lamborghini
 rect(227, 153, 234, 154, '#2a3a4a'); box(224, 156, 228, 159, '#151018'); box(241, 156, 245, 159, '#151018')
 part(lambda d: d.ellipse((252, 148, 260, 156)), '#ffd03a'); part(lambda d: d.ellipse((256, 144, 262, 150)), '#ffd03a'); px([(263, 147)], '#f08a20')
 box(266, 146, 273, 155, '#e9e2d6'); px([(274, 149), (274, 150)], '#1a1016')
-rect(204, 128, 208, 132, '#ffe066'); rect(205, 130, 207, 130, '#8a7a40')                                      # 'Önce MVP' sticky note
 part(lambda d: d.polygon([(240, 124), (254, 124), (256, 140), (242, 140)]), '#2a2a30')                        # iPad on a stand
 box(244, 140, 256, 143, '#3a3a44'); rect(258, 128, 258, 141, '#f4f4f6'); px([(258, 127)], '#9a9aa8')           # stylus
 box(258, 130, 264, 142, '#1a1a20'); box(257, 142, 265, 144, '#3a3a44')                                        # phone on a stand
@@ -554,7 +552,6 @@ for dx, dy in ((0, -1), (0, 0), (0, 1), (-1, 0), (1, 0)): px([(307 + dx, 37 + dy
 for (x, y) in ((96, 58), (134, 56), (168, 60), (205, 55), (236, 59), (150, 63)):
     px([(x, y)], '#ff2a3a', tgt=E); px([(x, y - 1)], '#ff9aa0', tgt=E)
 rect(265, 110, 274, 111, '#fff0c8', tgt=E2)
-rect(198, 126, 214, 126, '#cfe0ff', tgt=E2)
 for y in range(126, 139):                                                    # iPad screen: photo grid
     for x in range(81, 96):
         if (x - 81) % 4 != 3 and (y - 126) % 4 != 3: px([(x, y)], R.choice(['#e8a0b0', '#7a9ad8', '#f0d080', '#5a5a6a', '#a0d0a0', '#d08060']), tgt=E2)
@@ -625,6 +622,9 @@ put_hi('redbull_trophy', 308.2, 82.2)
 put_hi('study_books', 261.6, 82.4)
 put_hi('girco_notebook', 192.5, 160.5, tint=(.84, .8, .94))
 put_hi('challenger_card', 209.6, 156.5, tint=(.84, .8, .94))
+put_hi('ipad_rear', 194.0, 143.6, tint=(.86, .84, .96))      # Sude's iPad + Magic Keyboard, back to the viewer, on the desk
+big.alpha_composite(Image.new('RGBA', (int(4.6 * S), int(4.6 * S)), (255, 224, 102, 255)), (int(209.2 * S), int(130.2 * S)))   # 'Önce MVP' sticky note on its back
+big.alpha_composite(Image.new('RGBA', (int(3.2 * S), int(.6 * S)), (138, 122, 64, 255)), (int(209.9 * S), int(132.2 * S)))
 put(props.book_stack(), 160.4, 138.6, tint=(1.0, .93, 1.0))
 put(props.monster_ultra_white(), 126.6, 139.6, tint=(1.0, .9, .8))                # Gleb's Monster Zero Ultra (white)
 put(props.redbull_sugarfree(), 132.4, 143.6, tint=(1.0, .9, .8))                  # and a Red Bull Sugarfree in front of it
@@ -671,7 +671,8 @@ if '--site' in sys.argv:
             dict(id='lambo', r=[221, 150, 249, 160], tr='Lamborghini modeli', en='Lamborghini model'),
             dict(id='badge', r=[223, 140, 237, 151], tr='Hackathon yaka kartı', en='Hackathon badge'),
             dict(id='duck', r=[251, 143, 264, 157], tr='Hata ayıklama ördeği', en='Debugging duck'),
-            dict(id='mvp', r=[203, 127, 209, 133], tr='"Önce MVP, sonra gerisi."', en='"MVP first, the rest later."'),
+            dict(id='ipad-sude', r=[194, 127, 218, 144], tr='Sude\'nin iPad\'i · Magic Keyboard', en='Sude\'s iPad · Magic Keyboard'),
+            dict(id='mvp', r=[209, 130, 214, 135], tr='"Önce MVP, sonra gerisi."', en='"MVP first, the rest later."'),
             dict(id='ipad', r=[239, 123, 259, 144], tr='Sude\'nin iPad\'i · eskiz', en='Sude\'s iPad · a sketch'),
             dict(id='phone', r=[256, 129, 266, 145], tr='Instagram · 30K+ takipçi', en='Instagram · 30K+ followers'),
             dict(id='errrkeeek', r=[112, 128, 119, 133], tr='"ERRRKEEEK!"', en='"ERRRKEEEK!"'),

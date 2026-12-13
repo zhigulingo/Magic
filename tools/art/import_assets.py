@@ -29,6 +29,7 @@ SPRITES = {
     'challenger_card': ('projects/sude-interior/source/challenger_card.png', None, 8.5, 1.0),
     # native pixel art: copied 1:1 and scaled in the scene with nearest-neighbour (width None)
     'backpack_closed': ('projects/office-scene/backpack/backpack_closed.png', None, None, 1.0),
+    'ipad_rear': ('projects/office-scene/ipad/ipad_rear.png', None, 24, 1.0),               # Sude's iPad + Magic Keyboard, back to the viewer
 }
 
 

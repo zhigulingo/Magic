@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "3e48624a4f15de0cc2d7270d2e5e0caccd7960ec",
+ "source_commit": "8a6623df90cff31bbe9db79a6d95bbdf5e70104f",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -122,6 +122,21 @@
     70
    ],
    "native": true
+  },
+  "ipad_rear": {
+   "source": "projects/office-scene/ipad/ipad_rear.png",
+   "blob_sha": "7cb1a3024671a517d32be57ec8591cbe0bb6aeca",
+   "crop": [
+    136,
+    287,
+    1120,
+    973
+   ],
+   "size": [
+    120,
+    84
+   ],
+   "scene_width": 24
   }
  }
 }
