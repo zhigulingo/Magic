@@ -58,7 +58,7 @@ GISCUS = {
     "repo": "zhigulingo/Magic",
     "repo_id": "R_kgDOWNPK6w",
     "category": "Announcements",
-    "category_id": "",
+    "category_id": "DIC_kwDOWNPK684DNX05",
 }
 if GISCUS["category_id"]:
     CSP = CSP.replace("script-src 'self'", "script-src 'self' https://giscus.app") + "; frame-src https://giscus.app"
