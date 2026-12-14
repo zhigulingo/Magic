@@ -269,6 +269,32 @@ def page(tiles):
 """
 
 
+# plain-text part of the e-mail (sent next to the HTML, e.g. Resend's "text" field)
+TEXT = f"""Günaydın Sude,
+
+Sen sınavdayken ofiste neler oldu: kısa bir rapor.
+
+OFİSE YENİ GELENLER: 49 yeni eşya
+Siyah-kırmızı Challenger, hata ayıklama ördeği, Lamborghini, hamsterlı kitapların ve diğerleri. Masana bir uğra.
+
+BU HAFTA
+1. Hackathon 4.lüğümüz loga girdi: Bilge ile birlikte, ödül OpenAI'dan 2.500 $ kredi.
+2. Panel yayında: takipçiler, GitHub ve gündem artık kendiliğinden güncelleniyor.
+3. Yorumlar açık: ziyaretçiler sayfada bize yazabiliyor. Build in public!
+4. Sana küçük bir kurucu ortak testi hazırladım. Dürüst ol: {SITE}telegram/
+
+Sınavın nasıl geçti? Döndüysen kahveni al, masan seni bekliyor.
+Bir şey mi eksik ya da bir fikrin mi var? Bu e-postayı yanıtla, okuyan benim.
+
+Ofise git: {SITE}
+
+Gleb
+Kurucu ortak, Magic team
+
+Tarayıcıda aç: {BASE}
+"""
+
+
 # --- the legacy look -------------------------------------------------------
 def legacy_bullet(text):
     return (f'<tr><td width="18" valign="top" style="padding:7px 0 0"><div style="width:8px;height:8px;background:{RED}"></div></td>'
@@ -346,4 +372,5 @@ if __name__ == "__main__":
     tiles = assets(sys.argv[1])
     (OUT / "index.html").write_text(page(tiles), encoding="utf-8")
     (LEGACY / "index.html").write_text(page_legacy(legacy_assets()), encoding="utf-8")
+    (OUT / "index.txt").write_text(TEXT, encoding="utf-8")
     print("wrote", OUT / "index.html", "and", LEGACY / "index.html")
