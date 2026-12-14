@@ -2,6 +2,32 @@
  "about": "Dated snapshots per series; the page shows the latest value, the change over 7 days and a sparkline. Update with: python3 tools/dashboard.py metric <id> <value> [--approx].",
  "series": [
   {
+   "id": "gleb_instagram",
+   "account": "gleb_instagram",
+   "label": {
+    "tr": "Gleb · Instagram",
+    "en": "Gleb · Instagram"
+   },
+   "unit": {
+    "tr": "takipçi",
+    "en": "followers"
+   },
+   "points": []
+  },
+  {
+   "id": "gleb_linkedin",
+   "account": "gleb_linkedin",
+   "label": {
+    "tr": "Gleb · LinkedIn",
+    "en": "Gleb · LinkedIn"
+   },
+   "unit": {
+    "tr": "takipçi",
+    "en": "followers"
+   },
+   "points": []
+  },
+  {
    "id": "sude_instagram",
    "account": "sude_instagram",
    "label": {
