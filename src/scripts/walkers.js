@@ -9,7 +9,9 @@ const REST_MS = [1200, 3200];
 
 export function initWalkers() {
   const walkers = [...document.querySelectorAll('[data-walker]')];
-  if (!walkers.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!walkers.length) return;
+  const frame = walkers[0].closest('.scene-frame');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const rand = (a, b) => a + Math.random() * (b - a);
 
   const bots = walkers.map((el) => {
@@ -31,7 +33,12 @@ export function initWalkers() {
   const tick = (now) => {
     const dt = Math.min(now - last, 100);
     last = now;
+    if (reduced.matches || frame.classList.contains('crew-still')) return;
     for (const b of bots) {
+      if (b.el.matches(':focus-visible, :hover')) {
+        b.el.classList.add('rest');
+        continue;
+      }
       const resting = now < b.restUntil;
       b.el.classList.toggle('rest', resting);
       if (resting) continue;
@@ -49,13 +56,17 @@ export function initWalkers() {
       b.el.style.setProperty('--x', b.x.toFixed(2));
       b.el.classList.toggle('flip', b.dir < 0);
     }
-    if (!document.hidden) requestAnimationFrame(tick);
+    if (!document.hidden) request = requestAnimationFrame(tick);
   };
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden) {
-      last = performance.now();
-      requestAnimationFrame(tick);
-    }
-  });
-  requestAnimationFrame(tick);
+  let request;
+  function resume() {
+    cancelAnimationFrame(request);
+    if (document.hidden || reduced.matches || frame.classList.contains('crew-still')) return;
+    last = performance.now();
+    request = requestAnimationFrame(tick);
+  }
+  document.addEventListener('visibilitychange', resume);
+  reduced.addEventListener?.('change', resume);
+  new MutationObserver(resume).observe(frame, { attributes: true, attributeFilter: ['class'] });
+  resume();
 }

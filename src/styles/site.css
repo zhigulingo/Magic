@@ -1,3 +1,4 @@
+@import './agents.css';
 @font-face {
   font-family: 'Pixelify Sans';
   font-weight: 400;
@@ -348,7 +349,7 @@ h1 em {
 .scene-ov {
   z-index: 1;
 }
-/* agent robots walking about Gleb's side (walkers.js): 24x24 scene px, feet on --y */
+/* floating agents on Gleb's side (walkers.js): 24x24 scene px, baseline at --y */
 .walker {
   position: absolute;
   z-index: 1;
@@ -359,7 +360,7 @@ h1 em {
   transform: translateY(-100%);
   background: var(--sheet) 0 0 / 400% 100% no-repeat;
   image-rendering: pixelated;
-  animation: agent-work 0.6s steps(4) infinite;
+  animation: agent-work 1.4s steps(4) infinite;
   cursor: help;
 }
 .walker.flip {
@@ -808,7 +809,7 @@ a.soc:hover {
 .agent-sprite {
   background: var(--sheet) 0 0 / 400% 100% no-repeat;
   image-rendering: pixelated;
-  animation: agent-work 0.6s steps(4) infinite;
+  animation: agent-work 1.4s steps(4) infinite;
 }
 @keyframes agent-work {
   to {

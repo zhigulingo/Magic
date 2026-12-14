@@ -31,13 +31,13 @@ COPY = {
                posts="Gönderiler", published="Yayında", planned="Planlanan", news="Gündem",
                news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →",
                ship="Geliştirme", ship_src="GitHub · son değişiklikler", commits="commit · 7 günde",
-               repo="GitHub · Magic", agents="Ajan ekibi", agents_kick="KİM NE YAPIYOR", now="şu an"),
+               repo="GitHub · Magic", agents="Ajan ekibi", agents_kick="KİM NE YAPIYOR", now="Görev"),
     "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot",
                plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
                posts="Posts", published="Published", planned="Planned", news="On the radar",
                news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →",
                ship="Shipping", ship_src="GitHub · latest changes", commits="commits · 7 days",
-               repo="GitHub · Magic", agents="Agent team", agents_kick="WHO DOES WHAT", now="now"),
+               repo="GitHub · Magic", agents="Agent team", agents_kick="WHO DOES WHAT", now="Task"),
 }
 
 
@@ -222,7 +222,7 @@ def agents_html(lang, urls=None):
         sheet = urls.get(f"agent-{a['id']}.png")
         pic = (f'<span class="agent-sprite" style="--sheet:url(/{esc(sheet)})" aria-hidden="true"></span>' if sheet
                else f'<span class="agent-badge" aria-hidden="true">{esc(a["name"][0])}</span>')
-        cards.append(f'<li class="agent" style="--agent:{esc(a["color"])}">{pic}<div class="agent-text">'
+        cards.append(f'<li class="agent" data-agent-id="{esc(a["id"])}" style="--agent:{esc(a["color"])}">{pic}<div class="agent-text">'
                      f'<b class="agent-name">{esc(a["name"])}</b><span class="agent-where">{esc(a["where"][lang])}</span>'
                      f'<span class="agent-role">{esc(a["role"][lang])}</span>'
                      f'<span class="agent-now"><i aria-hidden="true"></i>{t["now"]}: {esc(a["doing"][lang])}</span></div></li>')

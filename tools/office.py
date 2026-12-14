@@ -126,16 +126,26 @@ def walkers(lang, walkways, urls):
     """The agent robots strolling about Gleb's side (src/scripts/walkers.js): one per agent in
     data/agents.json whose walk cycle exists, on the walkway it names."""
     agents = json.loads((ROOT / "data" / "agents.json").read_text(encoding="utf-8")).get("agents", [])
-    now = {"tr": "şu an", "en": "now"}[lang]
+    now = {"tr": "Görev", "en": "Task"}[lang]
     out = []
+    # Give each robot its own part of the walkway, even without animation.
+    lanes = {}
+    for a in agents:
+        if urls.get(f"agent-{a['id']}-walk.png"):
+            lanes.setdefault(a.get("walk"), []).append(a["id"])
     for a in agents:
         sheet, way = urls.get(f"agent-{a['id']}-walk.png"), walkways.get(a.get("walk", ""))
         if not sheet or not way:
             continue
-        x0, x1, y = way
+        left, right, y = way
+        group = lanes[a["walk"]]
+        idx = group.index(a["id"])
+        span = (right - left) / len(group)
+        x0, x1 = round(left + idx * span), round(left + (idx + 1) * span)
         label = html.escape(f"{a['name']} · {now}: {a['doing'][lang]}")
-        out.append(f'<span class="walker" data-walker data-x0="{x0}" data-x1="{x1}" title="{label}" '
-                   f'style="--x:{x0};--y:{y};--sheet:url(/{html.escape(sheet)})"></span>')
+        name, agent_id = html.escape(a["name"]), html.escape(a["id"])
+        out.append(f'<button type="button" class="walker" aria-label="{name}" data-walker="{agent_id}" data-x0="{x0}" data-x1="{x1}" title="{label}" '
+                   f'style="--x:{x0};--y:{y};--sheet:url(/{html.escape(sheet)})"></button>')
     return out
 
 
