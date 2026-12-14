@@ -763,7 +763,8 @@ a.soc:hover {
   display: block;
   width: 100%;
   height: 20px;
-  margin-top: 6px;
+  margin-top: auto;
+  padding-top: 6px;
   color: #5fae55;
   opacity: 0.85;
 }
