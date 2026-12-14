@@ -8,6 +8,7 @@
   ],
   "clock": [126, 108, 192, 142],
   "chips": { "gleb": [96, 92], "sude": [224, 92] },
+  "walkways": { "parapet": [2, 80, 68], "terrace": [2, 88, 124], "desk": [46, 110, 199] },
   "tags": { "roadmap": [262, 37] },
   "captions": { "gleb": [60, 8, "Africa/Cairo", "DAHAB"], "sude": [176, 6, "Europe/Istanbul", "İSTANBUL"] },
   "pins": [

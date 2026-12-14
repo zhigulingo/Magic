@@ -9,6 +9,7 @@ import { initOffice } from './office.js';
 import { initSparkle } from './sparkle.js';
 import { initPan } from './pan.js';
 import { initNews } from './news.js';
+import { initWalkers } from './walkers.js';
 
 const config = readConfig();
 
@@ -18,3 +19,4 @@ initOffice(config);
 initSparkle();
 initPan();
 initNews(config);
+initWalkers();

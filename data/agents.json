@@ -1,25 +1,95 @@
 {
- "about": "The agent team on the dashboard. 'doing' is what each agent is on right now; agents update it themselves through tools/ingest.py (kind 'agent'). Sprites: tools/art/sprites/agents/<id>.png from Graphic Magic (4-frame sheets).",
+ "about": "The agent team on the dashboard. 'doing' is what each agent is on right now; agents update it themselves through tools/ingest.py (kind 'agent'). Sprites from Graphic Magic: tools/art/sprites/agents/<id>.png (card loop) and <id>-walk.png (walk cycle in Gleb's room along the walkway named in 'walk').",
  "agents": [
-  {"id": "romeo", "name": "Romeo Robot", "color": "#5fae55",
-   "where": {"tr": "VPS · 7/24", "en": "VPS · 24/7"},
-   "role": {"tr": "Ağır ve uzun işler: arka uç, e-posta, gece görevleri", "en": "Heavy, long-running work: backends, e-mail, night jobs"},
-   "doing": {"tr": "Kendi yorum motorumuzu kuruyor (GirCo Founders, 1. aşama)", "en": "Building our own comment engine (GirCo Founders, stage 1)"}},
-  {"id": "codex", "name": "Codex · Magic", "color": "#3a7ad8",
-   "where": {"tr": "Gleb'in Mac'i", "en": "Gleb's Mac"},
-   "role": {"tr": "Magic ürünü: kod ve yerel operatör, en güçlü modelle", "en": "The Magic product: code and the local operator, on the frontier model"},
-   "doing": {"tr": "Magic: yerel video işleme testi", "en": "Magic: local video processing test"}},
-  {"id": "instinct", "name": "Instinct", "color": "#2aa3e0",
-   "where": {"tr": "Telegram · LinkedIn", "en": "Telegram · LinkedIn"},
-   "role": {"tr": "Sosyal medya ve iş ağı: metrikler, gönderiler, yorumlar", "en": "Social and business network: metrics, posts, comments"},
-   "doing": {"tr": "Kurucu metriklerini ve gönderilerini topluyor", "en": "Collecting the founders' metrics and posts"}},
-  {"id": "claude", "name": "Claude Code", "color": "#e0794a",
-   "where": {"tr": "iPad · bulut", "en": "iPad · cloud"},
-   "role": {"tr": "CEO paneli ve bu site: sahne, veriler, otomasyon", "en": "The CEO dashboard and this site: scene, data, automation"},
-   "doing": {"tr": "Ajan ekibini panele ekliyor", "en": "Adding the agent team to the dashboard"}},
-  {"id": "graphic", "name": "Graphic Magic", "color": "#d24c9c",
-   "where": {"tr": "ChatGPT", "en": "ChatGPT"},
-   "role": {"tr": "Tüm grafik: sprite'lar, karakterler, kapaklar", "en": "All graphics: sprites, characters, covers"},
-   "doing": {"tr": "Ajanların sprite'larını çiziyor", "en": "Drawing the agents' sprites"}}
+  {
+   "id": "romeo",
+   "name": "Romeo Robot",
+   "color": "#5fae55",
+   "where": {
+    "tr": "VPS · 7/24",
+    "en": "VPS · 24/7"
+   },
+   "role": {
+    "tr": "Ağır ve uzun işler: arka uç, e-posta, gece görevleri",
+    "en": "Heavy, long-running work: backends, e-mail, night jobs"
+   },
+   "doing": {
+    "tr": "Kendi yorum motorumuzu kuruyor (GirCo Founders, 1. aşama)",
+    "en": "Building our own comment engine (GirCo Founders, stage 1)"
+   },
+   "walk": "desk"
+  },
+  {
+   "id": "codex",
+   "name": "Codex · Magic",
+   "color": "#3a7ad8",
+   "where": {
+    "tr": "Gleb'in Mac'i",
+    "en": "Gleb's Mac"
+   },
+   "role": {
+    "tr": "Magic ürünü: kod ve yerel operatör, en güçlü modelle",
+    "en": "The Magic product: code and the local operator, on the frontier model"
+   },
+   "doing": {
+    "tr": "Magic: yerel video işleme testi",
+    "en": "Magic: local video processing test"
+   },
+   "walk": "desk"
+  },
+  {
+   "id": "instinct",
+   "name": "Instinct",
+   "color": "#2aa3e0",
+   "where": {
+    "tr": "Telegram · LinkedIn",
+    "en": "Telegram · LinkedIn"
+   },
+   "role": {
+    "tr": "Sosyal medya ve iş ağı: metrikler, gönderiler, yorumlar",
+    "en": "Social and business network: metrics, posts, comments"
+   },
+   "doing": {
+    "tr": "Kurucu metriklerini ve gönderilerini topluyor",
+    "en": "Collecting the founders' metrics and posts"
+   },
+   "walk": "parapet"
+  },
+  {
+   "id": "claude",
+   "name": "Claude Code",
+   "color": "#e0794a",
+   "where": {
+    "tr": "iPad · bulut",
+    "en": "iPad · cloud"
+   },
+   "role": {
+    "tr": "CEO paneli ve bu site: sahne, veriler, otomasyon",
+    "en": "The CEO dashboard and this site: scene, data, automation"
+   },
+   "doing": {
+    "tr": "Ajan ekibini panele ekliyor",
+    "en": "Adding the agent team to the dashboard"
+   },
+   "walk": "terrace"
+  },
+  {
+   "id": "graphic",
+   "name": "Graphic Magic",
+   "color": "#d24c9c",
+   "where": {
+    "tr": "ChatGPT",
+    "en": "ChatGPT"
+   },
+   "role": {
+    "tr": "Tüm grafik: sprite'lar, karakterler, kapaklar",
+    "en": "All graphics: sprites, characters, covers"
+   },
+   "doing": {
+    "tr": "Ajanların sprite'larını çiziyor",
+    "en": "Drawing the agents' sprites"
+   },
+   "walk": "terrace"
+  }
  ]
 }

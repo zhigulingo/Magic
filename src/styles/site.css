@@ -348,6 +348,26 @@ h1 em {
 .scene-ov {
   z-index: 1;
 }
+/* agent robots walking about Gleb's side (walkers.js): 24x24 scene px, feet on --y */
+.walker {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--x) / 320 * 100%);
+  top: calc(var(--y) / 200 * 100%);
+  width: calc(24 / 320 * 100%);
+  aspect-ratio: 1;
+  transform: translateY(-100%);
+  background: var(--sheet) 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: agent-work 0.6s steps(4) infinite;
+  cursor: help;
+}
+.walker.flip {
+  transform: translateY(-100%) scaleX(-1);
+}
+.walker.rest {
+  animation-play-state: paused;
+}
 .scene-chip,
 .scene-tag,
 .scene-bubble,

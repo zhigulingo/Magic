@@ -180,7 +180,7 @@ def page(lang, a, data):
     url = SITE_URL + ("en/" if lang == "en" else "")
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"])
+    scene = office.scene(lang, p + a["office.webp"], a)
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>

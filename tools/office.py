@@ -122,10 +122,28 @@ def event_line(d, ev, lang):
 
 
 # --- markup -----------------------------------------------------------------
+def walkers(lang, walkways, urls):
+    """The agent robots strolling about Gleb's side (src/scripts/walkers.js): one per agent in
+    data/agents.json whose walk cycle exists, on the walkway it names."""
+    agents = json.loads((ROOT / "data" / "agents.json").read_text(encoding="utf-8")).get("agents", [])
+    now = {"tr": "şu an", "en": "now"}[lang]
+    out = []
+    for a in agents:
+        sheet, way = urls.get(f"agent-{a['id']}-walk.png"), walkways.get(a.get("walk", ""))
+        if not sheet or not way:
+            continue
+        x0, x1, y = way
+        label = html.escape(f"{a['name']} · {now}: {a['doing'][lang]}")
+        out.append(f'<span class="walker" data-walker data-x0="{x0}" data-x1="{x1}" title="{label}" '
+                   f'style="--x:{x0};--y:{y};--sheet:url(/{html.escape(sheet)})"></span>')
+    return out
+
+
+
 SCENE_META = ROOT / "src" / "images" / "office.json"
 
 
-def scene(lang, img_url):
+def scene(lang, img_url, urls=None):
     """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
@@ -155,6 +173,7 @@ def scene(lang, img_url):
     for who, (x, y) in m["chips"].items():                      # invisible boxes used by tests
         o.append(f'<rect class="scene-figure scene-figure-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
     o.append("</svg>")
+    o += walkers(lang, m.get("walkways", {}), urls or {})
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')

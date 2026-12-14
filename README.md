@@ -97,6 +97,12 @@ Nothing on the panel is typed in by hand. It fills itself from:
   n8n, Zapier, a Shortcut) sends a `repository_dispatch` event `dashboard` with a metric, post, log event
   or presence; see the docstring for the payload. Malformed payloads are rejected whole.
 
+**Walking agents.** The robots in `data/agents.json` stroll about Gleb's side of the office
+(`src/scripts/walkers.js`), each on the walkway its `walk` names (`walkways` in `src/images/office.json`,
+in scene pixels: x from, x to, floor y). A robot appears once Graphic Magic delivers its walk cycle,
+`tools/art/sprites/agents/<id>-walk.png`: 4 frames of 24x24 at the scene's pixel pitch (96x24),
+side view facing right, transparent. Until then nothing is drawn.
+
 Scheduled jobs (`.github/workflows/`):
 
 - `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.
