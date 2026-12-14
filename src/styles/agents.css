@@ -69,7 +69,7 @@ button.walker:focus-visible,
   aspect-ratio: 1;
   background: var(--sheet) 0 0 / 400% 100% no-repeat;
   image-rendering: pixelated;
-  animation: agent-work 0.6s steps(4) infinite;
+  animation: agent-work 1.4s steps(4) infinite;
   pointer-events: none;
 }
 .crew-still .crew-art,
@@ -192,14 +192,15 @@ button.walker.rest {
   background-position: 0 0;
 }
 
-/* Contact shadow follows the wheels, including on the mirrored return. */
+/* Shadow under the floating shape, including on the mirrored return. */
 button.walker::before {
   content: '';
   position: absolute;
-  bottom: -1%;
+  bottom: 0;
   left: 22%;
   width: 59%;
-  height: 5%;
+  height: 4%;
+  opacity: 0.6;
   border-radius: 50%;
   background: #35132c60;
   pointer-events: none;

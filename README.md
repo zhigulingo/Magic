@@ -97,11 +97,7 @@ Nothing on the panel is typed in by hand. It fills itself from:
   n8n, Zapier, a Shortcut) sends a `repository_dispatch` event `dashboard` with a metric, post, log event
   or presence; see the docstring for the payload. Malformed payloads are rejected whole.
 
-**Walking agents.** The robots in `data/agents.json` stroll about Gleb's side of the office
-(`src/scripts/walkers.js`), each on the walkway its `walk` names (`walkways` in `src/images/office.json`,
-in scene pixels: x from, x to, floor y). A robot appears once Graphic Magic delivers its walk cycle,
-`tools/art/sprites/agents/<id>-walk.png`: 4 frames of 120x120 (480x120, the v4 sprite pitch; 24x24 scene units),
-side view facing right, transparent. Until then nothing is drawn.
+**Floating agents.** Use the approved geometric set 03. The paths in `src/images/office.json` and IDs in `data/agents.json` drive the scene. Keep both transparent sheets per ID under `tools/art/sprites/agents/`. The 480×120 `<id>-walk.png` is the hover loop at 24 scene units. The 256×64 `<id>.png` is the card loop. Each has four frames at 350 ms.
 
 Scheduled jobs (`.github/workflows/`):
 
