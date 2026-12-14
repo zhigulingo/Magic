@@ -1,0 +1,193 @@
+[data-bot='instinct'] {
+  --ink-bot: #61e4ff;
+}
+[data-bot='codex'] {
+  --ink-bot: #70aeff;
+}
+[data-bot='romeo'] {
+  --ink-bot: #afe06b;
+}
+[data-bot='claude'] {
+  --ink-bot: #ff9075;
+}
+[data-bot='graphic'] {
+  --ink-bot: #ff92c4;
+}
+.crew-badge,
+.crew-panel button {
+  appearance: none;
+  background: none;
+  border: none;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.crew-badge {
+  position: absolute;
+  z-index: 2;
+  transform: translateX(-50%);
+}
+.crew-pic:before {
+  content: '';
+  position: absolute;
+  background: #200e23a8;
+  bottom: -3%;
+  height: 9%;
+  left: 8%;
+  width: 84%;
+  border-radius: 50%;
+}
+.crew-badge {
+  left: 12%;
+  top: 36%;
+  font: 700 max(10px, 1.55cqw) / 1.1 var(--pixel);
+  letter-spacing: 0.05em;
+  color: #fff1c7;
+  background: #241527;
+  box-shadow:
+    0 0.23em #873d2b,
+    0 0 0 1px #261225;
+  padding: 0.39em 0.65em;
+  border: 1px solid #ffce72;
+}
+.crew-badge:hover,
+.crew-badge:focus-visible {
+  color: #241527;
+  background: #ffda85;
+}
+button.walker:focus-visible,
+.crew-panel button:focus-visible,
+.crew-badge:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.crew-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  background: var(--sheet) 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  animation: agent-work 0.6s steps(4) infinite;
+  pointer-events: none;
+}
+.crew-still .crew-art,
+.crew-still .walker,
+.crew-still .agent-sprite {
+  animation-play-state: paused;
+}
+.crew-line .crew-art {
+  animation: none;
+}
+.crew-panel {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: min(480px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+  background: #17141f;
+  color: #fff2de;
+  border: 2px solid #493851;
+  padding: 0;
+  font: 400 16px/1.5 var(--text);
+  box-shadow: 0 5px #08080c;
+}
+.crew-panel::backdrop {
+  background: rgba(9, 6, 15, 0.76);
+}
+.crew-panel header,
+.crew-panel footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 5%;
+  background: #221c2b;
+}
+.crew-panel h2,
+.crew-panel h3 {
+  font: 700 24px/1.1 var(--pixel);
+  margin: 0;
+  letter-spacing: 0;
+  text-align: left;
+  color: #fff1de;
+}
+.crew-panel .crew-close {
+  height: 44px;
+  width: 44px;
+  font-size: 28px;
+  background: #393045;
+}
+.crew-line {
+  display: flex;
+  padding: 6% 5%;
+  gap: 2%;
+}
+.crew-line button {
+  width: 18.4%;
+  padding: 2%;
+  background: #272133;
+  border: 2px solid transparent;
+  min-height: 44px;
+}
+.crew-line button[aria-pressed='true'],
+.crew-line button:hover {
+  border-color: var(--ink-bot);
+  box-shadow: 0 3px var(--ink-bot);
+}
+.crew-panel section {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 30% 1fr;
+  gap: 7%;
+  padding: 3% 6% 7%;
+  min-height: 200px;
+}
+.crew-pic {
+  position: relative;
+}
+.crew-panel small {
+  color: var(--ink-bot);
+  font-weight: 700;
+  font-size: 14px;
+}
+.crew-panel h3 {
+  margin: 4px 0 10px;
+  font-size: clamp(22px, 5vw, 28px);
+}
+.crew-panel p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+.crew-panel footer {
+  font-size: 14px;
+  color: #d1c3d9;
+}
+.crew-panel .crew-play {
+  min-height: 44px;
+  padding: 0 14px;
+  font: 700 15px var(--text);
+  color: #fff2d8;
+  background: #3a3042;
+}
+.crew-report {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ink-bot);
+}
+
+button.walker {
+  appearance: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+button.walker:is(:hover, :focus-visible) {
+  filter: drop-shadow(0 0 2px #fff);
+}
+button.walker.rest {
+  animation: none;
+  background-position: 0 0;
+}
