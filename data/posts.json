@@ -1,4 +1,27 @@
 {
  "about": "Posts by Gleb, Sude, Girişimciler and Magic: published ones and the plan. Add with: python3 tools/dashboard.py post <who> <platform> <title-tr> [title-en] --date YYYY-MM-DD [--url https://…] [--planned].",
- "posts": []
+ "posts": [
+  {
+   "who": "sude",
+   "platform": "linkedin",
+   "date": "2026-12-04",
+   "url": "https://www.linkedin.com/feed/update/urn:li:share:7534632058652925952/",
+   "status": "published",
+   "title": {
+    "tr": "GirCo hackathon'ında kamera arkası",
+    "en": "Behind the scenes at the GirCo hackathon"
+   }
+  },
+  {
+   "who": "gleb",
+   "platform": "linkedin",
+   "date": "2026-12-10",
+   "url": "https://lnkd.in/p/du5t3QWW",
+   "status": "published",
+   "title": {
+    "tr": "Fatih Aydın'ın hackathon gönderisine yorum: «Falımda exit var 😄»",
+    "en": "Comment on Fatih Aydın's hackathon post: “Falımda exit var 😄”"
+   }
+  }
+ ]
 }

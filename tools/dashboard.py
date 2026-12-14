@@ -64,11 +64,9 @@ def latest(account):
 
 
 def fmt(value, lang, approx=False):
-    """448 -> 448, 30000 -> 30K, 1250 -> 1.3K (1,3K in Turkish); a '+' marks a rounded figure."""
-    if value >= 10_000:
-        text = f"{round(value / 1000):d}K"
-    elif value >= 1_000:
-        text = f"{value / 1000:.1f}K".replace(".0K", "K")
+    """448 -> 448, 30600 -> 30.6K (30,6K in Turkish), 30000 -> 30K; a '+' marks a rounded figure."""
+    if value >= 1_000:
+        text = f"{value / 1000:.1f}".rstrip("0").rstrip(".") + "K"
         if lang == "tr":
             text = text.replace(".", ",")
     else:
