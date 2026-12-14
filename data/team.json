@@ -29,41 +29,31 @@
  },
  "accounts": [
   {
-   "id": "project_linkedin",
-   "platform": "linkedin",
-   "url": "",
-   "label": {
-    "tr": "PROJE LINKEDIN",
-    "en": "PROJECT LINKEDIN"
-   },
-   "who": "team"
-  },
-  {
-   "id": "project_instagram",
+   "id": "gleb_instagram",
    "platform": "instagram",
    "url": "https://www.instagram.com/zhigulingo.zgo.design/",
+   "who": "gleb",
    "label": {
-    "tr": "PROJE INSTAGRAM",
-    "en": "PROJECT INSTAGRAM"
+    "tr": "GLEB INSTAGRAM",
+    "en": "GLEB INSTAGRAM"
    },
-   "who": "team",
    "auto": {
-    "instagram_token": "IG_TOKEN_PROJECT"
+    "instagram_token": "IG_TOKEN_GLEB"
    },
    "metric_label": {
-    "tr": "Proje · Instagram",
-    "en": "Project · Instagram"
+    "tr": "Gleb · Instagram",
+    "en": "Gleb · Instagram"
    }
   },
   {
-   "id": "sude_linkedin",
+   "id": "gleb_linkedin",
    "platform": "linkedin",
-   "url": "https://www.linkedin.com/in/sudenazsarimese",
+   "url": "https://www.linkedin.com/in/zhigulingo",
+   "who": "gleb",
    "label": {
-    "tr": "SUDE LINKEDIN",
-    "en": "SUDE LINKEDIN"
-   },
-   "who": "sude"
+    "tr": "GLEB LINKEDIN",
+    "en": "GLEB LINKEDIN"
+   }
   },
   {
    "id": "sude_instagram",
@@ -77,6 +67,46 @@
    "auto": {
     "instagram_token": "IG_TOKEN_SUDE"
    }
+  },
+  {
+   "id": "sude_linkedin",
+   "platform": "linkedin",
+   "url": "https://www.linkedin.com/in/sudenazsarimese",
+   "label": {
+    "tr": "SUDE LINKEDIN",
+    "en": "SUDE LINKEDIN"
+   },
+   "who": "sude"
+  },
+  {
+   "id": "gleb_github",
+   "platform": "github",
+   "url": "https://github.com/zhigulingo",
+   "who": "gleb",
+   "label": {
+    "tr": "GLEB GITHUB",
+    "en": "GLEB GITHUB"
+   },
+   "auto": {
+    "github": [
+     "zhigulingo",
+     "gleb-zh"
+    ]
+   },
+   "metric_label": {
+    "tr": "Gleb · GitHub",
+    "en": "Gleb · GitHub"
+   }
+  },
+  {
+   "id": "project_linkedin",
+   "platform": "linkedin",
+   "url": "",
+   "label": {
+    "tr": "PROJE LINKEDIN",
+    "en": "PROJECT LINKEDIN"
+   },
+   "who": "team"
   }
  ],
  "news": {

@@ -8,6 +8,9 @@ token are skipped, so the script is safe to run anywhere.
 
     IG_TOKEN_SUDE=… python3 tools/social.py
 
+GitHub: accounts with "auto": {"github": ["login", ...]} get the sum of their public
+followers, read from the GitHub API (in Actions with the workflow's own token).
+
 LinkedIn offers no API for personal profile followers, and X charges for search, so those
 come in through the ingest hook (tools/ingest.py) from whatever agent watches them.
 """
@@ -22,6 +25,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import dashboard  # noqa: E402
 
 GRAPH = "https://graph.instagram.com/v21.0"
+GITHUB = "https://api.github.com"
 
 
 def get(path, token, **params):
@@ -65,19 +69,41 @@ def instagram(acc, token, metrics, posts):
     print(f"{acc['id']}: @{me.get('username')} {me['followers_count']} followers, {added} new posts")
 
 
+def github(acc, logins, metrics):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "build-in-public-dashboard"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    total, repos = 0, 0
+    for login in logins:
+        req = urllib.request.Request(f"{GITHUB}/users/{urllib.parse.quote(login)}", headers=headers)
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                user = json.load(r)
+        except (urllib.error.URLError, OSError) as e:
+            raise RuntimeError(f"GitHub {login}: {e}") from None
+        total += int(user.get("followers", 0))
+        repos += int(user.get("public_repos", 0))
+    s = series_for(metrics, acc)
+    today = dashboard.today()
+    s["points"] = [p for p in s["points"] if p["date"] != today] + [{"date": today, "value": total}]
+    print(f"{acc['id']}: {'+'.join(logins)} {total} followers, {repos} public repos")
+
+
 def main():
     team = dashboard.load("team")
     metrics, posts = dashboard.load("metrics"), dashboard.load("posts")
     ran = False
     for acc in team.get("accounts", []):
-        env = acc.get("auto", {}).get("instagram_token")
-        token = os.environ.get(env or "", "")
-        if not token:
-            continue
-        try:
-            instagram(acc, token, metrics, posts)
-            ran = True
-        except RuntimeError as e:                       # one broken token must not stop the others
+        auto = acc.get("auto", {})
+        token = os.environ.get(auto.get("instagram_token") or "", "")
+        try:                                            # one broken account must not stop the others
+            if token:
+                instagram(acc, token, metrics, posts)
+                ran = True
+            if auto.get("github") and os.environ.get("GITHUB_ACTIONS"):
+                github(acc, auto["github"], metrics)
+                ran = True
+        except RuntimeError as e:
             print(f"{acc['id']}: skipped, {e}")
     if ran:
         dashboard.save("metrics", metrics)

@@ -43,7 +43,8 @@ jobs:
       - name: Collect from social accounts
         env:
           IG_TOKEN_SUDE: ${{ secrets.IG_TOKEN_SUDE }}
-          IG_TOKEN_PROJECT: ${{ secrets.IG_TOKEN_PROJECT }}
+          IG_TOKEN_GLEB: ${{ secrets.IG_TOKEN_GLEB }}
+          GITHUB_TOKEN: ${{ github.token }} # public GitHub profiles (followers)
         run: python3 tools/social.py
       - name: Rebuild the site
         run: python3 tools/build.py

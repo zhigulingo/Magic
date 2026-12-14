@@ -136,7 +136,8 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-ICONS = {"linkedin": ICON_IN, "instagram": ICON_IG}
+ICON_GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h14v14H1z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 5 3 8l3 3M10 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2"/></svg>'
+ICONS = {"linkedin": ICON_IN, "instagram": ICON_IG, "github": ICON_GH}
 
 
 def social(lang, t):
