@@ -73,7 +73,8 @@ The public comments section on the Turkish and English launch pages is the site'
 It calls `https://comments.zgo.design/comments?page=office` from the browser with the site's origin
 and credentialed fetches. GitHub sign-in is a top-level navigation to the GirCo OAuth endpoint;
 OAuth client credentials stay on the server and are never embedded in this repository. The widget
-renders comment text as text (not HTML), uses first-party CSS, and does not load third-party avatars.
+renders comment text as text (not HTML), uses first-party CSS and a red-and-star GirCo avatar mark,
+and does not load third-party profile avatars.
 The main-page Content Security Policy allows only the GirCo API as an additional `connect-src` host.
 
 ## Build-in-public panel
