@@ -4,7 +4,7 @@
   {
    "id": "romeo",
    "name": "Romeo Robot",
-   "color": "#5fae55",
+   "color": "#d6b777",
    "where": {
     "tr": "VPS · 7/24",
     "en": "VPS · 24/7"
@@ -22,7 +22,7 @@
   {
    "id": "codex",
    "name": "Codex · Magic",
-   "color": "#3a7ad8",
+   "color": "#a2b5cc",
    "where": {
     "tr": "Gleb'in Mac'i",
     "en": "Gleb's Mac"
@@ -40,7 +40,7 @@
   {
    "id": "instinct",
    "name": "Instinct",
-   "color": "#2aa3e0",
+   "color": "#96bfac",
    "where": {
     "tr": "Telegram · LinkedIn",
     "en": "Telegram · LinkedIn"
@@ -58,7 +58,7 @@
   {
    "id": "claude",
    "name": "Claude Code",
-   "color": "#e0794a",
+   "color": "#efa15e",
    "where": {
     "tr": "iPad · bulut",
     "en": "iPad · cloud"
@@ -76,7 +76,7 @@
   {
    "id": "graphic",
    "name": "Graphic Magic",
-   "color": "#d24c9c",
+   "color": "#dd9290",
    "where": {
     "tr": "ChatGPT",
     "en": "ChatGPT"

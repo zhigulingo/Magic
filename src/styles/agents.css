@@ -1,17 +1,17 @@
 [data-bot='instinct'] {
-  --ink-bot: #61e4ff;
+  --ink-bot: #96bfac;
 }
 [data-bot='codex'] {
-  --ink-bot: #70aeff;
+  --ink-bot: #a2b5cc;
 }
 [data-bot='romeo'] {
-  --ink-bot: #afe06b;
+  --ink-bot: #d6b777;
 }
 [data-bot='claude'] {
-  --ink-bot: #ff9075;
+  --ink-bot: #efa15e;
 }
 [data-bot='graphic'] {
-  --ink-bot: #ff92c4;
+  --ink-bot: #dd9290;
 }
 .crew-badge,
 .crew-panel button {
@@ -190,4 +190,17 @@ button.walker:is(:hover, :focus-visible) {
 button.walker.rest {
   animation: none;
   background-position: 0 0;
+}
+
+/* Contact shadow follows the wheels, including on the mirrored return. */
+button.walker::before {
+  content: '';
+  position: absolute;
+  bottom: -1%;
+  left: 22%;
+  width: 59%;
+  height: 5%;
+  border-radius: 50%;
+  background: #35132c60;
+  pointer-events: none;
 }
