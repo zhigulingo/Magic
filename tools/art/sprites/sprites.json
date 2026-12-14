@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "a49ead5139627103c0b0e26db7044fe1414ef814",
+ "source_commit": "704c7a7",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -197,6 +197,16 @@
     "blob_sha": "2a6e334d49205ea4cf3a86411ee448e9386e237b",
     "sha256": "6dd05740de9f50cb5ff5a8d7e67b20777050e553288b0c53cefc62052af83414"
    }
+  },
+  "sude-exam": {
+   "source": "projects/office-scene/characters/sude-exam.png",
+   "blob_sha": "660f6e6143fff12b5445cbe43526cd79e67be435",
+   "sha256": "df93a5c6960fd017ffa0e4a95d1f1028ce76a017a33c9800144656d8bec30372",
+   "size": [
+    44,
+    64
+   ],
+   "render": true
   }
  },
  "objects": {
@@ -902,17 +912,17 @@
    }
   },
   "pin": {
-   "source": "projects/office-scene/objects/pin.png",
-   "blob_sha": "9c81385b4b86ec72dca7ae381b8a0d7dc309a674",
+   "source": "projects/office-scene/objects/pin.v3.png",
+   "blob_sha": "90d5fcccb5b22149d6607902693d9a3bd6bde10e",
    "crop": [
-    158,
-    163,
-    1079,
-    1092
+    85,
+    105,
+    1560,
+    865
    ],
    "size": [
     50,
-    50
+    26
    ],
    "box_scene": [
     115,
@@ -921,9 +931,14 @@
     160
    ],
    "render": {
-    "source": "projects/office-scene/office_v4/sprites/pin.png",
-    "blob_sha": "b1bd3503c97e4bdff74afa789463bca885df620e",
-    "sha256": "799018c34989eec8a87a5f56de87cf520ecd8d1fa2f2e678f38f5fcdd7ad08b1"
+    "source": "projects/office-scene/exam_review/pin.png",
+    "blob_sha": "731b6db97533db19fb771c3245aea7f36c295b75",
+    "sha256": "d6462114cb2015f733a4f8767df48a444c675f49a6c82b7eeeec21a75cfecfa2",
+    "size": [
+     50,
+     50
+    ],
+    "render": true
    }
   },
   "redbull-sf": {

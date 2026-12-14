@@ -97,6 +97,29 @@ PACK_NAMES = {'jacket': 'mustard_pouf', 'kilim': 'kilim_rug', 'torii': 'tokyo_to
               'backpack': 'backpack_closed', 'ipad-sude': 'ipad_rear'}
 
 
+# Pixel renders ChatGPT made for one exact spot, copied byte for byte (they must have exactly this size):
+# the pin at its 50x50 touch area, and Sude's exam-day outfit at the chibi's native 44x64.
+RENDERS = [('projects/office-scene/exam_review/pin.png', 'objects/pin.png', (50, 50)),
+           ('projects/office-scene/characters/sude-exam.png', 'sude-exam.png', (44, 64))]
+
+
+def renders(repo, commit, meta):
+    import hashlib, io
+    for path, target, size in RENDERS:
+        data = git_bytes(repo, commit, path)
+        with Image.open(io.BytesIO(data)) as im:
+            if im.size != size or im.mode != 'RGBA':
+                raise SystemExit(f'{path}: expected {size} RGBA, got {im.size} {im.mode}')
+        (OUT / target).write_bytes(data)
+        record = {'source': path, 'blob_sha': blob_sha(repo, commit, path), 'sha256': hashlib.sha256(data).hexdigest(),
+                  'size': list(size), 'render': True}
+        if target == 'objects/pin.png':
+            meta['objects']['pin']['render'] = record
+        else:
+            meta['sprites'][pathlib.Path(target).stem] = record
+        print(f'render {target}: {path}')
+
+
 def packs(repo, commit, meta):
     for pack in PACKS:
         try:
@@ -162,6 +185,7 @@ def main():
         print(f'{sid}: {path} -> {w}x{h}')
     meta['objects'] = objects(repo, commit)
     packs(repo, commit, meta)
+    renders(repo, commit, meta)
     (OUT / 'sprites.json').write_text(json.dumps(meta, indent=1, ensure_ascii=False) + '\n')
 
 

@@ -358,7 +358,9 @@ front = Image.new('RGBA', (AW, AH), (0, 0, 0, 0)); P = front.load()
 part(lambda d: d.rounded_rectangle((80, 102, 112, 142), 3), '#d9a45c')        # Gleb: pine slatted folding chair
 for y in range(106, 140, 5): rect(83, y, 109, y + 1, '#b8823e')
 part(lambda d: d.rounded_rectangle((209, 104, 239, 142), 6), '#26222e')       # Sude: mesh chair
-front.alpha_composite(chibi.gleb(), (74, 92)); front.alpha_composite(chibi.sude(), (202, 92)); P = front.load()
+SUDE_EXAM = True   # exam day: Sude in Graphic Magic's cap-and-Boğaziçi-jacket render; False for her everyday look
+sude = Image.open(HERE / 'sprites/sude-exam.png').convert('RGBA') if SUDE_EXAM else chibi.sude()
+front.alpha_composite(chibi.gleb(), (74, 92)); front.alpha_composite(sude, (202, 92)); P = front.load()
 TX0, TX1, TT, TF, MID = 34, 286, 140, 166, 160
 box(TX0, TT, MID, TF, '#eadfc8')                                # Dahab half: pale white oak, Apple Store style
 for y in (147, 154, 161): rect(TX0 + 2, y, MID - 1, y, '#ddcfb2')
