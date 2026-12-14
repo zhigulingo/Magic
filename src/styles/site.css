@@ -1086,11 +1086,13 @@ a.soc:hover {
   flex: 0 0 34px;
   display: grid;
   place-items: center;
-  border: 1px solid #8a6a39;
   border-radius: 50%;
-  background: #211b16;
-  color: var(--gold);
-  font: 700 11px/1 var(--pixel);
+  background: var(--red);
+}
+.girco-avatar-star {
+  width: 18px;
+  height: 18px;
+  fill: var(--ink);
 }
 .girco-identity {
   min-width: 0;
