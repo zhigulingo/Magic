@@ -12,6 +12,7 @@ import { initNews } from './news.js';
 import { initWalkers } from './walkers.js';
 
 import { initAgents } from './agents.js';
+import { initComments } from './comments.js';
 const config = readConfig();
 
 initCountdown(config);
@@ -22,3 +23,4 @@ initPan();
 initNews(config);
 initWalkers();
 initAgents();
+initComments();
