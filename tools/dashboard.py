@@ -232,16 +232,25 @@ def agents_html(lang, urls=None):
             f'<ul class="agents-list">{"".join(cards)}</ul></div>')
 
 
+def numbers(lang, office):
+    """Every metric in one row, right under the office: followers, GitHub, plan, roadmap."""
+    t = COPY[lang]
+    tiles = metrics_html(lang, office)
+    if not tiles:
+        return ""
+    return (f'<section class="dash dash-top" aria-labelledby="dash-h"><p class="kick">{t["kick"]}</p>'
+            f'<h2 id="dash-h">{t["title"]}</h2>{tiles}</section>')
+
+
 def section(lang, office, urls=None):
-    """The whole panel; empty parts are left out."""
+    """The rest of the panel, under the comments: agents, posts, shipping, news; empty parts are left out."""
     t = COPY[lang]
     cols = posts_html(lang) + shipping_html(lang) + news_html(lang)
-    body = (metrics_html(lang, office) + agents_html(lang, urls)
-            + (f'<div class="dash-cols">{cols}</div>' if cols else ""))
+    body = agents_html(lang, urls) + (f'<div class="dash-cols">{cols}</div>' if cols else "")
     if not body:
         return ""
-    return (f'<section class="dash" aria-labelledby="dash-h"><p class="kick">{t["kick"]}</p>'
-            f'<h2 id="dash-h">{t["title"]}</h2>{body}</section>')
+    return f'<section class="dash" aria-label="{t["kick"]}">{body}</section>'
+
 
 
 # --- news -------------------------------------------------------------------

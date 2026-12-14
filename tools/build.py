@@ -132,15 +132,12 @@ ICONS = {"linkedin": ICON_IN, "instagram": ICON_IG, "github": ICON_GH}
 
 
 def social(lang, t):
-    """The team's accounts (data/team.json) with their latest follower count (data/metrics.json)."""
+    """The team's accounts (data/team.json); their numbers are in the panel row (dashboard.numbers)."""
     out = []
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
-        n = dashboard.latest(acc["id"])
-        count = (f'<em class="soc-n">{esc(dashboard.fmt(n["value"], lang, n.get("approx")))}'
-                 f'<small>{esc(n["unit"].get(lang, t["followers"]))}</small></em>') if n else ""
         if href:
-            out.append(f'<li><a class="soc" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span>{count}</a></li>')
+            out.append(f'<li><a class="soc" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span></a></li>')
         else:
             out.append(f'<li><span class="soc is-soon" aria-disabled="true">{icon}<span>{label}</span><em>{t["soon"]}</em></span></li>')
     return "".join(out)
@@ -232,8 +229,9 @@ def page(lang, a, data):
     <ul class="socials">{social(lang, t)}</ul>
   </div>
 </main>
-{dashboard.section(lang, data, a)}
+{dashboard.numbers(lang, data)}
 {talk(lang, t)}
+{dashboard.section(lang, data, a)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">
   <div class="chat-box">
