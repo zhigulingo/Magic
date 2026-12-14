@@ -1,9 +1,60 @@
 {
  "about": "Dated snapshots per series; the page shows the latest value, the change over 7 days and a sparkline. Update with: python3 tools/dashboard.py metric <id> <value> [--approx].",
  "series": [
-  {"id": "sude_instagram", "account": "sude_instagram", "label": {"tr": "Sude · Instagram", "en": "Sude · Instagram"}, "unit": {"tr": "takipçi", "en": "followers"},
-   "points": [{"date": "2026-12-13", "value": 30000, "approx": true}]},
-  {"id": "sude_linkedin", "account": "sude_linkedin", "label": {"tr": "Sude · LinkedIn", "en": "Sude · LinkedIn"}, "unit": {"tr": "takipçi", "en": "followers"},
-   "points": [{"date": "2026-12-13", "value": 448}]}
+  {
+   "id": "sude_instagram",
+   "account": "sude_instagram",
+   "label": {
+    "tr": "Sude · Instagram",
+    "en": "Sude · Instagram"
+   },
+   "unit": {
+    "tr": "takipçi",
+    "en": "followers"
+   },
+   "points": [
+    {
+     "date": "2026-12-13",
+     "value": 30000,
+     "approx": true
+    }
+   ]
+  },
+  {
+   "id": "sude_linkedin",
+   "account": "sude_linkedin",
+   "label": {
+    "tr": "Sude · LinkedIn",
+    "en": "Sude · LinkedIn"
+   },
+   "unit": {
+    "tr": "takipçi",
+    "en": "followers"
+   },
+   "points": [
+    {
+     "date": "2026-12-13",
+     "value": 448
+    }
+   ]
+  },
+  {
+   "id": "gleb_github",
+   "account": "gleb_github",
+   "label": {
+    "tr": "Gleb · GitHub",
+    "en": "Gleb · GitHub"
+   },
+   "unit": {
+    "tr": "takipçi",
+    "en": "followers"
+   },
+   "points": [
+    {
+     "date": "2026-12-14",
+     "value": 0
+    }
+   ]
+  }
  ]
 }
