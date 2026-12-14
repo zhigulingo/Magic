@@ -199,8 +199,21 @@ export function initOffice({ office, base }) {
 
   /* event cards, one at a time */
   const card = root.querySelector('.scene-card');
+  const frame = root.querySelector('.scene-frame');
   const queue = [];
   let busy = false;
+  let anchorX = 0;
+  // On phones the room pans inside the scene: keep the card inside the visible window
+  // (its widest is 44% of the room, see .scene-card max-width), however far it is panned.
+  const placeCard = () => {
+    const unit = frame ? frame.offsetWidth / 320 : 0; // CSS px per scene px
+    if (!unit) return;
+    const left = root.scrollLeft / unit;
+    const right = (root.scrollLeft + root.clientWidth) / unit;
+    const x = Math.max(left + 3, Math.min(anchorX, right - 0.44 * 320 - 3));
+    card.style.setProperty('--x', x.toFixed(1));
+  };
+  root.addEventListener('scroll', () => card && !card.hidden && placeCard(), { passive: true });
   const nextCard = () => {
     const ev = queue.shift();
     if (!ev || !card) {
@@ -210,7 +223,8 @@ export function initOffice({ office, base }) {
     busy = true;
     const zone = ZONE[ev.type] || 'note';
     const [x, y] = ANCHOR[zone];
-    card.style.setProperty('--x', x);
+    anchorX = x;
+    placeCard();
     card.style.setProperty('--y', y);
     card.dataset.zone = zone;
     card.querySelector('[data-card-head]').textContent = t.head[ev.type] || t.head.note;
