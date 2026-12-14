@@ -691,6 +691,7 @@ if '--site' in sys.argv:
         # floor lines on Gleb's side where the agent robots walk: [x from, x to, ground y]
         walkways=dict(parapet=[2, 80, 68], terrace=[2, 88, 124], desk=[46, 110, 199]),
         tags=dict(roadmap=[262, 37]),
+        **({'signup': PLACED['sign']} if 'sign' in PLACED else {}),   # the content-creator sandwich board
         captions=dict(gleb=[60, 8, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
         pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
         stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],

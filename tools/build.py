@@ -52,6 +52,11 @@ CSP = "; ".join([
     "upgrade-insecure-requests",
 ])
 
+# "Are you a content creator???": the sandwich board in the office opens an e-mail signup form that
+# posts to Romeo's endpoint on the comments server (double opt-in there; the site stores nothing).
+# Both the board and the form appear only once the endpoint answers ("live") and Graphic Magic's
+# board sprite is in the scene (tools/art/sprites/objects/sign.png).
+SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": False}
 CSP_BASE = CSP                                       # /telegram/ does not call the comments API
 # Comments: the GirCo API, plus commenters' public GitHub profiles (api.github.com) and avatars.
 CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design https://api.github.com")
@@ -155,6 +160,48 @@ def talk(lang, t):
             f'<noscript>JavaScript is required to load comments.</noscript></div></div></section>')
 
 
+SIGNUP_T = {
+    "tr": dict(title="İçerik üreticisi misin?", lead="Magic'in ilk haberlerini sana e-postayla gönderelim.",
+               email="E-posta", ph="sen@ornek.com", send="Haber ver", close="Kapat",
+               consent="Magic'in ilk haberleri için bana e-posta gönderilmesini kabul ediyorum. İstediğim zaman tek tıkla çıkabilirim.",
+               note="E-postan yalnızca bu haberler için kullanılır, kimseyle paylaşılmaz.",
+               sending="Gönderiliyor…", done="Teşekkürler! Onaylaman için sana bir e-posta gönderdik.",
+               badEmail="Geçerli bir e-posta yaz.", needConsent="Devam etmek için onay kutusunu işaretle.",
+               tooFast="Çok hızlı denedin, biraz bekle.", failed="Şu an gönderilemedi. Biraz sonra tekrar dene."),
+    "en": dict(title="Are you a content creator?", lead="We'll email you Magic's first news.",
+               email="Email", ph="you@example.com", send="Keep me posted", close="Close",
+               consent="I agree to receive emails with Magic's first news. I can unsubscribe at any time with one click.",
+               note="Your email is used only for this news and is never shared.",
+               sending="Sending…", done="Thanks! We sent you an email to confirm.",
+               badEmail="Enter a valid email.", needConsent="Tick the consent box to continue.",
+               tooFast="Too fast, wait a moment.", failed="Couldn't send right now. Please try again in a bit."),
+}
+
+
+def signup(lang):
+    """The signup dialog behind the office sandwich board (see SIGNUP)."""
+    if not SIGNUP["live"]:
+        return ""
+    t = SIGNUP_T[lang]
+    attr = {"sending": "sending", "done": "done", "badEmail": "bad-email", "needConsent": "need-consent",
+            "tooFast": "too-fast", "failed": "failed"}           # read in signup.js as form.dataset.<key>
+    msgs = " ".join(f'data-{v}="{esc(t[k])}"' for k, v in attr.items())
+    return f"""<dialog class="signup" aria-labelledby="signup-title">
+  <form class="signup-box" novalidate data-api="{esc(SIGNUP['api'])}" {msgs}>
+    <button type="button" class="signup-x" data-signup-close aria-label="{esc(t['close'])}">×</button>
+    <h2 id="signup-title" class="signup-title">{esc(t['title'])}</h2>
+    <p class="signup-lead">{esc(t['lead'])}</p>
+    <label class="signup-label" for="signup-email">{esc(t['email'])}</label>
+    <input class="signup-input" id="signup-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="{esc(t['ph'])}">
+    <label class="signup-consent"><input type="checkbox" name="consent" required> <span>{esc(t['consent'])}</span></label>
+    <input class="signup-hp" name="company" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="signup-send" type="submit">{esc(t['send'])}</button>
+    <p class="signup-status" role="status" aria-live="polite" data-signup-status></p>
+    <p class="signup-note">{esc(t['note'])}</p>
+  </form>
+</dialog>"""
+
+
 def page(lang, a, data):
     """One language version of the page. `a` maps logical asset names to hashed URLs."""
     t = T[lang]
@@ -162,7 +209,7 @@ def page(lang, a, data):
     url = SITE_URL + ("en/" if lang == "en" else "")
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"], a)
+    scene = office.scene(lang, p + a["office.webp"], a, signup=SIGNUP["live"])
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -254,6 +301,7 @@ def page(lang, a, data):
     </div>
   </div>
 </dialog>
+{signup(lang)}
 <script type="application/json" id="app-config">{cfg}</script>
 </body>
 </html>

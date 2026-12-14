@@ -13,6 +13,7 @@ import { initWalkers } from './walkers.js';
 
 import { initAgents } from './agents.js';
 import { initComments } from './comments.js';
+import { initSignup } from './signup.js';
 const config = readConfig();
 
 initCountdown(config);
@@ -24,3 +25,4 @@ initNews(config);
 initWalkers();
 initAgents();
 initComments();
+initSignup();

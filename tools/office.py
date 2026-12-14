@@ -121,6 +121,10 @@ def event_line(d, ev, lang):
     return who, tpl.format(t=item_title(d, ev, lang), s=STATUS_NAMES[lang].get(ev.get("to", ""), ""))
 
 
+SIGN = {"tr": "İçerik üreticisi misin? İlk haberler için e-postanı bırak",
+        "en": "Are you a content creator? Leave your email for the first news"}
+
+
 # --- markup -----------------------------------------------------------------
 def walkers(lang, walkways, urls):
     """The agent robots strolling about Gleb's side (src/scripts/walkers.js): one per agent in
@@ -153,7 +157,7 @@ def walkers(lang, walkways, urls):
 SCENE_META = ROOT / "src" / "images" / "office.json"
 
 
-def scene(lang, img_url, urls=None):
+def scene(lang, img_url, urls=None, signup=False):
     """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
@@ -184,6 +188,10 @@ def scene(lang, img_url, urls=None):
         o.append(f'<rect class="scene-figure scene-figure-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
     o.append("</svg>")
     o += walkers(lang, m.get("walkways", {}), urls or {})
+    if signup and m.get("signup"):                              # the sandwich board in Sude's corner (signup form)
+        x0, y0, x1, y1 = m["signup"]
+        o.append(f'<button type="button" class="sign-hit" data-signup aria-haspopup="dialog" aria-label="{html.escape(SIGN[lang])}" '
+                 f'title="{html.escape(SIGN[lang])}" style="--x:{x0};--y:{y0};--w:{x1 - x0};--h:{y1 - y0}"></button>')
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')

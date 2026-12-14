@@ -1,0 +1,70 @@
+/**
+ * "Are you a content creator???" — the sandwich board in Sude's corner opens a small form: an
+ * e-mail, an explicit consent tick, and the address goes to the team's signup endpoint (Romeo's
+ * server, double opt-in by e-mail). The page itself stores nothing. Text is set with textContent.
+ */
+export function initSignup() {
+  const dialog = document.querySelector('dialog.signup');
+  const form = dialog?.querySelector('form');
+  if (!dialog || !form) return;
+  const api = form.dataset.api || '';
+  if (!api.startsWith('https://')) return;
+  const status = form.querySelector('[data-signup-status]');
+  const submit = form.querySelector('button[type="submit"]');
+  const msg = (key) => form.dataset[key] || '';
+  let opener = null;
+
+  const open = (from) => {
+    opener = from;
+    if (typeof dialog.showModal === 'function') dialog.showModal();
+    else dialog.setAttribute('open', '');
+    form.elements.namedItem('email')?.focus();
+  };
+  const close = () => (typeof dialog.close === 'function' ? dialog.close() : dialog.removeAttribute('open'));
+
+  document.querySelectorAll('[data-signup]').forEach((btn) => btn.addEventListener('click', () => open(btn)));
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog || e.target.closest('[data-signup-close]')) close();
+  });
+  dialog.addEventListener('close', () => opener?.focus());
+
+  const say = (text, ok = false) => {
+    status.textContent = text;
+    status.dataset.ok = String(ok);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = form.elements.namedItem('email');
+    const consent = form.elements.namedItem('consent');
+    if (!email.checkValidity()) return say(msg('badEmail'));
+    if (!consent.checked) return say(msg('needConsent'));
+    submit.disabled = true;
+    say(msg('sending'));
+    try {
+      const response = await fetch(api, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: email.value.trim(),
+          consent: true,
+          lang: document.documentElement.lang === 'tr' ? 'tr' : 'en',
+          source: 'office-sign',
+          company: form.elements.namedItem('company')?.value || '', // honeypot: people leave it empty
+        }),
+      });
+      if (response.status === 429) return say(msg('tooFast'));
+      if (response.status === 400) return say(msg('badEmail'));
+      if (!response.ok) throw new Error('signup failed');
+      form.classList.add('is-done');
+      say(msg('done'), true);
+    } catch {
+      say(msg('failed'));
+    } finally {
+      submit.disabled = form.classList.contains('is-done');
+    }
+  });
+}

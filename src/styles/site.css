@@ -1582,3 +1582,163 @@ a.girco-author:hover {
   min-height: 100vh;
   min-height: 100svh;
 }
+
+/* "Are you a content creator???": the sandwich board hotspot and its signup form ------------ */
+.sign-hit {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--x) / 320 * 100%);
+  top: calc(var(--y) / 200 * 100%);
+  width: calc(var(--w) / 320 * 100%);
+  height: calc(var(--h) / 200 * 100%);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 4px;
+  animation: sign-call 2.4s ease-in-out infinite;
+}
+.sign-hit:hover,
+.sign-hit:focus-visible {
+  outline: 2px solid #ff8a1f;
+  outline-offset: 2px;
+  box-shadow: 0 0 18px rgba(255, 138, 31, 0.55);
+}
+@keyframes sign-call {
+  0%,
+  70%,
+  100% {
+    box-shadow: 0 0 0 rgba(255, 138, 31, 0);
+  }
+  85% {
+    box-shadow: 0 0 16px rgba(255, 138, 31, 0.45);
+  }
+}
+.signup {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--ink);
+  width: 100%;
+  max-width: min(440px, calc(100vw - 24px));
+}
+.signup::backdrop {
+  background: rgba(5, 5, 10, 0.72);
+}
+.signup-box {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 22px 20px 18px;
+  background: #121011;
+  border: 2px solid #ff8a1f;
+  box-shadow: 6px 6px 0 #7a3a0c;
+}
+.signup-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #3a3034;
+  background: none;
+  color: #fff;
+  font-size: 22px;
+  cursor: pointer;
+}
+.signup-title {
+  margin: 0 44px 0 0;
+  font: 700 22px/1.15 var(--pixel);
+  color: #ff8a1f;
+}
+.signup-lead,
+.signup-note {
+  margin: 0;
+  color: #d8d3e6;
+  font-size: 14px;
+}
+.signup-note {
+  color: #8f8a9e;
+  font-size: 12px;
+}
+.signup-label {
+  font: 700 11px/1 var(--pixel);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffc46b;
+}
+.signup-input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #51434a;
+  background: #0a0908;
+  color: var(--ink);
+  font: 15px var(--text);
+}
+.signup-input:focus-visible,
+.signup-consent input:focus-visible,
+.signup-send:focus-visible,
+.signup-x:focus-visible {
+  outline: 2px solid #ff8a1f;
+  outline-offset: 2px;
+}
+.signup-consent {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: start;
+  color: #d8d3e6;
+  font-size: 13px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+.signup-consent input {
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+  accent-color: #ff8a1f;
+}
+.signup-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.signup-send {
+  min-height: 46px;
+  border: 0;
+  background: #ff8a1f;
+  color: #120c08;
+  font: 700 14px var(--pixel);
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #7a3a0c;
+}
+.signup-send:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.signup-status {
+  margin: 0;
+  min-height: 1em;
+  color: #e6bd78;
+  font-size: 13px;
+}
+.signup-status:empty {
+  display: none;
+}
+.signup-status[data-ok='true'] {
+  color: #7fd08a;
+}
+.is-done .signup-input,
+.is-done .signup-consent,
+.is-done .signup-send {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-hit {
+    animation: none;
+  }
+}

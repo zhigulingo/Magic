@@ -83,6 +83,15 @@ in localStorage; until then, or if GitHub refuses, the red star mark stays. The 
 Security Policy adds only `comments.zgo.design` and `api.github.com` to `connect-src` and
 `avatars.githubusercontent.com` to `img-src`.
 
+## Signup board ("Are you a content creator???")
+
+A sandwich board in Sude's corner of the office (slot `sign` in `tools/art/sprites/slots.json`,
+drawn by Graphic Magic) opens a small form: an e-mail, an explicit consent tick and a hidden
+honeypot (`src/scripts/signup.js`). It posts `{email, consent, lang, source, company}` to
+`SIGNUP["api"]` in `tools/build.py`, Romeo's endpoint on the comments server, which keeps the
+list and sends a double opt-in e-mail; the site stores nothing. The board and the form appear
+only when `SIGNUP["live"]` is true and `objects/sign.png` is in the scene.
+
 ## Build-in-public panel
 
 Under the office: metrics with history, posts, and news. Everything specific to the team is in
