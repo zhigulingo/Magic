@@ -34,7 +34,8 @@ BIN = ROOT / "node_modules" / ".bin"
 SITE_URL = "https://" + (ROOT / "CNAME").read_text().strip() + "/"
 
 # Content-Security-Policy, delivered as a <meta> tag (GitHub Pages cannot set headers):
-# only our own scripts, styles, fonts, images and data; no plugins, no framing of forms,
+# only our own scripts, styles, fonts and images; comments API is the only external data host,
+# no plugins, no framing of forms,
 # no <base> hijacking. Inline style attributes are allowed: the scene overlay positions
 # its labels with CSS custom properties (style="--x:…;--y:…").
 CSP = "; ".join([
@@ -51,18 +52,8 @@ CSP = "; ".join([
     "upgrade-insecure-requests",
 ])
 
-# Public comments (giscus: GitHub Discussions of this repo, rendered in an iframe from giscus.app).
-# The section and the extra CSP sources appear only once the giscus app is installed on the repo
-# and category_id is filled in (giscus.app shows it, or /api/discussions/categories?repo=...).
-GISCUS = {
-    "repo": "zhigulingo/Magic",
-    "repo_id": "R_kgDOWNPK6w",
-    "category": "Announcements",
-    "category_id": "DIC_kwDOWNPK684DNX05",
-}
-CSP_BASE = CSP                                       # pages without comments
-if GISCUS["category_id"]:
-    CSP = CSP.replace("script-src 'self'", "script-src 'self' https://giscus.app") + "; frame-src https://giscus.app"
+CSP_BASE = CSP                                       # /telegram/ does not call the comments API
+CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design")
 
 # Copy is taken verbatim from the current public V2.
 T = {
@@ -156,21 +147,13 @@ def social(lang, t):
 
 
 def talk(lang, t):
-    """Public comments under the office, via giscus (see GISCUS); nothing until it is configured."""
-    if not GISCUS["category_id"]:
-        return ""
-    g = GISCUS
-    attrs = {
-        "src": "https://giscus.app/client.js", "data-repo": g["repo"], "data-repo-id": g["repo_id"],
-        "data-category": g["category"], "data-category-id": g["category_id"], "data-mapping": "specific",
-        "data-term": "Yaratıcı Ekip · build in public", "data-strict": "1", "data-reactions-enabled": "1",
-        "data-emit-metadata": "0", "data-input-position": "top", "data-theme": "transparent_dark",
-        "data-lang": lang, "data-loading": "lazy", "crossorigin": "anonymous",
-    }
-    script = "<script " + " ".join(f'{k}="{esc(v)}"' for k, v in attrs.items()) + " async></script>"
+    """First-party GirCo comments UI mount; the widget talks to the API over HTTPS."""
     return (f'<section class="talk" aria-labelledby="talk-h"><p class="kick">{esc(t["talk_kick"])}</p>'
             f'<h2 id="talk-h">{esc(t["talk"])}</h2><p class="talk-lead">{esc(t["talk_lead"])}</p>'
-            f'<div class="talk-thread">{script}</div></section>')
+            f'<div class="talk-thread"><div id="girco-comments" class="girco" data-lang="{lang}" '
+            f'aria-label="{esc(t["talk"])}"><p class="girco-status" role="status" aria-live="polite">'
+            f'{"Yorumlar yükleniyor…" if lang == "tr" else "Loading comments…"}</p>'
+            f'<noscript>JavaScript is required to load comments.</noscript></div></div></section>')
 
 
 def page(lang, a, data):
@@ -284,7 +267,7 @@ def not_found(a):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="{CSP}">
+<meta http-equiv="Content-Security-Policy" content="{CSP_BASE}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
 <title>404 · Yaratıcı Ekip</title>
