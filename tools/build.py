@@ -53,7 +53,9 @@ CSP = "; ".join([
 ])
 
 CSP_BASE = CSP                                       # /telegram/ does not call the comments API
-CSP = CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design")
+# Comments: the GirCo API, plus commenters' public GitHub profiles (api.github.com) and avatars.
+CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design https://api.github.com")
+       .replace("img-src 'self' data:", "img-src 'self' data: https://avatars.githubusercontent.com"))
 
 # Copy is taken verbatim from the current public V2.
 T = {
@@ -229,8 +231,8 @@ def page(lang, a, data):
     <ul class="socials">{social(lang, t)}</ul>
   </div>
 </main>
-{dashboard.numbers(lang, data)}
 {talk(lang, t)}
+{dashboard.numbers(lang, data)}
 {dashboard.section(lang, data, a)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">

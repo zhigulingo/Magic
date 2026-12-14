@@ -612,6 +612,9 @@ h1 em {
   background: rgba(217, 164, 32, 0.16);
   color: #ffe6a6;
 }
+.feed-list li[data-kind='comment'] {
+  --kind: #e8b04a;
+}
 .feed-list li[data-kind='funding'] b,
 .feed-list li[data-kind='status'] b {
   color: var(--kind);
@@ -944,7 +947,8 @@ a.soc:hover {
 }
 .girco-shell {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 .girco-topline,
 .girco-community,
@@ -1022,24 +1026,129 @@ a.soc:hover {
   margin-right: auto;
   max-width: 54ch;
 }
-.girco-form {
-  display: grid;
+/* the composer: one line under the messages, with a small GitHub login badge */
+.girco-composer {
+  display: flex;
+  align-items: flex-end;
   gap: 8px;
-  padding: 14px;
-  border: 1px solid #302a2e;
-  background: rgba(8, 7, 8, 0.48);
+  padding-top: 12px;
+  border-top: 1px solid #302a2e;
+}
+.girco-form {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+}
+.girco-reply-form {
+  margin-top: 10px;
+}
+.girco-badge {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 40px;
+  max-width: 34%;
+  padding: 0 6px 0 4px;
+  border: 1px solid #373138;
+  background: #141113;
+  color: #d8d1dc;
+  font: 700 10px/1 var(--pixel);
+  letter-spacing: 0.04em;
+}
+.girco-badge-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.girco-badge-pic {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--red);
+}
+.girco-badge-pic .girco-avatar-star {
+  width: 13px;
+  height: 13px;
+}
+.girco-badge-pic img {
+  width: 100%;
+  height: 100%;
+}
+.girco-badge-out {
+  border: 0;
+  background: none;
+  color: #8f8791;
+  font: inherit;
+  font-size: 13px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+.girco-badge-out:hover {
+  color: var(--red-hi);
+}
+.girco-badge-in {
+  max-width: none;
+  padding: 0 10px;
+  border-color: var(--red-hi);
+  background: var(--red);
+  color: #fff;
+}
+.girco-composer-login {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+.girco-fake-input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid #51434a;
+  background: #100e0f;
+  color: #8f8791;
+  font: 400 14px/1 var(--text);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.girco-composer-login:hover .girco-fake-input {
+  border-color: var(--gold);
+}
+.girco-send,
+.girco-cancel {
+  flex: 0 0 40px;
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+  font-size: 15px;
 }
 .girco-label {
   font: 700 12px/1.3 var(--pixel);
   color: #e8d9c7;
 }
 .girco-input {
+  flex: 1;
+  min-width: 0;
   width: 100%;
-  min-height: 84px;
-  resize: vertical;
+  height: 40px;
+  min-height: 40px;
+  resize: none;
+  overflow-y: auto;
   border: 1px solid #51434a;
   border-radius: 2px;
-  padding: 11px 12px;
+  padding: 9px 12px;
   background: #100e0f;
   color: var(--ink);
   font: 400 14px/1.5 var(--text);
@@ -1058,10 +1167,18 @@ a.soc:hover {
 }
 .girco-thread {
   display: grid;
-  gap: 12px;
+  gap: 10px;
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 0 4px 0 0;
+  max-height: min(460px, 62vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #51434a transparent;
+}
+.girco-thread-nested {
+  max-height: none;
+  overflow: visible;
 }
 .girco-node {
   min-width: 0;
@@ -1087,7 +1204,21 @@ a.soc:hover {
   display: grid;
   place-items: center;
   border-radius: 50%;
+  overflow: hidden;
   background: var(--red);
+}
+.girco-avatar-img {
+  width: 100%;
+  height: 100%;
+  image-rendering: auto;
+}
+.girco-marker {
+  color: #b9a98f;
+  font: 400 10px/1.3 var(--pixel);
+  letter-spacing: 0.03em;
+}
+.girco-marker:empty {
+  display: none;
 }
 .girco-avatar-star {
   width: 18px;
@@ -1102,6 +1233,20 @@ a.soc:hover {
 .girco-author {
   overflow-wrap: anywhere;
   font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+a.girco-author:hover {
+  color: var(--gold);
+}
+.girco-identity {
+  grid-template-columns: auto auto 1fr;
+  align-items: baseline;
+  column-gap: 8px;
+}
+.girco-identity .girco-date {
+  grid-column: 1 / -1;
 }
 .girco-date {
   color: #918a95;
@@ -1139,9 +1284,7 @@ a.soc:hover {
 .girco-reply-wrap:empty {
   display: none;
 }
-.girco-reply-form {
-  margin-top: 12px;
-}
+
 .girco-thread-nested {
   margin: 10px 0 0 16px;
   padding-left: 12px;
@@ -1204,6 +1347,12 @@ a.soc:hover {
   .girco-thread-nested {
     margin-left: 6px;
     padding-left: 8px;
+  }
+  .girco-identity {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .girco-badge-in {
+    padding: 0 8px;
   }
   h1 {
     font-size: clamp(25px, 7.2vw, 36px);

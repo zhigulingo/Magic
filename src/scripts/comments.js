@@ -36,6 +36,11 @@ const COPY = {
     newAccountLinks: 'Yeni hesaplarda ilk gün bağlantı paylaşımı kısıtlı. Bir süre sonra tekrar dene.',
     requestError: 'İşlem tamamlanamadı. Lütfen tekrar dene.',
     tooLong: 'Yorum en fazla 3000 karakter olabilir.',
+    badgeIn: 'GitHub ile giriş',
+    writeOut: 'Yorum yazmak için GitHub ile giriş yap…',
+    repos: 'repo',
+    followers: 'takipçi',
+    since: (y) => `${y} yılından beri GitHub'da`,
     dateLocale: 'tr-TR',
   },
   en: {
@@ -70,6 +75,11 @@ const COPY = {
     newAccountLinks: 'Link sharing is limited during the first day for new accounts. Please try again later.',
     requestError: 'That action did not work. Please try again.',
     tooLong: 'Comments can be up to 3000 characters.',
+    badgeIn: 'Sign in with GitHub',
+    writeOut: 'Sign in with GitHub to write…',
+    repos: 'repos',
+    followers: 'followers',
+    since: (y) => `on GitHub since ${y}`,
     dateLocale: 'en',
   },
 };
@@ -92,6 +102,82 @@ function brandAvatar() {
   return svg;
 }
 
+/* Public GitHub profile of a commenter: avatar and an activity marker (public repos, followers,
+   account age). Read from the public REST API, cached for a day per login in localStorage. */
+const LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$/;
+const AVATARS = 'https://avatars.githubusercontent.com/';
+const DAY = 86_400_000;
+const profiles = new Map();
+
+function cached(login) {
+  try {
+    const hit = JSON.parse(localStorage.getItem(`gh:${login}`) || 'null');
+    return hit && Date.now() - hit.at < DAY ? hit.p : null;
+  } catch {
+    return null;
+  }
+}
+
+function profile(login) {
+  if (!LOGIN.test(login)) return Promise.resolve(null);
+  if (!profiles.has(login)) {
+    const hit = cached(login);
+    profiles.set(
+      login,
+      hit
+        ? Promise.resolve(hit)
+        : fetch(`https://api.github.com/users/${login}`, { headers: { Accept: 'application/vnd.github+json' } })
+            .then((r) => (r.ok ? r.json() : null))
+            .then((u) => {
+              if (!u || typeof u !== 'object') return null;
+              const p = {
+                avatar: typeof u.avatar_url === 'string' && u.avatar_url.startsWith(AVATARS) ? u.avatar_url : '',
+                repos: Number(u.public_repos) || 0,
+                followers: Number(u.followers) || 0,
+                since: String(u.created_at || '').slice(0, 4),
+              };
+              try {
+                localStorage.setItem(`gh:${login}`, JSON.stringify({ at: Date.now(), p }));
+              } catch {
+                /* storage full or blocked: fine, it is only a cache */
+              }
+              return p;
+            })
+            .catch(() => null),
+    );
+  }
+  return profiles.get(login);
+}
+
+function avatarImg(p) {
+  const img = node('img', 'girco-avatar-img');
+  img.src = `${p.avatar}${p.avatar.includes('?') ? '&' : '?'}s=64`;
+  img.alt = '';
+  img.width = 32;
+  img.height = 32;
+  img.loading = 'lazy';
+  img.decoding = 'async';
+  img.referrerPolicy = 'no-referrer';
+  return img;
+}
+
+/* Fill avatars and markers in place, so the thread is not re-rendered for them. */
+function decorate(root, copy, locale) {
+  const fmt = new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: 1 });
+  root.querySelectorAll('[data-gh]').forEach((el) => {
+    profile(el.dataset.gh).then((p) => {
+      if (!p || !el.isConnected) return;
+      if (el.classList.contains('girco-avatar') || el.classList.contains('girco-badge-pic')) {
+        if (p.avatar) el.replaceChildren(avatarImg(p));
+      } else if (el.classList.contains('girco-marker')) {
+        const bits = [`${fmt.format(p.repos)} ${copy.repos}`, `${fmt.format(p.followers)} ${copy.followers}`];
+        if (/^\d{4}$/.test(p.since)) bits.push(copy.since(p.since));
+        el.textContent = bits.join(' · ');
+      }
+    });
+  });
+}
+
 function actionButton(label, action, className = 'girco-button') {
   const button = node('button', className, label);
   button.type = 'button';
@@ -105,27 +191,36 @@ function makeForm(copy, lang, { reply = false, parent = '' } = {}) {
   if (parent) form.dataset.parent = parent;
 
   const id = `girco-message-${reply ? `reply-${parent}` : 'new'}`;
-  const label = node('label', 'girco-label', reply ? copy.replying : copy.write);
+  const label = node('label', 'girco-label sr-only', reply ? copy.replying : copy.write);
   label.htmlFor = id;
   const input = node('textarea', 'girco-input');
   input.id = id;
   input.name = 'body';
   input.required = true;
   input.maxLength = 3000;
-  input.rows = reply ? 3 : 4;
+  input.rows = 1;
   input.placeholder = copy.placeholder;
   input.setAttribute('aria-describedby', `${id}-limit`);
-  const limit = node('span', 'girco-limit', '3000');
+  const limit = node('span', 'girco-limit sr-only', '3000');
   limit.id = `${id}-limit`;
-  const controls = node('div', 'girco-form-controls');
-  const submit = node('button', 'girco-button girco-button-primary', reply ? copy.sendReply : copy.send);
+  const submit = node('button', 'girco-button girco-button-primary girco-send', '➤');
   submit.type = 'submit';
-  const cancel = reply ? actionButton(copy.cancel, 'cancel-reply', 'girco-button girco-button-quiet') : null;
-  controls.append(submit);
-  if (cancel) controls.append(cancel);
-  form.append(label, input, limit, controls);
+  submit.setAttribute('aria-label', reply ? copy.sendReply : copy.send);
+  const cancel = reply ? actionButton('×', 'cancel-reply', 'girco-button girco-button-quiet girco-cancel') : null;
+  if (cancel) cancel.setAttribute('aria-label', copy.cancel);
+  form.append(label, input, limit, submit);
+  if (cancel) form.append(cancel);
+  // one line that grows with the text; Enter sends, Shift+Enter starts a new line
   input.addEventListener('input', () => {
     limit.textContent = String(3000 - input.value.length);
+    input.style.height = 'auto';
+    input.style.height = `${Math.min(input.scrollHeight, 160)}px`;
+  });
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
   });
   form.lang = lang;
   return form;
@@ -158,7 +253,18 @@ export function initComments() {
     avatar.setAttribute('aria-hidden', 'true');
     avatar.append(brandAvatar());
     const identity = node('div', 'girco-identity');
-    identity.append(node('strong', 'girco-author', author));
+    if (LOGIN.test(author)) {
+      avatar.dataset.gh = author;
+      const name = node('a', 'girco-author', author);
+      name.href = `https://github.com/${author}`;
+      name.target = '_blank';
+      name.rel = 'noopener noreferrer';
+      const marker = node('span', 'girco-marker');
+      marker.dataset.gh = author;
+      identity.append(name, marker);
+    } else {
+      identity.append(node('strong', 'girco-author', author));
+    }
     const created = dateLabel(item.created, copy.dateLocale);
     if (created) {
       const time = node('time', 'girco-date', created);
@@ -190,7 +296,11 @@ export function initComments() {
       controls.append(reply);
     }
     if (data.admin) {
-      const moderate = actionButton(item.hidden ? copy.show : copy.hide, item.hidden ? 'show' : 'hide', 'girco-button girco-button-quiet');
+      const moderate = actionButton(
+        item.hidden ? copy.show : copy.hide,
+        item.hidden ? 'show' : 'hide',
+        'girco-button girco-button-quiet',
+      );
       moderate.dataset.id = id;
       controls.append(moderate);
     }
@@ -209,31 +319,42 @@ export function initComments() {
     return article;
   }
 
+  function composer() {
+    const row = node('div', 'girco-composer');
+    if (data?.login) {
+      const badge = node('span', 'girco-badge');
+      const pic = node('span', 'girco-badge-pic');
+      pic.dataset.gh = data.login;
+      pic.append(brandAvatar());
+      badge.append(pic, node('span', 'girco-badge-name', data.login));
+      const out = actionButton('×', 'logout', 'girco-badge-out');
+      out.setAttribute('aria-label', copy.signOut);
+      out.title = copy.signOut;
+      badge.append(out);
+      row.append(badge, makeForm(copy, lang));
+    } else {
+      const login = node('a', 'girco-composer-login');
+      login.href = `${API}/auth/login?lang=${lang}`;
+      const badge = node('span', 'girco-badge girco-badge-in', copy.badgeIn);
+      login.append(badge, node('span', 'girco-fake-input', copy.writeOut));
+      row.append(login);
+    }
+    return row;
+  }
+
   function render() {
+    const old = root.querySelector('.girco-thread');
+    const keep = old && old.scrollHeight - old.scrollTop - old.clientHeight > 24 ? old.scrollTop : null;
     const shell = node('div', 'girco-shell');
-    const top = node('div', 'girco-topline');
     const status = node('p', 'girco-status', notice);
     status.setAttribute('role', 'status');
     status.setAttribute('aria-live', 'polite');
-    top.append(status, actionButton(copy.refresh, 'refresh', 'girco-button girco-button-quiet'));
-
-    const community = node('div', 'girco-community');
-    if (data?.login) {
-      const who = node('p', 'girco-signed-in');
-      who.append(document.createTextNode(`${copy.signedIn} `), node('strong', '', data.login));
-      community.append(who, actionButton(copy.signOut, 'logout', 'girco-button girco-button-quiet'));
-    } else {
-      const invitation = node('p', 'girco-login-hint', copy.signInHint);
-      const login = node('a', 'girco-button girco-button-primary', copy.signIn);
-      login.href = `${API}/auth/login?lang=${lang}`;
-      community.append(invitation, login);
-    }
-
-    shell.append(top, community);
-    if (data?.login) shell.append(makeForm(copy, lang));
 
     const items = Array.isArray(data?.items) ? data.items : [];
     const visibleItems = items.filter((item) => item.hidden !== 2 && (data?.admin || !item.hidden));
+    const time = (item) => Date.parse(item.created) || Number(item.created) || 0;
+    visibleItems.sort((a, b) => time(a) - time(b));
+    let list = null;
     if (!visibleItems.length && data) {
       shell.append(node('p', 'girco-empty', copy.empty));
     } else if (visibleItems.length) {
@@ -244,11 +365,28 @@ export function initComments() {
         if (parent) parent.children.push(entry);
         else topLevel.push(entry);
       });
-      const list = node('ol', 'girco-thread');
+      list = node('ol', 'girco-thread');
       topLevel.forEach((entry) => list.append(renderComment(entry.item, entry.children)));
       shell.append(list);
     }
+    // messages first, newest at the bottom next to the one-line composer
+    shell.append(status, composer());
     root.replaceChildren(shell);
+    if (list) list.scrollTop = keep ?? list.scrollHeight;
+    decorate(root, copy, copy.dateLocale);
+    // the latest comments also run in the office feed (office.js)
+    document.dispatchEvent(
+      new CustomEvent('girco:comments', {
+        detail: visibleItems
+          .filter((item) => !item.hidden && item.parent == null)
+          .slice(-3)
+          .map((item) => ({
+            login: String(item.login || 'GitHub'),
+            body: String(item.body || ''),
+            at: new Date(time(item)).toISOString(),
+          })),
+      }),
+    );
   }
 
   async function load(silent = false) {
@@ -354,9 +492,7 @@ export function initComments() {
       button.disabled = true;
       const id = Number(button.dataset.id);
       if (!Number.isSafeInteger(id)) return;
-      const payload = action === 'react'
-        ? { action, id, emoji: button.dataset.emoji }
-        : { action, id };
+      const payload = action === 'react' ? { action, id, emoji: button.dataset.emoji } : { action, id };
       if (await send(payload)) {
         notice = action === 'hide' ? copy.hiddenByAdmin : action === 'show' ? copy.shownByAdmin : '';
         await load(true);
