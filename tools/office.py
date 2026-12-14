@@ -31,7 +31,7 @@ import pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "office.json"
 
-WHO = ("gleb", "sude", "agent", "team")
+WHO = ("gleb", "sude", "agent", "team", "romeo", "codex", "instinct", "claude", "graphic")
 STATUSES = ("todo", "doing", "done")
 KINDS = ("brief", "research", "script", "design", "other")
 MAX_EVENTS = 200
@@ -41,7 +41,8 @@ ZONE_LABELS = {"tr": dict(plan="PLAN", archive="ARŞİV", roadmap="YOL HARİTASI
                "en": dict(plan="PLAN", archive="DOCS", roadmap="ROADMAP")}
 TITLES = {"tr": "Yaratıcı Ekip ofisi: Gleb ve Sude ortak masada çalışıyor; plan, arşiv ve yol haritası projeyle birlikte doluyor.",
           "en": "The Creator Team office: Gleb and Sude at the shared desk; the plan, docs and roadmap fill up as the project grows."}
-NAMES = {"gleb": "Gleb", "sude": "Sude", "agent": {"tr": "Ajan", "en": "Agent"}, "team": {"tr": "Ekip", "en": "Team"}}
+NAMES = {"gleb": "Gleb", "sude": "Sude", "agent": {"tr": "Ajan", "en": "Agent"}, "team": {"tr": "Ekip", "en": "Team"},
+         "romeo": "Romeo", "codex": "Codex", "instinct": "Instinct", "claude": "Claude", "graphic": "Graphic Magic"}
 STATUS_NAMES = {"tr": dict(todo="yapılacak", doing="sürüyor", done="bitti"),
                 "en": dict(todo="to do", doing="in progress", done="done")}
 EVENT_TEXT = {

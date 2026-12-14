@@ -249,7 +249,7 @@ def page(lang, a, data):
     <ul class="socials">{social(lang, t)}</ul>
   </div>
 </main>
-{dashboard.section(lang, data)}
+{dashboard.section(lang, data, a)}
 {talk(lang, t)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">
@@ -366,6 +366,10 @@ def images(urls):
     # creator-team-source.zip); /telegram/ shows and offers the same two files
     for f in sorted((SRC / "images" / "share").iterdir()):
         urls[f.name] = hashed(f, f.read_bytes())
+    # agent sprites from Graphic Magic (4-frame sheets), once delivered
+    agents = ROOT / "tools" / "art" / "sprites" / "agents"
+    for f in sorted(agents.glob("*.png")) if agents.exists() else ():
+        urls[f"agent-{f.name}"] = hashed(pathlib.Path(f"agent-{f.name}"), f.read_bytes())
     return urls
 
 

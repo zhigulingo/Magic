@@ -35,7 +35,17 @@ const ANCHOR = {
 
 const COPY = {
   tr: {
-    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Ajan', team: 'Ekip' },
+    who: {
+      gleb: 'Gleb',
+      sude: 'Sude',
+      agent: 'Ajan',
+      team: 'Ekip',
+      romeo: 'Romeo',
+      codex: 'Codex',
+      instinct: 'Instinct',
+      claude: 'Claude',
+      graphic: 'Graphic Magic',
+    },
     post: 'gönderi →',
     status: { todo: 'yapılacak', doing: 'sürüyor', done: 'bitti' },
     line: {
@@ -84,7 +94,17 @@ const COPY = {
     },
   },
   en: {
-    who: { gleb: 'Gleb', sude: 'Sude', agent: 'Agent', team: 'Team' },
+    who: {
+      gleb: 'Gleb',
+      sude: 'Sude',
+      agent: 'Agent',
+      team: 'Team',
+      romeo: 'Romeo',
+      codex: 'Codex',
+      instinct: 'Instinct',
+      claude: 'Claude',
+      graphic: 'Graphic Magic',
+    },
     post: 'post →',
     status: { todo: 'to do', doing: 'in progress', done: 'done' },
     line: {

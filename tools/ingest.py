@@ -14,6 +14,7 @@ and mirrors into Notion. One payload, or {"items": [...]} for several. Kinds:
     post      who, platform, title, url?, date?, planned?    -> data/posts.json
     event     type (note|status|award|funding), who, text, url?   -> the live log
     presence  who (gleb|sude), text                          -> what they are doing now
+    agent     id (romeo|codex|instinct|claude|graphic), text -> the agent card's "now" line
 
 title/text: a string or {"tr": "…", "en": "…"}. Anything malformed is rejected whole.
 
@@ -92,6 +93,11 @@ def apply(item, state):
     elif kind == "presence":
         need(item.get("who") in ("gleb", "sude"), "presence: who is gleb or sude")
         d["presence"][item["who"]] = {"zone": "table", "doing": text(item.get("text"), "text")}
+    elif kind == "agent":
+        agents = state["agents"]["agents"]
+        card = next((a for a in agents if a["id"] == item.get("id")), None)
+        need(card is not None, f"agent: unknown id {item.get('id')!r}")
+        card["doing"] = text(item.get("text"), "text")
     else:
         raise Bad(f"unknown kind {kind!r}")
 
@@ -100,7 +106,8 @@ def main():
     path = os.environ.get("GITHUB_EVENT_PATH")
     payload = json.load(open(path, encoding="utf-8")).get("client_payload", {}) if path else {}
     items = payload.get("items", [payload]) if isinstance(payload, dict) else []
-    state = {"metrics": dashboard.load("metrics"), "posts": dashboard.load("posts"), "office": office.load()}
+    state = {"metrics": dashboard.load("metrics"), "posts": dashboard.load("posts"), "office": office.load(),
+             "agents": dashboard.load("agents")}
     try:
         need(items and len(items) <= 50, "payload: 1 to 50 items")
         for item in items:
@@ -110,6 +117,7 @@ def main():
         raise SystemExit(f"rejected: {e}")
     dashboard.save("metrics", state["metrics"])
     dashboard.save("posts", state["posts"])
+    dashboard.save("agents", state["agents"])
     office.save(state["office"])
     print(f"applied {len(items)} item(s)")
 

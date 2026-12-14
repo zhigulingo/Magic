@@ -31,13 +31,13 @@ COPY = {
                posts="Gönderiler", published="Yayında", planned="Planlanan", news="Gündem",
                news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →",
                ship="Geliştirme", ship_src="GitHub · son değişiklikler", commits="commit · 7 günde",
-               repo="GitHub · Magic"),
+               repo="GitHub · Magic", agents="Ajan ekibi", agents_kick="KİM NE YAPIYOR", now="şu an"),
     "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot",
                plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
                posts="Posts", published="Published", planned="Planned", news="On the radar",
                news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →",
                ship="Shipping", ship_src="GitHub · latest changes", commits="commits · 7 days",
-               repo="GitHub · Magic"),
+               repo="GitHub · Magic", agents="Agent team", agents_kick="WHO DOES WHAT", now="now"),
 }
 
 
@@ -212,11 +212,32 @@ def news_html(lang):
             f'<ol class="dash-list" data-news-list>{body}</ol></div>') if items else ""
 
 
-def section(lang, office):
+def agents_html(lang, urls=None):
+    """One card per agent: sprite (Graphic Magic's 4-frame sheet, when delivered) or a letter
+    badge, name, where it runs, its role and what it is doing right now."""
+    t = COPY[lang]
+    urls = urls or {}
+    cards = []
+    for a in load("agents").get("agents", []):
+        sheet = urls.get(f"agent-{a['id']}.png")
+        pic = (f'<span class="agent-sprite" style="--sheet:url(/{esc(sheet)})" aria-hidden="true"></span>' if sheet
+               else f'<span class="agent-badge" aria-hidden="true">{esc(a["name"][0])}</span>')
+        cards.append(f'<li class="agent" style="--agent:{esc(a["color"])}">{pic}<div class="agent-text">'
+                     f'<b class="agent-name">{esc(a["name"])}</b><span class="agent-where">{esc(a["where"][lang])}</span>'
+                     f'<span class="agent-role">{esc(a["role"][lang])}</span>'
+                     f'<span class="agent-now"><i aria-hidden="true"></i>{t["now"]}: {esc(a["doing"][lang])}</span></div></li>')
+    if not cards:
+        return ""
+    return (f'<div class="agents"><h3 class="dash-h">{t["agents"]} <small>{t["agents_kick"]}</small></h3>'
+            f'<ul class="agents-list">{"".join(cards)}</ul></div>')
+
+
+def section(lang, office, urls=None):
     """The whole panel; empty parts are left out."""
     t = COPY[lang]
     cols = posts_html(lang) + shipping_html(lang) + news_html(lang)
-    body = metrics_html(lang, office) + (f'<div class="dash-cols">{cols}</div>' if cols else "")
+    body = (metrics_html(lang, office) + agents_html(lang, urls)
+            + (f'<div class="dash-cols">{cols}</div>' if cols else ""))
     if not body:
         return ""
     return (f'<section class="dash" aria-labelledby="dash-h"><p class="kick">{t["kick"]}</p>'
