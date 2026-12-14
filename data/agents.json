@@ -14,8 +14,8 @@
     "en": "Heavy, long-running work: backends, e-mail, night jobs"
    },
    "doing": {
-    "tr": "Kendi yorum motorumuzu kuruyor (GirCo Founders, 1. aşama)",
-    "en": "Building our own comment engine (GirCo Founders, stage 1)"
+    "tr": "Yorum motoru yayında (1. aşama tamam), sunucuda çalışıyor",
+    "en": "Comment engine is live (stage 1 done), running on the server"
    },
    "walk": "desk"
   },
@@ -68,8 +68,8 @@
     "en": "The CEO dashboard and this site: scene, data, automation"
    },
    "doing": {
-    "tr": "Ajan ekibini panele ekliyor",
-    "en": "Adding the agent team to the dashboard"
+    "tr": "Sahneyi güncelledi: Girişimciler rozeti ve Sude'nin sınav kıyafeti",
+    "en": "Updated the scene: Girişimciler pin and Sude's exam outfit"
    },
    "walk": "terrace"
   },
@@ -86,8 +86,8 @@
     "en": "All graphics: sprites, characters, covers"
    },
    "doing": {
-    "tr": "Ajanların sprite'larını çiziyor",
-    "en": "Drawing the agents' sprites"
+    "tr": "Ajan seti 03 teslim edildi, Gleb onayladı",
+    "en": "Delivered agent set 03, approved by Gleb"
    },
    "walk": "terrace"
   }

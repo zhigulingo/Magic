@@ -1,34 +1,192 @@
 {
- "updated": "2026-12-13T13:41:00Z",
+ "updated": "2026-12-14T18:28:01Z",
  "tasks": [
-  {"id": "t1", "title": {"tr": "Geri sayım sayfası", "en": "Countdown page"}, "status": "done", "owner": "gleb"},
-  {"id": "t2", "title": {"tr": "Gleb ve Sude karakterleri", "en": "Gleb and Sude characters"}, "status": "done", "owner": "sude"},
-  {"id": "t3", "title": {"tr": "Proje ofisi sahnesi", "en": "Project office scene"}, "status": "doing", "owner": "gleb"},
-  {"id": "t4", "title": {"tr": "Ajanla canlı senkron", "en": "Live sync with the agent"}, "status": "doing", "owner": "agent"}
+  {
+   "id": "t1",
+   "title": {
+    "tr": "Geri sayım sayfası",
+    "en": "Countdown page"
+   },
+   "status": "done",
+   "owner": "gleb"
+  },
+  {
+   "id": "t2",
+   "title": {
+    "tr": "Gleb ve Sude karakterleri",
+    "en": "Gleb and Sude characters"
+   },
+   "status": "done",
+   "owner": "sude"
+  },
+  {
+   "id": "t3",
+   "title": {
+    "tr": "Proje ofisi sahnesi",
+    "en": "Project office scene"
+   },
+   "status": "doing",
+   "owner": "gleb"
+  },
+  {
+   "id": "t4",
+   "title": {
+    "tr": "Ajanla canlı senkron",
+    "en": "Live sync with the agent"
+   },
+   "status": "doing",
+   "owner": "agent"
+  }
  ],
  "docs": [
-  {"id": "d1", "title": {"tr": "Sanat yönetimi", "en": "Art direction"}, "kind": "design", "owner": "gleb"},
-  {"id": "d2", "title": {"tr": "Karakter referansları", "en": "Character references"}, "kind": "research", "owner": "sude"}
+  {
+   "id": "d1",
+   "title": {
+    "tr": "Sanat yönetimi",
+    "en": "Art direction"
+   },
+   "kind": "design",
+   "owner": "gleb"
+  },
+  {
+   "id": "d2",
+   "title": {
+    "tr": "Karakter referansları",
+    "en": "Character references"
+   },
+   "kind": "research",
+   "owner": "sude"
+  }
  ],
  "milestones": [
-  {"id": "m1", "title": {"tr": "Karakterler hazır", "en": "Characters ready"}, "date": "2026-12-09", "done": true},
-  {"id": "m2", "title": {"tr": "Sayfa yayında", "en": "Page live"}, "date": null, "done": false}
+  {
+   "id": "m1",
+   "title": {
+    "tr": "Karakterler hazır",
+    "en": "Characters ready"
+   },
+   "date": "2026-12-09",
+   "done": true
+  },
+  {
+   "id": "m2",
+   "title": {
+    "tr": "Sayfa yayında",
+    "en": "Page live"
+   },
+   "date": null,
+   "done": false
+  }
  ],
  "events": [
-  {"id": "e1", "at": "2026-12-09T18:40:00Z", "type": "task_added", "who": "gleb", "ref": "t1"},
-  {"id": "e2", "at": "2026-12-09T18:45:00Z", "type": "doc_added", "who": "gleb", "ref": "d1"},
-  {"id": "e3", "at": "2026-12-09T19:20:00Z", "type": "doc_added", "who": "sude", "ref": "d2"},
-  {"id": "e4", "at": "2026-12-09T19:25:00Z", "type": "task_added", "who": "sude", "ref": "t2"},
-  {"id": "e5", "at": "2026-12-09T20:30:00Z", "type": "milestone_added", "who": "gleb", "ref": "m1"},
-  {"id": "e6", "at": "2026-12-09T20:31:00Z", "type": "milestone_done", "who": "sude", "ref": "m1"},
-  {"id": "e7", "at": "2026-12-09T20:32:00Z", "type": "milestone_added", "who": "gleb", "ref": "m2"},
-  {"id": "e8", "at": "2026-12-09T21:00:00Z", "type": "task_added", "who": "gleb", "ref": "t3"},
-  {"id": "e9", "at": "2026-12-09T21:05:00Z", "type": "task_added", "who": "agent", "ref": "t4"},
-  {"id": "e10", "at": "2026-12-13T13:40:00Z", "type": "status", "who": "sude", "text": {"tr": "Bugün önemli bir sınavı var, ders çalışıyor", "en": "Big exam today, she is studying"}},
-  {"id": "e11", "at": "2026-12-13T13:41:00Z", "type": "award", "who": "team", "text": {"tr": "Bilge ile hackathon'da 4. olduk! Ödül: OpenAI'dan 2.500 $ kredi", "en": "4th place at the hackathon with Bilge! Prize: $2,500 in OpenAI credits"}}
+  {
+   "id": "e1",
+   "at": "2026-12-09T18:40:00Z",
+   "type": "task_added",
+   "who": "gleb",
+   "ref": "t1"
+  },
+  {
+   "id": "e2",
+   "at": "2026-12-09T18:45:00Z",
+   "type": "doc_added",
+   "who": "gleb",
+   "ref": "d1"
+  },
+  {
+   "id": "e3",
+   "at": "2026-12-09T19:20:00Z",
+   "type": "doc_added",
+   "who": "sude",
+   "ref": "d2"
+  },
+  {
+   "id": "e4",
+   "at": "2026-12-09T19:25:00Z",
+   "type": "task_added",
+   "who": "sude",
+   "ref": "t2"
+  },
+  {
+   "id": "e5",
+   "at": "2026-12-09T20:30:00Z",
+   "type": "milestone_added",
+   "who": "gleb",
+   "ref": "m1"
+  },
+  {
+   "id": "e6",
+   "at": "2026-12-09T20:31:00Z",
+   "type": "milestone_done",
+   "who": "sude",
+   "ref": "m1"
+  },
+  {
+   "id": "e7",
+   "at": "2026-12-09T20:32:00Z",
+   "type": "milestone_added",
+   "who": "gleb",
+   "ref": "m2"
+  },
+  {
+   "id": "e8",
+   "at": "2026-12-09T21:00:00Z",
+   "type": "task_added",
+   "who": "gleb",
+   "ref": "t3"
+  },
+  {
+   "id": "e9",
+   "at": "2026-12-09T21:05:00Z",
+   "type": "task_added",
+   "who": "agent",
+   "ref": "t4"
+  },
+  {
+   "id": "e10",
+   "at": "2026-12-13T13:40:00Z",
+   "type": "status",
+   "who": "sude",
+   "text": {
+    "tr": "Bugün önemli bir sınavı var, ders çalışıyor",
+    "en": "Big exam today, she is studying"
+   }
+  },
+  {
+   "id": "e11",
+   "at": "2026-12-13T13:41:00Z",
+   "type": "award",
+   "who": "team",
+   "text": {
+    "tr": "Bilge ile hackathon'da 4. olduk! Ödül: OpenAI'dan 2.500 $ kredi",
+    "en": "4th place at the hackathon with Bilge! Prize: $2,500 in OpenAI credits"
+   }
+  },
+  {
+   "id": "e12",
+   "at": "2026-12-14T18:28:01Z",
+   "type": "note",
+   "who": "romeo",
+   "text": {
+    "tr": "Kendi yorum motorumuz yayında: sayfanın altında GitHub ile giriş, yanıtlar ve tepkiler",
+    "en": "Our own comment engine is live: GitHub sign-in, replies and reactions at the bottom of the page"
+   }
+  }
  ],
  "presence": {
-  "gleb": {"zone": "table", "doing": {"tr": "Ofis sahnesini kuruyor", "en": "Building the office scene"}},
-  "sude": {"zone": "table", "doing": {"tr": "Sınava çalışıyor, bugün meşgul", "en": "Studying for her exam, busy today"}}
+  "gleb": {
+   "zone": "table",
+   "doing": {
+    "tr": "Ofis sahnesini kuruyor",
+    "en": "Building the office scene"
+   }
+  },
+  "sude": {
+   "zone": "table",
+   "doing": {
+    "tr": "Sınava çalışıyor, bugün meşgul",
+    "en": "Studying for her exam, busy today"
+   }
+  }
  }
 }
