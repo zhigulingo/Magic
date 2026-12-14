@@ -6,6 +6,7 @@ import { drawLandscape } from './landscape.js';
 import { initPreview } from './preview.js';
 import { initGate } from './gate.js';
 import { getLang, setLang } from './i18n.js';
+import { initCta } from './cta.js';
 
 const sky = document.getElementById('land');
 drawLandscape(sky);
@@ -15,3 +16,4 @@ document.querySelectorAll('[data-page-locale]').forEach((b) => {
   b.addEventListener('click', () => setLang(b.dataset.pageLocale));
 });
 initGate(sky);
+initCta();

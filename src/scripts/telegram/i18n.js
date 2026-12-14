@@ -94,6 +94,10 @@ const COPY = {
     'toast.code': 'Код скопирован',
     'toast.nomp4': 'Загрузите MP4 для просмотра в плеере',
     'copy.prompt': 'Скопируйте текст',
+    'cta.hey': 'Псс!',
+    'cta.text': 'Загляни в наш CEO-дашборд →',
+    'cta.label': 'Открыть CEO-дашборд Creator Team',
+    'cta.close': 'Скрыть',
   },
   en: {
     'doc.title': 'Creator Team — Telegram link preview',
@@ -185,6 +189,10 @@ const COPY = {
     'toast.code': 'Code copied',
     'toast.nomp4': 'Download the MP4 to watch it in a player',
     'copy.prompt': 'Copy the text',
+    'cta.hey': 'Psst!',
+    'cta.text': 'Peek into our CEO dashboard →',
+    'cta.label': 'Open the Creator Team CEO dashboard',
+    'cta.close': 'Hide',
   },
   tr: {
     'doc.title': 'Creator Team — Telegram bağlantı önizlemesi',
@@ -277,6 +285,10 @@ const COPY = {
     'toast.code': 'Kod kopyalandı',
     'toast.nomp4': 'Oynatıcıda izlemek için MP4’ü indir',
     'copy.prompt': 'Metni kopyala',
+    'cta.hey': 'Pst!',
+    'cta.text': 'CEO panelimize göz at →',
+    'cta.label': 'Creator Team CEO panelini aç',
+    'cta.close': 'Gizle',
   },
 };
 

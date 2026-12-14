@@ -96,6 +96,7 @@ export function initGate(sky) {
     clearTimeout(timer);
     document.documentElement.classList.remove('pending-gate');
     gate.remove();
+    document.dispatchEvent(new Event('gate:open')); // the page is visible now (see cta.js)
     const main = document.querySelector('main');
     main.tabIndex = -1;
     main.focus({ preventScroll: true });
