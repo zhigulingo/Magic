@@ -56,10 +56,10 @@ def today():
 
 
 def latest(account):
-    """The newest snapshot of the series tied to a social account, or None."""
+    """The newest snapshot of the series tied to a social account (with the series' unit), or None."""
     for s in load("metrics").get("series", []):
         if s.get("account") == account and s.get("points"):
-            return s["points"][-1]
+            return {**s["points"][-1], "unit": s.get("unit", {})}
     return None
 
 

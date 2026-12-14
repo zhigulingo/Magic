@@ -147,7 +147,7 @@ def social(lang, t):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
         n = dashboard.latest(acc["id"])
         count = (f'<em class="soc-n">{esc(dashboard.fmt(n["value"], lang, n.get("approx")))}'
-                 f'<small>{esc(t["followers"])}</small></em>') if n else ""
+                 f'<small>{esc(n["unit"].get(lang, t["followers"]))}</small></em>') if n else ""
         if href:
             out.append(f'<li><a class="soc" href="{esc(href)}" target="_blank" rel="noopener noreferrer">{icon}<span>{label}</span>{count}</a></li>')
         else:

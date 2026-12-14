@@ -96,6 +96,10 @@
    "metric_label": {
     "tr": "Gleb · GitHub",
     "en": "Gleb · GitHub"
+   },
+   "metric_unit": {
+    "tr": "açık repo",
+    "en": "public repos"
    }
   },
   {

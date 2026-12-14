@@ -8,8 +8,9 @@ token are skipped, so the script is safe to run anywhere.
 
     IG_TOKEN_SUDE=… python3 tools/social.py
 
-GitHub: accounts with "auto": {"github": ["login", ...]} get the sum of their public
-followers, read from the GitHub API (in Actions with the workflow's own token).
+GitHub: accounts with "auto": {"github": ["login", ...]} get the number of public
+repositories across those logins, read from the GitHub API (in Actions with the
+workflow's own token).
 
 LinkedIn offers no API for personal profile followers, and X charges for search, so those
 come in through the ingest hook (tools/ingest.py) from whatever agent watches them.
@@ -43,8 +44,8 @@ def series_for(metrics, acc):
         if s.get("account") == acc["id"]:
             return s
     label = acc.get("metric_label") or {k: v.title() for k, v in acc["label"].items()}
-    s = {"id": acc["id"], "account": acc["id"], "label": label,
-         "unit": {"tr": "takipçi", "en": "followers"}, "points": []}
+    unit = acc.get("metric_unit") or {"tr": "takipçi", "en": "followers"}
+    s = {"id": acc["id"], "account": acc["id"], "label": label, "unit": unit, "points": []}
     metrics["series"].append(s)
     return s
 
@@ -85,8 +86,8 @@ def github(acc, logins, metrics):
         repos += int(user.get("public_repos", 0))
     s = series_for(metrics, acc)
     today = dashboard.today()
-    s["points"] = [p for p in s["points"] if p["date"] != today] + [{"date": today, "value": total}]
-    print(f"{acc['id']}: {'+'.join(logins)} {total} followers, {repos} public repos")
+    s["points"] = [p for p in s["points"] if p["date"] != today] + [{"date": today, "value": repos}]
+    print(f"{acc['id']}: {'+'.join(logins)} {repos} public repos, {total} followers")
 
 
 def main():

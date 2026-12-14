@@ -46,13 +46,13 @@
     "en": "Gleb · GitHub"
    },
    "unit": {
-    "tr": "takipçi",
-    "en": "followers"
+    "tr": "açık repo",
+    "en": "public repos"
    },
    "points": [
     {
      "date": "2026-12-14",
-     "value": 0
+     "value": 14
     }
    ]
   }
