@@ -70,6 +70,22 @@ def logo(scale=4):
     im.resize((32 * scale, 32 * scale), Image.NEAREST).save(OUT / "logo.png", optimize=True)
 
 
+def sparkle_gif(scale=3):
+    """The site's animated 8-bit ✨ (src/images/sparkle.png, the favicon's frames) as a GIF:
+    mail clients drop SVG and CSS animation, but play GIFs. Flare row, then twinkle row,
+    100 ms a frame, on the paper colour so the soft glow has no halo."""
+    sheet = Image.open(ROOT / "src" / "images" / "sparkle.png").convert("RGBA")
+    grid = sheet.height // 2
+    frames = []
+    for row in range(2):
+        for i in range(sheet.width // grid):
+            f = Image.new("RGBA", (grid, grid), PAPER)
+            f.alpha_composite(sheet.crop((i * grid, row * grid, (i + 1) * grid, (row + 1) * grid)))
+            frames.append(f.convert("RGB").resize((grid * scale, grid * scale), Image.NEAREST))
+    frames[0].save(OUT / "sparkle.gif", save_all=True, append_images=frames[1:], duration=100, loop=0,
+                   optimize=True, disposal=1)
+
+
 def tile(name, img, bg, pixel=True):
     t = Image.new("RGB", (TILE, TILE), bg)
     w, h = img.size
@@ -90,6 +106,7 @@ def assets(picture):
     hero = Image.open(picture).convert("RGB")
     hero.save(OUT / "hero.jpg", "JPEG", quality=84, optimize=True, progressive=True)
     logo()
+    sparkle_gif()
     objs = ROOT / "tools" / "art" / "sprites" / "objects"
     sprite = lambda n: Image.open(objs / f"{n}.png").convert("RGBA")
     # soft tints of the /telegram/ page (its option cards, the sunset, the night sky)
@@ -186,7 +203,8 @@ def page(tiles):
 
 <tr><td style="padding:10px 4px 24px">
   <p style="margin:0;font:700 16px/1.4 {FONT};color:{INK}">Gleb</p>
-  <p style="margin:0;font:13px/1.4 {FONT};color:#8a8a96">Kurucu ortak, Creator Team</p>
+  <p style="margin:0;font:13px/18px {FONT};color:#8a8a96">Kurucu ortak, <img src="{BASE}sparkle.gif" width="18" height="18" alt="✨"
+    style="display:inline-block;vertical-align:-4px;border:0;margin:0 2px 0 1px">Magic team</p>
 </td></tr>
 <tr><td style="padding:0 4px;border-top:1px solid {LINE}">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin-top:18px"><tr>
