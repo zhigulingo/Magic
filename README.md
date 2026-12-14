@@ -7,7 +7,7 @@ pixel-art office scene. Live at **https://girisimciler.zgo.design/** (TR) and `/
 
 ```
 src/                     sources (readable, formatted with Prettier)
-  scripts/               ES modules: main.js → config, countdown, chat, office (live layer), sparkle, pan
+  scripts/               ES modules: main.js → config, countdown, chat, office, comments (GirCo), sparkle, pan
     telegram/            /telegram/: landscape, preview, gate (entry quiz), boot (before first paint)
   styles/site.css        all styles of the main page (telegram.css: the /telegram/ page)
   telegram/              /telegram/ template (index.html with {{asset}} slots) and its media
@@ -66,6 +66,15 @@ python3 tools/build.py
 ```
 
 With reduced motion, stars, pins and LEDs stay still and text appears without typing.
+
+## GirCo comments plugin
+
+The public comments section on the Turkish and English launch pages is the site's GirCo plugin.
+It calls `https://comments.zgo.design/comments?page=office` from the browser with the site's origin
+and credentialed fetches. GitHub sign-in is a top-level navigation to the GirCo OAuth endpoint;
+OAuth client credentials stay on the server and are never embedded in this repository. The widget
+renders comment text as text (not HTML), uses first-party CSS, and does not load third-party avatars.
+The main-page Content Security Policy allows only the GirCo API as an additional `connect-src` host.
 
 ## Build-in-public panel
 
