@@ -100,7 +100,7 @@ Nothing on the panel is typed in by hand. It fills itself from:
 **Walking agents.** The robots in `data/agents.json` stroll about Gleb's side of the office
 (`src/scripts/walkers.js`), each on the walkway its `walk` names (`walkways` in `src/images/office.json`,
 in scene pixels: x from, x to, floor y). A robot appears once Graphic Magic delivers its walk cycle,
-`tools/art/sprites/agents/<id>-walk.png`: 4 frames of 24x24 at the scene's pixel pitch (96x24),
+`tools/art/sprites/agents/<id>-walk.png`: 4 frames of 120x120 (480x120, the v4 sprite pitch; 24x24 scene units),
 side view facing right, transparent. Until then nothing is drawn.
 
 Scheduled jobs (`.github/workflows/`):

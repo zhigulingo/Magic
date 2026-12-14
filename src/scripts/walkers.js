@@ -4,7 +4,7 @@
  * there and back, turns at the ends and now and then stops for a moment. Only agents whose
  * walk cycle Graphic Magic delivered are in the markup. With reduced motion they stand still.
  */
-const W = 24; // sprite width in scene px
+const W = 24; // sprite width in scene units (of 320)
 const REST_MS = [1200, 3200];
 
 export function initWalkers() {
