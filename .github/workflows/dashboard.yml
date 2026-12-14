@@ -1,0 +1,62 @@
+# Keeps the build-in-public panel current without anyone typing numbers:
+# - daily: Instagram followers and posts (tools/social.py) and the GitHub activity window
+# - on a repository_dispatch "dashboard" event: data pushed by an agent (tools/ingest.py)
+# then rebuilds the site, commits, and mirrors everything into Notion.
+name: dashboard
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  repository_dispatch:
+    types: [dashboard]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-commits
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the panel reads 30 days of git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install build tools (pinned, same as local builds)
+        run: |
+          pip install pillow==13.0.0
+          npm ci
+      - name: Apply data sent by an agent
+        if: github.event_name == 'repository_dispatch'
+        run: python3 tools/ingest.py
+      - name: Collect from social accounts
+        env:
+          IG_TOKEN_SUDE: ${{ secrets.IG_TOKEN_SUDE }}
+          IG_TOKEN_PROJECT: ${{ secrets.IG_TOKEN_PROJECT }}
+        run: python3 tools/social.py
+      - name: Rebuild the site
+        run: python3 tools/build.py
+      - name: Commit if anything changed
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "data: dashboard update (${{ github.event_name }})"
+          git push
+      - name: Mirror into Notion
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
+        run: python3 tools/notion_sync.py

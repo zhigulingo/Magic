@@ -11,6 +11,8 @@ in the browser from data/news.json. Update the data with this CLI, then rebuild:
     python3 tools/dashboard.py show
 """
 import argparse
+import functools
+import subprocess
 import datetime as dt
 import html
 import json
@@ -27,11 +29,15 @@ COPY = {
     "tr": dict(kick="PANEL · BUILD IN PUBLIC", title="Rakamlarla", week="7 günde", first="ilk ölçüm",
                plan="Plan", plan_unit="görev bitti", roadmap="Yol haritası", roadmap_unit="hedef tamam",
                posts="Gönderiler", published="Yayında", planned="Planlanan", news="Gündem",
-               news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →"),
+               news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →",
+               ship="Geliştirme", ship_src="GitHub · son değişiklikler", commits="commit · 7 günde",
+               repo="GitHub · Magic"),
     "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot",
                plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
                posts="Posts", published="Published", planned="Planned", news="On the radar",
-               news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →"),
+               news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →",
+               ship="Shipping", ship_src="GitHub · latest changes", commits="commits · 7 days",
+               repo="GitHub · Magic"),
 }
 
 
@@ -93,6 +99,34 @@ def spark(points, w=96, h=24):
             f'<polyline points="{pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>')
 
 
+@functools.lru_cache(maxsize=None)
+def activity(days=30):
+    """What the team shipped, from the repository's own history (no API, no token).
+
+    Data refreshes and bot commits are left out. Returns daily commit counts for the last
+    `days` days and the latest changes, newest first; None outside a git checkout."""
+    fmt_ = "%H%x1f%an%x1f%ae%x1f%aI%x1f%s%x1f%(trailers:key=Co-Authored-By,valueonly,separator=;)%x1e"
+    try:
+        log = subprocess.run(["git", "log", f"--since={days + 1}.days", f"--format={fmt_}"], cwd=ROOT,
+                             capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    commits = []
+    for rec in filter(None, (r.strip("\n") for r in log.split("\x1e"))):
+        sha, name, email, when, subject, coauthors = (rec.split("\x1f") + [""] * 6)[:6]
+        if "github-actions" in email or subject.startswith("data:"):
+            continue
+        who = "Claude" if "anthropic" in email or "Claude" in coauthors else name
+        commits.append({"sha": sha, "who": who, "date": when[:10], "subject": subject})
+    end = dt.date.today()
+    daily = [{"date": (end - dt.timedelta(days=i)).isoformat(), "value": 0} for i in range(days - 1, -1, -1)]
+    index = {d["date"]: d for d in daily}
+    for c in commits:
+        if c["date"] in index:
+            index[c["date"]]["value"] += 1
+    return {"daily": daily, "commits": commits}
+
+
 # --- markup -----------------------------------------------------------------
 def esc(s):
     return html.escape(str(s), quote=True)
@@ -114,6 +148,10 @@ def metrics_html(lang, office):
         change = t["first"] if d is None else f"{'+' if d >= 0 else '−'}{fmt(abs(d), lang)} {t['week']}"
         out.append(tile(s["label"][lang], fmt(pts[-1]["value"], lang, pts[-1].get("approx")),
                         f"{s['unit'][lang]} · {change}", spark(pts)))
+    act = activity()
+    if act and act["commits"]:
+        week = sum(d["value"] for d in act["daily"][-7:])
+        out.append(tile(t["repo"], str(week), t["commits"], spark(act["daily"])))
     tasks = office.get("tasks", [])
     if tasks:
         done = sum(1 for x in tasks if x.get("status") == "done")
@@ -144,6 +182,22 @@ def posts_html(lang):
             f'<ol class="dash-list">{"".join(rows)}</ol></div>')
 
 
+def shipping_html(lang):
+    t = COPY[lang]
+    act = activity()
+    repo = load("team").get("repo", "")
+    if not act or not act["commits"]:
+        return ""
+    rows = []
+    for c in act["commits"][:6]:
+        link = f'https://github.com/{repo}/commit/{c["sha"]}' if repo else ""
+        title = f'<a href="{esc(link)}" target="_blank" rel="noopener noreferrer">{esc(c["subject"])}</a>' if link else esc(c["subject"])
+        rows.append(f'<li><b>{esc(c["who"])}</b> {title} <time datetime="{esc(c["date"])}">'
+                    f'{esc(c["date"][8:10])}.{esc(c["date"][5:7])}</time></li>')
+    return (f'<div class="dash-col"><h3 class="dash-h">{t["ship"]} <small>{t["ship_src"]}</small></h3>'
+            f'<ol class="dash-list dash-ship">{"".join(rows)}</ol></div>')
+
+
 def news_item(n, t):
     return (f'<li><a href="{esc(n["url"])}" target="_blank" rel="noopener noreferrer">{esc(n["title"])}</a> '
             f'<span class="dash-meta">{n["points"]} {t["points"]} · '
@@ -163,7 +217,7 @@ def news_html(lang):
 def section(lang, office):
     """The whole panel; empty parts are left out."""
     t = COPY[lang]
-    cols = posts_html(lang) + news_html(lang)
+    cols = posts_html(lang) + shipping_html(lang) + news_html(lang)
     body = metrics_html(lang, office) + (f'<div class="dash-cols">{cols}</div>' if cols else "")
     if not body:
         return ""

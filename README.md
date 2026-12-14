@@ -87,7 +87,19 @@ python3 tools/dashboard.py news
 python3 tools/build.py
 ```
 
+Nothing on the panel is typed in by hand. It fills itself from:
+
+- **GitHub**: commits per day and the latest shipped changes, read from this repository's history at
+  build time (data refreshes and bot commits are left out).
+- **Instagram** (`tools/social.py`): followers and new posts of every account in `data/team.json` with
+  an `auto.instagram_token` secret name (Instagram API with Instagram Login; a professional account).
+- **Agents** (`tools/ingest.py`): anything with a GitHub token for this repository (Instinct, ChatGPT,
+  n8n, Zapier, a Shortcut) sends a `repository_dispatch` event `dashboard` with a metric, post, log event
+  or presence; see the docstring for the payload. Malformed payloads are rejected whole.
+
 Scheduled jobs (`.github/workflows/`):
+
+- `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.
 
 - `news.yml`, every 3 hours: refreshes `data/news.json`; the page re-reads it in the browser.
 - `notion.yml`, on every data change and daily: mirrors the log, plan, roadmap, posts and every
