@@ -1,13 +1,13 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-14T13:57:11Z",
+ "fetched": "2026-12-15T11:59:08Z",
  "items": [
   {
    "id": "50869724",
    "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
    "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "points": 665,
-   "comments": 218,
+   "points": 699,
+   "comments": 258,
    "at": "2026-12-12T21:18:38Z",
    "topic": "AI agents"
   },
@@ -15,8 +15,8 @@
    "id": "50883914",
    "title": "Young viewers are losing interest in AI-made content",
    "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
-   "points": 534,
-   "comments": 673,
+   "points": 577,
+   "comments": 802,
    "at": "2026-12-14T01:37:28Z",
    "topic": "AI content"
   },
@@ -24,8 +24,8 @@
    "id": "50879674",
    "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
    "url": "https://www.air.security/blog-posts/ai-hulud",
-   "points": 103,
-   "comments": 70,
+   "points": 106,
+   "comments": 75,
    "at": "2026-12-13T18:47:49Z",
    "topic": "AI agents"
   },
@@ -33,9 +33,18 @@
    "id": "50830140",
    "title": "Google AI Ultra plan in eligible coding agents",
    "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
-   "points": 95,
+   "points": 96,
    "comments": 108,
    "at": "2026-12-09T22:38:06Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50899739",
+   "title": "Brazil's Nubank will provide an MCP server for AI agents",
+   "url": "https://nu-mcp.nubank.com.br/?lang=en",
+   "points": 65,
+   "comments": 29,
+   "at": "2026-12-15T01:24:02Z",
    "topic": "AI agents"
   },
   {
@@ -45,15 +54,6 @@
    "points": 58,
    "comments": 36,
    "at": "2026-12-08T12:47:36Z",
-   "topic": "AI agents"
-  },
-  {
-   "id": "50866957",
-   "title": "Show HN: I left AI agents running for 15 days to build a video codec",
-   "url": "https://cribbinsb.github.io/nanocodec/",
-   "points": 22,
-   "comments": 3,
-   "at": "2026-12-12T16:36:49Z",
    "topic": "AI agents"
   }
  ]
