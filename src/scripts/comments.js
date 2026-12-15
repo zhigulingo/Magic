@@ -37,10 +37,10 @@ const COPY = {
     requestError: 'İşlem tamamlanamadı. Lütfen tekrar dene.',
     tooLong: 'Yorum en fazla 3000 karakter olabilir.',
     badgeIn: 'GitHub ile giriş',
-    writeOut: 'Yorum yazmak için GitHub ile giriş yap…',
+    writeOut: 'Yazmak için giriş yap…',
     repos: 'repo',
     followers: 'takipçi',
-    since: (y) => `${y} yılından beri GitHub'da`,
+    since: (y) => `${y}`,
     dateLocale: 'tr-TR',
   },
   en: {
@@ -76,10 +76,10 @@ const COPY = {
     requestError: 'That action did not work. Please try again.',
     tooLong: 'Comments can be up to 3000 characters.',
     badgeIn: 'Sign in with GitHub',
-    writeOut: 'Sign in with GitHub to write…',
+    writeOut: 'Sign in to write…',
     repos: 'repos',
     followers: 'followers',
-    since: (y) => `on GitHub since ${y}`,
+    since: (y) => `since ${y}`,
     dateLocale: 'en',
   },
 };
@@ -291,17 +291,19 @@ export function initComments() {
     return relative.format(0, 'minute');
   };
 
+  // A comment from GitHub is one line in the stream, like the office's own events: the avatar
+  // where an event has its icon, then the login, the activity marker, the text and the time, with
+  // small reactions and Reply at the end.
   function renderComment(item, children) {
     const id = String(item.id ?? '');
     const author = typeof item.login === 'string' && item.login ? item.login : 'GitHub';
-    const card = node('article', `girco-comment${item.hidden ? ' is-hidden' : ''}`);
+    const card = node('article', `girco-comment girco-line${item.hidden ? ' is-hidden' : ''}`);
     card.dataset.commentId = id;
 
-    const heading = node('header', 'girco-comment-head');
     const avatar = node('span', 'girco-avatar');
     avatar.setAttribute('aria-hidden', 'true');
     avatar.append(brandAvatar());
-    const identity = node('div', 'girco-identity');
+    const line = node('p', 'girco-line-text');
     if (LOGIN.test(author)) {
       avatar.dataset.gh = author;
       const name = node('a', 'girco-author', author);
@@ -310,26 +312,28 @@ export function initComments() {
       name.rel = 'noopener noreferrer';
       const marker = node('span', 'girco-marker');
       marker.dataset.gh = author;
-      identity.append(name, marker);
+      line.append(name, marker);
     } else {
-      identity.append(node('strong', 'girco-author', author));
+      line.append(node('strong', 'girco-author', author));
     }
-    const created = dateLabel(item.created, copy.dateLocale);
-    if (created) {
-      const time = node('time', 'girco-date', created);
-      time.dateTime = String(item.created);
-      identity.append(time);
+    if (item.hidden && data.admin) line.append(node('span', 'girco-hidden-badge', copy.hidden));
+    line.append(node('span', 'girco-comment-body', typeof item.body === 'string' ? item.body : ''));
+    const stamp = Date.parse(item.created) || Number(item.created) || 0;
+    if (stamp) {
+      const iso = new Date(stamp).toISOString();
+      const time = node('time', 'girco-date', ago(iso));
+      time.dateTime = iso;
+      time.title = dateLabel(iso, copy.dateLocale);
+      line.append(time);
     }
-    heading.append(avatar, identity);
-    if (item.hidden && data.admin) heading.append(node('span', 'girco-hidden-badge', copy.hidden));
 
-    const body = node('div', 'girco-comment-body', typeof item.body === 'string' ? item.body : '');
-    const controls = node('div', 'girco-comment-actions');
+    const controls = node('span', 'girco-comment-actions');
     const reactions = Array.isArray(item.reactions) ? item.reactions : [];
     const reactionLabels = [copy.like, copy.heart, copy.rocket];
     EMOJIS.forEach((emoji, index) => {
       const reaction = reactions.find((candidate) => candidate.emoji === emoji);
       const total = Number(reaction?.total) || 0;
+      if (!data.login && !total) return; // logged out: only the reactions someone gave
       const button = actionButton(`${emoji} ${total || ''}`.trim(), 'react', 'girco-reaction');
       button.dataset.id = id;
       button.dataset.emoji = emoji;
@@ -338,9 +342,8 @@ export function initComments() {
       button.setAttribute('aria-pressed', String(Boolean(reaction?.mine)));
       controls.append(button);
     });
-
     if (data.login && !item.hidden) {
-      const reply = actionButton(copy.reply, 'reply', 'girco-button girco-button-quiet');
+      const reply = actionButton(copy.reply, 'reply', 'girco-line-action');
       reply.dataset.id = id;
       controls.append(reply);
     }
@@ -348,15 +351,16 @@ export function initComments() {
       const moderate = actionButton(
         item.hidden ? copy.show : copy.hide,
         item.hidden ? 'show' : 'hide',
-        'girco-button girco-button-quiet',
+        'girco-line-action',
       );
       moderate.dataset.id = id;
       controls.append(moderate);
     }
+    if (controls.childElementCount) line.append(controls);
 
-    card.append(heading, body, controls);
-    const wrap = node('div', 'girco-reply-wrap');
-    card.append(wrap);
+    const main = node('div', 'girco-line-main');
+    main.append(line, node('div', 'girco-reply-wrap'));
+    card.append(avatar, main);
 
     const article = node('li', 'girco-node');
     article.append(card);

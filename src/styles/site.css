@@ -274,6 +274,94 @@ a {
 .stream .girco-thread {
   max-height: min(520px, 64vh);
 }
+/* comments from GitHub in the stream: one line like the events, the avatar in place of the icon */
+.girco-comment.girco-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px 6px 8px;
+  border: 0;
+  border-left: 3px solid #e8b04a;
+  background: rgba(232, 176, 74, 0.06);
+}
+.girco-line .girco-avatar {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  border: 1px solid #e8b04a;
+}
+.girco-line .girco-avatar-star {
+  width: 12px;
+  height: 12px;
+}
+.girco-line-main {
+  flex: 1;
+  min-width: 0;
+}
+.girco-line-text {
+  margin: 2px 0 0;
+  font: 400 13px/1.45 var(--text);
+  color: #e4dfe8;
+  overflow-wrap: anywhere;
+}
+.girco-line .girco-author {
+  font: 700 12px/1.45 var(--pixel);
+  color: #ffc46b;
+  margin-right: 6px;
+}
+.girco-line .girco-marker {
+  margin-right: 6px;
+  color: #8a8276;
+  font-size: 10px;
+}
+.girco-line .girco-comment-body {
+  white-space: pre-wrap;
+  color: #f1ece4;
+}
+.girco-line .girco-date {
+  margin-left: 6px;
+  color: #8a8276;
+  font: 400 12px/1.45 var(--pixel);
+}
+.girco-line .girco-hidden-badge {
+  margin: 0 6px 0 0;
+}
+.girco-line .girco-comment-actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 0 0 0 8px;
+  vertical-align: middle;
+}
+.girco-line .girco-reaction {
+  min-height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  font-size: 11px;
+  line-height: 20px;
+}
+.girco-line-action {
+  border: 0;
+  background: none;
+  padding: 0 4px;
+  color: #c9a76b;
+  font: 400 12px/22px var(--pixel);
+  cursor: pointer;
+}
+.girco-line-action:hover {
+  color: var(--gold);
+  text-decoration: underline;
+}
+.girco-comment.girco-line.is-hidden {
+  border-left-color: var(--red-hi);
+  opacity: 0.74;
+}
+.stream .girco-thread-nested {
+  margin: 4px 0 0 30px;
+  padding-left: 0;
+  border-left: 0;
+}
 /* our own news in the stream: an icon, a system line in the pixel font, the kind's colour */
 .girco-event {
   --kind: #8a8276;
