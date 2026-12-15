@@ -33,6 +33,9 @@ const ANCHOR = {
   note: [60, 40],
 };
 
+// above the timer (clock box 126..192 x 108..142 in the 320x200 scene): centre x, card bottom y
+const CENTER = [159, 106];
+
 const COPY = {
   tr: {
     who: {
@@ -232,6 +235,13 @@ export function initOffice({ office, base }) {
     if (!unit) return;
     const left = root.scrollLeft / unit;
     const right = (root.scrollLeft + root.clientWidth) / unit;
+    if (card.classList.contains('is-center')) {
+      // centred on the timer; on a panned phone it stays inside the visible part
+      const half = 0.18 * 320; // half the widest centred card (max-width: 36cqw)
+      const x = Math.max(left + 3 + half, Math.min(anchorX, right - 3 - half));
+      card.style.setProperty('--x', x.toFixed(1));
+      return;
+    }
     const x = Math.max(left + 3, Math.min(anchorX, right - 0.44 * 320 - 3));
     card.style.setProperty('--x', x.toFixed(1));
   };
@@ -244,13 +254,16 @@ export function initOffice({ office, base }) {
     }
     busy = true;
     const zone = ZONE[ev.type] || 'note';
-    const [x, y] = ANCHOR[zone];
+    // news about both founders lands in the middle, above the timer, not in one of the offices
+    const both = ev.who === 'team';
+    const [x, y] = both ? CENTER : ANCHOR[zone];
     anchorX = x;
-    placeCard();
+    card.classList.toggle('is-center', both);
     card.style.setProperty('--y', y);
     card.dataset.zone = zone;
     card.querySelector('[data-card-head]').textContent = t.head[ev.type] || t.head.note;
     card.hidden = false;
+    placeCard();
     requestAnimationFrame(() => card.classList.add('on'));
     type(card.querySelector('[data-card-body]'), titleOf(ev), () => {
       setTimeout(() => {
@@ -328,12 +341,18 @@ export function initOffice({ office, base }) {
     li.append(who, ` «${text.length > 90 ? `${text.slice(0, 89)}…` : text}» `, a, ' ', time);
     return li;
   };
+  // beside the comments on wide screens the log has room for more lines
+  const wide = matchMedia('(min-width: 1080px)');
   const renderFeed = () => {
     const list = document.querySelector('[data-feed]');
     if (!list) return;
-    const rows = [...data.events.slice(-4).map((ev) => ({ at: ev.at, ev })), ...comments.map((c) => ({ at: c.at, c }))]
+    const count = wide.matches ? 10 : 5;
+    const rows = [
+      ...data.events.slice(-(count - 1)).map((ev) => ({ at: ev.at, ev })),
+      ...comments.map((c) => ({ at: c.at, c })),
+    ]
       .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0))
-      .slice(0, 5);
+      .slice(0, count);
     const items = rows.map(({ ev, c }) => {
       if (c) return commentRow(c);
       const li = document.createElement('li');
@@ -358,6 +377,7 @@ export function initOffice({ office, base }) {
     });
     list.replaceChildren(...items);
   };
+  wide.addEventListener?.('change', () => renderFeed());
   document.addEventListener('girco:comments', (e) => {
     comments = Array.isArray(e.detail) ? e.detail.filter((c) => c && typeof c.at === 'string') : [];
     renderFeed();

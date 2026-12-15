@@ -290,15 +290,15 @@ def page(lang, a, data, *, static_card=False):
   </div>
   <figure class="stage">
     {scene}
-    {office.feed(lang, data)}
     <figcaption class="sr-only"><span role="timer" aria-live="off" data-timer-text>{esc(t['timer'])}</span></figcaption>
   </figure>
   <div class="follow">
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
     <ul class="socials">{social(lang, t)}</ul>
   </div>
+  <div class="hero-feed">{office.feed(lang, data)}</div>
+  {talk(lang, t)}
 </main>
-{talk(lang, t)}
 {dashboard.numbers(lang, data)}
 {dashboard.section(lang, data, a)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>

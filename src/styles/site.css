@@ -182,7 +182,7 @@ a {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'stage' 'follow';
+  grid-template-areas: 'copy' 'stage' 'feed' 'follow' 'talk';
   gap: clamp(16px, 3vw, 28px);
   padding: clamp(20px, 4vw, 40px) var(--pad) clamp(28px, 4vw, 48px);
   max-width: 1520px;
@@ -205,6 +205,20 @@ a {
 .follow {
   grid-area: follow;
   text-align: center;
+}
+/* the office log and the comments: under the scene on phones, side by side from 1080px */
+.hero-feed {
+  grid-area: feed;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  margin-top: calc(-1 * clamp(6px, 2vw, 18px));
+}
+.hero .talk {
+  grid-area: talk;
+  padding: 0;
+  max-width: none;
+  min-width: 0;
 }
 
 .kick {
@@ -469,6 +483,15 @@ h1 em {
 .scene-card.on {
   opacity: 1;
   transform: translate(0, -100%);
+}
+/* news about both founders: centred above the timer */
+.scene-card.is-center {
+  max-width: 36cqw;
+  transform: translate(-50%, -92%);
+  transform-origin: center bottom;
+}
+.scene-card.is-center.on {
+  transform: translate(-50%, -100%);
 }
 .scene-card b {
   display: block;
@@ -1403,8 +1426,8 @@ a.girco-author:hover {
 @media (min-width: 1080px) {
   .hero {
     grid-template-columns: minmax(320px, 5fr) minmax(0, 8fr);
-    grid-template-areas: 'copy stage' 'follow stage';
-    grid-template-rows: auto 1fr;
+    grid-template-areas: 'copy stage' 'follow stage' 'talk feed';
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     column-gap: clamp(28px, 4vw, 64px);
   }
@@ -1433,6 +1456,29 @@ a.girco-author:hover {
   }
   .stage {
     align-items: flex-end;
+  }
+  .hero-feed {
+    align-self: stretch;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+  .hero-feed .feed {
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .hero .talk h2 {
+    margin-bottom: 4px;
+  }
+  .hero .talk .talk-lead {
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  .hero .talk-thread {
+    max-width: none;
+  }
+  .hero .girco-thread {
+    max-height: min(300px, 40vh);
   }
 }
 
