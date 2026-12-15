@@ -25,6 +25,7 @@ new event.
 import argparse
 import datetime as dt
 import html
+import re
 import json
 import pathlib
 
@@ -211,6 +212,11 @@ def scene(lang, img_url, urls=None):
                   for who, d, label in (("gleb", -1, "‹ GLEB"), ("sude", 1, "SUDE ›")))
     return (f'<div class="scene-wrap"><div class="scene" data-scene-pan><div class="scene-frame">{snaps}<img class="scene-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
             + "".join(o) + f"</div></div>{pan}</div>")
+
+
+def feed_list(lang, d):
+    """The latest log lines as a plain list: what the page shows before (or without) JavaScript."""
+    return re.search(r'<ol.*</ol>', feed(lang, d), re.S).group(0)
 
 
 def feed(lang, d):

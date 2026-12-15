@@ -73,9 +73,12 @@ The public comments section on the Turkish and English launch pages is the site'
 It calls `https://comments.zgo.design/comments?page=office` from the browser with the site's origin
 and credentialed fetches. GitHub sign-in is a top-level navigation to the GirCo OAuth endpoint;
 OAuth client credentials stay on the server and are never embedded in this repository. The widget
-renders comment text as text (not HTML) and uses first-party CSS. The section sits right under the
-office: messages first (oldest at the top, newest by the one-line composer), and the three latest
-comments also run in the office feed (`girco:comments` event, read by office.js).
+renders comment text as text (not HTML) and uses first-party CSS. It is one stream with the office
+log, "In the office now", under the office: office.js hands its latest events to comments.js
+(`office:events`), which draws them as system lines (an icon per kind, the pixel font, the kind's
+colour) between the comments, oldest first, newest by the one-line composer. Without JavaScript
+the latest log lines stay. The page order is: office, beside it the follow buttons and all metrics;
+then the stream; then posts, shipping and news; then the agent team.
 
 Each commenter gets their public GitHub avatar and an activity marker (public repos, followers, year
 the account was made), read in the browser from `api.github.com/users/<login>` and cached for a day

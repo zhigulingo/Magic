@@ -233,20 +233,20 @@ def agents_html(lang, urls=None):
 
 
 def numbers(lang, office):
-    """Every metric in one row, right under the office: followers, GitHub, plan, roadmap."""
+    """Every metric in one compact block beside the office: followers, GitHub, plan, roadmap."""
     t = COPY[lang]
     tiles = metrics_html(lang, office)
     if not tiles:
         return ""
-    return (f'<section class="dash dash-top" aria-labelledby="dash-h"><p class="kick">{t["kick"]}</p>'
-            f'<h2 id="dash-h">{t["title"]}</h2>{tiles}</section>')
+    return (f'<section class="hero-nums" aria-labelledby="dash-h">'
+            f'<h2 id="dash-h" class="kick">{t["title"]} · {t["kick"].split("·")[-1].strip()}</h2>{tiles}</section>')
 
 
 def section(lang, office, urls=None):
-    """The rest of the panel, under the comments: agents, posts, shipping, news; empty parts are left out."""
+    """The rest of the panel, under the office stream: posts, shipping, news, then the agents."""
     t = COPY[lang]
     cols = posts_html(lang) + shipping_html(lang) + news_html(lang)
-    body = agents_html(lang, urls) + (f'<div class="dash-cols">{cols}</div>' if cols else "")
+    body = (f'<div class="dash-cols">{cols}</div>' if cols else "") + agents_html(lang, urls)
     if not body:
         return ""
     return f'<section class="dash" aria-label="{t["kick"]}">{body}</section>'

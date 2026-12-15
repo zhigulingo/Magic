@@ -324,64 +324,22 @@ export function initOffice({ office, base }) {
     }
     return relative.format(0, 'minute');
   };
-  // the latest comments from the comment section (comments.js) run in the feed too
-  let comments = [];
-  const commentRow = (c) => {
-    const li = document.createElement('li');
-    li.dataset.kind = 'comment';
-    const who = document.createElement('b');
-    who.textContent = c.login;
-    const text = c.body.replace(/\s+/g, ' ').trim();
-    const a = document.createElement('a');
-    a.href = '#talk-h';
-    a.textContent = t.reply;
-    const time = document.createElement('time');
-    time.dateTime = c.at;
-    time.textContent = ago(c.at);
-    li.append(who, ` «${text.length > 90 ? `${text.slice(0, 89)}…` : text}» `, a, ' ', time);
-    return li;
-  };
-  // beside the comments on wide screens the log has room for more lines
-  const wide = matchMedia('(min-width: 1080px)');
+  // The log and the comments share one stream, "In the office now", drawn by comments.js: the
+  // office hands over its latest events, already in the page language. Kept on document too, for
+  // the case comments.js starts listening after the first hand-over.
   const renderFeed = () => {
-    const list = document.querySelector('[data-feed]');
-    if (!list) return;
-    const count = wide.matches ? 10 : 5;
-    const rows = [
-      ...data.events.slice(-(count - 1)).map((ev) => ({ at: ev.at, ev })),
-      ...comments.map((c) => ({ at: c.at, c })),
-    ]
-      .sort((x, y) => (Date.parse(y.at) || 0) - (Date.parse(x.at) || 0))
-      .slice(0, count);
-    const items = rows.map(({ ev, c }) => {
-      if (c) return commentRow(c);
-      const li = document.createElement('li');
-      li.dataset.kind = ZONE[ev.type] || 'note';
-      const who = document.createElement('b');
-      const time = document.createElement('time');
-      who.textContent = t.who[ev.who] || String(ev.who ?? '');
-      time.dateTime = ev.at;
-      time.textContent = ago(ev.at);
-      const verb = (t.line[ev.type] || '').replace('{s}', t.status[ev.to] || '');
-      li.append(who, ` ${verb}${titleOf(ev)} `);
-      if (typeof ev.url === 'string' && ev.url.startsWith('https://')) {
-        const a = document.createElement('a');
-        a.href = ev.url;
-        a.target = '_blank';
-        a.rel = 'noopener noreferrer';
-        a.textContent = t.post;
-        li.append(a, ' ');
-      }
-      li.append(time);
-      return li;
-    });
-    list.replaceChildren(...items);
+    const events = data.events.slice(-12).map((ev) => ({
+      kind: ZONE[ev.type] || 'note',
+      type: String(ev.type || 'note'),
+      who: t.who[ev.who] || String(ev.who ?? ''),
+      text: `${(t.line[ev.type] || '').replace('{s}', t.status[ev.to] || '')}${titleOf(ev)}`,
+      url: typeof ev.url === 'string' && ev.url.startsWith('https://') ? ev.url : '',
+      at: String(ev.at || ''),
+    }));
+    const detail = { events, post: t.post };
+    document.officeEvents = detail;
+    document.dispatchEvent(new CustomEvent('office:events', { detail }));
   };
-  wide.addEventListener?.('change', () => renderFeed());
-  document.addEventListener('girco:comments', (e) => {
-    comments = Array.isArray(e.detail) ? e.detail.filter((c) => c && typeof c.at === 'string') : [];
-    renderFeed();
-  });
 
   /* polling the data file */
   const ingest = (next) => {

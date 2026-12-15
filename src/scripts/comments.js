@@ -13,7 +13,7 @@ const COPY = {
     signedIn: 'Giriş yapıldı:',
     signOut: 'Çıkış yap',
     write: 'Bir yorum bırak',
-    placeholder: 'Fikrini, sorunu ya da bir selamı yaz…',
+    placeholder: 'Mesaj yaz…',
     send: 'Yorumu gönder',
     sending: 'Gönderiliyor…',
     sent: 'Yorum gönderildi.',
@@ -52,7 +52,7 @@ const COPY = {
     signedIn: 'Signed in as',
     signOut: 'Sign out',
     write: 'Leave a comment',
-    placeholder: 'Share an idea, a question, or just say hello…',
+    placeholder: 'Write a message…',
     send: 'Post comment',
     sending: 'Posting…',
     sent: 'Comment posted.',
@@ -178,6 +178,40 @@ function decorate(root, copy, locale) {
   });
 }
 
+/* Office log events in the shared stream: an icon per kind, written as a system line. */
+const ICONS = {
+  task_added: '📋',
+  task_moved: '↪️',
+  doc_added: '📄',
+  milestone_added: '🚩',
+  milestone_done: '🏁',
+  funding: '💰',
+  award: '🏆',
+  status: '📣',
+  note: '✨',
+};
+
+function eventRow(ev, post, ago) {
+  const li = node('li', 'girco-node girco-event');
+  li.dataset.kind = ev.kind;
+  const icon = node('span', 'girco-event-icon', ICONS[ev.type] || ICONS.note);
+  icon.setAttribute('aria-hidden', 'true');
+  const text = node('p', 'girco-event-text');
+  text.append(node('b', 'girco-event-who', ev.who), document.createTextNode(` ${ev.text} `));
+  if (ev.url) {
+    const a = node('a', 'girco-event-link', post);
+    a.href = ev.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    text.append(a, ' ');
+  }
+  const time = node('time', 'girco-event-time', ago(ev.at));
+  time.dateTime = ev.at;
+  text.append(time);
+  li.append(icon, text);
+  return li;
+}
+
 function actionButton(label, action, className = 'girco-button') {
   const button = node('button', className, label);
   button.type = 'button';
@@ -241,6 +275,21 @@ export function initComments() {
   let data = null;
   let notice = copy.loading;
   let loading = false;
+  let office = document.officeEvents || { events: [], post: '' };
+  const relative =
+    typeof Intl.RelativeTimeFormat === 'function' ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }) : null;
+  const ago = (iso) => {
+    const seconds = (Date.parse(iso) - Date.now()) / 1000;
+    if (!relative || Number.isNaN(seconds)) return String(iso).slice(0, 16).replace('T', ' ');
+    for (const [unit, size] of [
+      ['day', 86400],
+      ['hour', 3600],
+      ['minute', 60],
+    ]) {
+      if (Math.abs(seconds) >= size) return relative.format(Math.round(seconds / size), unit);
+    }
+    return relative.format(0, 'minute');
+  };
 
   function renderComment(item, children) {
     const id = String(item.id ?? '');
@@ -354,39 +403,29 @@ export function initComments() {
     const visibleItems = items.filter((item) => item.hidden !== 2 && (data?.admin || !item.hidden));
     const time = (item) => Date.parse(item.created) || Number(item.created) || 0;
     visibleItems.sort((a, b) => time(a) - time(b));
-    let list = null;
-    if (!visibleItems.length && data) {
-      shell.append(node('p', 'girco-empty', copy.empty));
-    } else if (visibleItems.length) {
-      const byId = new Map(visibleItems.map((item) => [String(item.id), { item, children: [] }]));
-      const topLevel = [];
-      byId.forEach((entry) => {
-        const parent = entry.item.parent == null ? null : byId.get(String(entry.item.parent));
-        if (parent) parent.children.push(entry);
-        else topLevel.push(entry);
-      });
-      list = node('ol', 'girco-thread');
-      topLevel.forEach((entry) => list.append(renderComment(entry.item, entry.children)));
-      shell.append(list);
-    }
+    const byId = new Map(visibleItems.map((item) => [String(item.id), { item, children: [] }]));
+    const topLevel = [];
+    byId.forEach((entry) => {
+      const parent = entry.item.parent == null ? null : byId.get(String(entry.item.parent));
+      if (parent) parent.children.push(entry);
+      else topLevel.push(entry);
+    });
+    // one stream: the office's events and the comments, oldest first, newest by the composer
+    const stream = [
+      ...office.events.map((ev) => ({ at: Date.parse(ev.at) || 0, ev })),
+      ...topLevel.map((entry) => ({ at: time(entry.item), entry })),
+    ].sort((a, b) => a.at - b.at);
+    const list = node('ol', 'girco-thread');
+    stream.forEach(({ ev, entry }) =>
+      list.append(ev ? eventRow(ev, office.post, ago) : renderComment(entry.item, entry.children)),
+    );
+    if (stream.length) shell.append(list);
+    if (data && !topLevel.length) shell.append(node('p', 'girco-empty', copy.empty));
     // messages first, newest at the bottom next to the one-line composer
     shell.append(status, composer());
     root.replaceChildren(shell);
-    if (list) list.scrollTop = keep ?? list.scrollHeight;
+    if (stream.length) list.scrollTop = keep ?? list.scrollHeight;
     decorate(root, copy, copy.dateLocale);
-    // the latest comments also run in the office feed (office.js)
-    document.dispatchEvent(
-      new CustomEvent('girco:comments', {
-        detail: visibleItems
-          .filter((item) => !item.hidden && item.parent == null)
-          .slice(-3)
-          .map((item) => ({
-            login: String(item.login || 'GitHub'),
-            body: String(item.body || ''),
-            at: new Date(time(item)).toISOString(),
-          })),
-      }),
-    );
   }
 
   async function load(silent = false) {
@@ -538,6 +577,24 @@ export function initComments() {
       submit.textContent = parent ? copy.sendReply : copy.send;
     }
   });
+
+  let pending = false;
+  const refresh = () => {
+    if (root.contains(document.activeElement)) pending = true;
+    else render();
+  };
+  document.addEventListener('office:events', (e) => {
+    if (e.detail && Array.isArray(e.detail.events)) office = e.detail;
+    refresh();
+  });
+  root.addEventListener('focusout', () =>
+    setTimeout(() => {
+      if (pending && !root.contains(document.activeElement)) {
+        pending = false;
+        render();
+      }
+    }),
+  );
 
   render();
   load();

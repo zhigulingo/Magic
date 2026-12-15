@@ -182,7 +182,7 @@ a {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'stage' 'feed' 'follow' 'talk';
+  grid-template-areas: 'copy' 'stage' 'follow' 'nums' 'stream';
   gap: clamp(16px, 3vw, 28px);
   padding: clamp(20px, 4vw, 40px) var(--pad) clamp(28px, 4vw, 48px);
   max-width: 1520px;
@@ -206,19 +206,135 @@ a {
   grid-area: follow;
   text-align: center;
 }
-/* the office log and the comments: under the scene on phones, side by side from 1080px */
-.hero-feed {
-  grid-area: feed;
-  display: flex;
-  justify-content: center;
+/* beside the office: the follow buttons and every metric; under it, the office log and the
+   comments in one stream ("In the office now") */
+.hero-nums {
+  grid-area: nums;
   min-width: 0;
-  margin-top: calc(-1 * clamp(6px, 2vw, 18px));
+  text-align: left;
 }
-.hero .talk {
-  grid-area: talk;
-  padding: 0;
-  max-width: none;
+.hero-nums .kick {
+  margin: 0 0 8px;
+  font-size: 11px;
+}
+.hero-nums .dash-tiles {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.hero-nums .dash-tile {
+  padding: 8px 10px 9px;
+  box-shadow: 2px 2px 0 #000;
+}
+.hero-nums .dash-label {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+.hero-nums .dash-value {
+  font-size: 20px;
+}
+.hero-nums .dash-sub {
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hero-nums .dash-spark {
+  height: 12px;
+  padding-top: 4px;
+}
+@media (min-width: 700px) {
+  .hero-nums .dash-tiles {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.stream {
+  grid-area: stream;
   min-width: 0;
+  border: 1px solid #2a201a;
+  background: #0f0c0b;
+  padding: 10px clamp(10px, 2vw, 18px) 14px;
+}
+.stream .feed-head {
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.live-sub {
+  margin-left: auto;
+  font: 400 11px/1.2 var(--text);
+  letter-spacing: 0;
+  text-transform: none;
+  color: #8f8a9e;
+}
+.stream .girco {
+  border: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+}
+.stream .girco-thread {
+  max-height: min(520px, 64vh);
+}
+/* our own news in the stream: an icon, a system line in the pixel font, the kind's colour */
+.girco-event {
+  --kind: #8a8276;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 10px 6px 8px;
+  border-left: 3px solid var(--kind);
+  background: rgba(255, 255, 255, 0.02);
+}
+.girco-event[data-kind='plan'] {
+  --kind: #5fae55;
+}
+.girco-event[data-kind='archive'] {
+  --kind: #c98a3c;
+}
+.girco-event[data-kind='roadmap'] {
+  --kind: #e30a17;
+}
+.girco-event[data-kind='status'] {
+  --kind: #a070e0;
+  background: rgba(124, 70, 180, 0.12);
+}
+.girco-event[data-kind='funding'] {
+  --kind: #ffc83a;
+  background: rgba(217, 164, 32, 0.14);
+}
+.girco-event-icon {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  line-height: 1;
+  background: #1a1513;
+  border: 1px solid var(--kind);
+}
+.girco-event-text {
+  margin: 2px 0 0;
+  min-width: 0;
+  font: 400 12px/1.45 var(--pixel);
+  color: #d8cfc0;
+  overflow-wrap: anywhere;
+}
+.girco-event-who {
+  color: var(--kind);
+}
+.girco-event[data-kind='funding'] .girco-event-text {
+  color: #ffe6a6;
+}
+.girco-event-link {
+  color: var(--red-hi);
+  text-decoration: none;
+}
+.girco-event-link:hover {
+  text-decoration: underline;
+}
+.girco-event-time {
+  margin-left: 4px;
+  color: #8a8276;
 }
 
 .kick {
@@ -751,7 +867,7 @@ a.soc:hover {
   }
 }
 @media (min-width: 1080px) {
-  .dash-tiles {
+  .dash-top .dash-tiles {
     grid-template-columns: none;
     grid-auto-flow: column;
     grid-auto-columns: minmax(0, 1fr);
@@ -1426,8 +1542,8 @@ a.girco-author:hover {
 @media (min-width: 1080px) {
   .hero {
     grid-template-columns: minmax(320px, 5fr) minmax(0, 8fr);
-    grid-template-areas: 'copy stage' 'follow stage' 'talk feed';
-    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 'copy stage' 'follow stage' 'nums stage' 'stream stream';
+    grid-template-rows: auto auto 1fr auto;
     align-items: start;
     column-gap: clamp(28px, 4vw, 64px);
   }
@@ -1437,7 +1553,7 @@ a.girco-author:hover {
   }
   .copy {
     align-self: end;
-    padding-top: 6vh;
+    padding-top: 2vh;
   }
   .follow {
     align-self: start;
@@ -1457,28 +1573,13 @@ a.girco-author:hover {
   .stage {
     align-items: flex-end;
   }
-  .hero-feed {
-    align-self: stretch;
-    justify-content: flex-end;
-    margin-top: 0;
+  .hero-nums {
+    align-self: start;
   }
-  .hero-feed .feed {
-    max-width: none;
-    display: flex;
-    flex-direction: column;
-  }
-  .hero .talk h2 {
-    margin-bottom: 4px;
-  }
-  .hero .talk .talk-lead {
-    margin-bottom: 10px;
-    font-size: 14px;
-  }
-  .hero .talk-thread {
-    max-width: none;
-  }
-  .hero .girco-thread {
-    max-height: min(300px, 40vh);
+  /* the left column (headline, follow buttons, numbers) is taller than the office: centre the set */
+  .stage {
+    grid-row: 1 / 4;
+    align-self: center;
   }
 }
 

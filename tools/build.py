@@ -70,6 +70,7 @@ T = {
         soon="YAKINDA", followers="takipçi",
         talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
+        live_sub="Ofisten haberler ve yorumların, tek akışta",
         units=["gün", "saat", "dakika", "saniye"],
         timer="1 Ocak 2027'ye geri sayım",
         live="1 Ocak 2027 geldi. Platform yayında.",
@@ -88,6 +89,7 @@ T = {
         soon="SOON", followers="followers",
         talk="Comments", talk_kick="BUILD IN PUBLIC",
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
+        live_sub="News from the office and your comments, in one stream",
         units=["days", "hours", "minutes", "seconds"],
         timer="Countdown to 1 January 2027",
         live="1 January 2027 is here. The platform is live.",
@@ -146,14 +148,18 @@ def social(lang, t):
     return "".join(out)
 
 
-def talk(lang, t):
-    """First-party GirCo comments UI mount; the widget talks to the API over HTTPS."""
-    return (f'<section class="talk" aria-labelledby="talk-h"><p class="kick">{esc(t["talk_kick"])}</p>'
-            f'<h2 id="talk-h">{esc(t["talk"])}</h2><p class="talk-lead">{esc(t["talk_lead"])}</p>'
-            f'<div class="talk-thread"><div id="girco-comments" class="girco" data-lang="{lang}" '
-            f'aria-label="{esc(t["talk"])}"><p class="girco-status" role="status" aria-live="polite">'
+def live(lang, t, data):
+    """"In the office now": the office log and the GirCo comments in one stream (comments.js draws
+    both; the office hands over its events). Without JavaScript the latest log lines stay."""
+    head = office.FEED_HEAD[lang][0]
+    return (f'<section class="stream" aria-labelledby="talk-h">'
+            f'<h2 id="talk-h" class="feed-head"><span class="feed-dot" aria-hidden="true"></span>{esc(head)}'
+            f'<small class="live-sub">{esc(t["live_sub"])}</small></h2>'
+            f'<div id="girco-comments" class="girco" data-lang="{lang}" aria-label="{esc(head)}">'
+            f'{office.feed_list(lang, data)}'
+            f'<p class="girco-status" role="status" aria-live="polite">'
             f'{"Yorumlar yükleniyor…" if lang == "tr" else "Loading comments…"}</p>'
-            f'<noscript>JavaScript is required to load comments.</noscript></div></div></section>')
+            f'<noscript>JavaScript is required to load comments.</noscript></div></section>')
 
 
 SIGNUP_T = {
@@ -296,10 +302,9 @@ def page(lang, a, data, *, static_card=False):
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
     <ul class="socials">{social(lang, t)}</ul>
   </div>
-  <div class="hero-feed">{office.feed(lang, data)}</div>
-  {talk(lang, t)}
+  {dashboard.numbers(lang, data)}
+  {live(lang, t, data)}
 </main>
-{dashboard.numbers(lang, data)}
 {dashboard.section(lang, data, a)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>
 <dialog class="chat" aria-labelledby="chat-title">
