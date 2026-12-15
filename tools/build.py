@@ -18,14 +18,10 @@ import shutil
 import subprocess
 import sys
 
-from PIL import Image
-
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import office  # noqa: E402
 import dashboard  # noqa: E402
-sys.path.insert(0, str(ROOT / "tools" / "art"))
-import sparkle  # noqa: E402
 
 LAUNCH_MS = 1798750800000  # 1 Jan 2027 00:00 Istanbul (UTC+3) = 31 Dec 2026 21:00 UTC
 ASSETS = ROOT / "assets"
@@ -215,11 +211,20 @@ def signup(lang, on_scene):
 </dialog>"""
 
 
-def page(lang, a, data):
+def page(lang, a, data, *, static_card=False):
     """One language version of the page. `a` maps logical asset names to hashed URLs."""
     t = T[lang]
-    p = t["prefix"]
+    p = "/" if static_card else t["prefix"]
     url = SITE_URL + ("en/" if lang == "en" else "")
+    other = ("/en/" if lang == "tr" else "/") if static_card else t["other_href"]
+    card_url = url + "wa/" if static_card else url
+    robots = '<meta name="robots" content="noindex,follow">' if static_card else ""
+    video = "" if static_card else f"""
+<meta property="og:video" content="{SITE_URL}{a['creator-team.mp4']}">
+<meta property="og:video:secure_url" content="{SITE_URL}{a['creator-team.mp4']}">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1200">
+<meta property="og:video:height" content="630">"""
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
     scene = office.scene(lang, p + a["office.webp"], a)
@@ -237,29 +242,31 @@ def page(lang, a, data):
 <meta name="theme-color" content="#0a0908">
 <meta name="color-scheme" content="dark">
 <link rel="canonical" href="{url}">
+{robots}
 <link rel="alternate" hreflang="tr" href="{SITE_URL}">
 <link rel="alternate" hreflang="en" href="{SITE_URL}en/">
 <link rel="alternate" hreflang="x-default" href="{SITE_URL}">
 <link rel="icon" type="image/png" sizes="48x48" href="{p}{a['favicon.png']}">
-<link rel="apple-touch-icon" href="{p}{a['apple-touch-icon.png']}">
+<link rel="icon" type="image/png" sizes="32x32" href="/{a['star-32.png']}">
+<link rel="icon" type="image/png" sizes="16x16" href="/{a['star-16.png']}">
+<link rel="apple-touch-icon" sizes="180x180" href="/{a['star-180.png']}">
+<meta name="apple-mobile-web-app-title" content="{esc(' '.join(t['logo']))}">
+<link rel="manifest" href="/{a[lang + '.webmanifest']}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{esc(' '.join(t['logo']))}">
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
-<meta property="og:url" content="{url}">
+<meta property="og:url" content="{card_url}">
 <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
-<meta property="og:image" content="{SITE_URL}{a['creator-team.png']}">
-<meta property="og:image:type" content="image/png">
+<meta property="og:image" content="{SITE_URL}{a['creator-team.jpg']}">
+<meta property="og:image:secure_url" content="{SITE_URL}{a['creator-team.jpg']}">
+<meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(t['cover_alt'])}">
-<meta property="og:video" content="{SITE_URL}{a['creator-team.mp4']}">
-<meta property="og:video:secure_url" content="{SITE_URL}{a['creator-team.mp4']}">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1200">
-<meta property="og:video:height" content="630">
+{video}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE_URL}{a['creator-team.png']}">
+<meta name="twitter:image" content="{SITE_URL}{a['creator-team.jpg']}">
 <meta name="twitter:image:alt" content="{esc(t['cover_alt'])}">
 <link rel="preload" href="{p}{a['pixelify-700.woff2']}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}{a['office.webp']}" as="image" type="image/webp">
@@ -269,9 +276,9 @@ def page(lang, a, data):
 <body>
 <a class="skip" href="#main">{esc(t['skip'])}</a>
 <header class="top">
-  <a class="logo" href="./" aria-label="{esc(' '.join(t['logo']))}"><span>{esc(t['logo'][0])}</span><span>{esc(t['logo'][1])}</span></a>
+  <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' '.join(t['logo']))}"><span>{esc(t['logo'][0])}</span><span>{esc(t['logo'][1])}</span></a>
   <nav class="top-actions">
-    <a class="lang" href="{t['other_href']}" hreflang="{t['other'].lower()}" lang="{t['other'].lower()}" aria-label="{esc(t['other_label'])}">{t['other']}</a>
+    <a class="lang" href="{other}" hreflang="{t['other'].lower()}" lang="{t['other'].lower()}" aria-label="{esc(t['other_label'])}">{t['other']}</a>
     <button class="ask" type="button" data-open-chat aria-haspopup="dialog" aria-label="{esc(t['ask'])}">{ICON_CHAT}</button>
   </nav>
 </header>
@@ -394,19 +401,27 @@ def images(urls):
     """Scene image, favicon, touch icon and the link-preview cover and clip, all hashed."""
     scene = SRC / "images" / "office.webp"
     urls["office.webp"] = hashed(scene, scene.read_bytes())
-    def png(img, name):
-        tmp = ASSETS / name
-        img.save(tmp, "PNG", optimize=True)
-        data = tmp.read_bytes()
-        tmp.unlink()
-        return hashed(pathlib.Path(name), data)
-
-    # favicon and touch icon: the rest frame of the 8-bit ✨ (the page animates the tab icon itself)
-    rest = sparkle.frame(sparkle.STATIC_FRAME)
-    urls["favicon.png"] = png(rest.resize((48, 48), Image.NEAREST), "favicon.png")
-    touch = Image.new("RGBA", (180, 180), (10, 9, 8, 255))
-    touch.alpha_composite(rest.resize((168, 168), Image.NEAREST), (6, 6))
-    urls["apple-touch-icon.png"] = png(touch.convert("RGB"), "apple-touch-icon.png")
+    identity = SRC / "images" / "identity"
+    for f in sorted(identity.glob("star-*.png")):
+        urls[f.name] = hashed(f, f.read_bytes())
+    urls["favicon.png"] = urls["star-48.png"]
+    shutil.copyfile(identity / "favicon.ico", ROOT / "favicon.ico")
+    shutil.copyfile(identity / "star-180.png", ROOT / "apple-touch-icon.png")
+    for lang in ("tr", "en"):
+        title = " ".join(T[lang]["logo"])
+        manifest = {
+            "name": title, "short_name": title, "lang": lang,
+            "start_url": "/en/" if lang == "en" else "/", "scope": "/", "display": "browser",
+            "theme_color": "#0a0908", "background_color": "#150b28",
+            "icons": [
+                {"src": "/" + urls[name], "sizes": size, "type": "image/png", "purpose": purpose}
+                for name, size, purpose in (("star-192.png", "192x192", "any"),
+                                            ("star-512.png", "512x512", "any"),
+                                            ("star-safe.png", "512x512", "maskable"))
+            ],
+        }
+        key = lang + ".webmanifest"
+        urls[key] = hashed(pathlib.Path(key), json.dumps(manifest).encode("utf-8"))
     # link preview: ChatGPT's Creator Team cover (1200x630) and its 6-second clip (design-assets
     # creator-team-source.zip); /telegram/ shows and offers the same two files
     for f in sorted((SRC / "images" / "share").iterdir()):
@@ -463,6 +478,9 @@ def main():
     data = office.load()
     write("index.html", page("tr", a, data))
     write("en/index.html", page("en", a, data))
+    # Separate media-free Open Graph URLs, with the full dashboard and no redirect.
+    write("wa/index.html", page("tr", a, data, static_card=True))
+    write("en/wa/index.html", page("en", a, data, static_card=True))
     write("404.html", not_found(a))
     write("telegram/index.html", telegram(a))
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", minify=False)
