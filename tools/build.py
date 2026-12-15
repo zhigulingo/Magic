@@ -315,6 +315,7 @@ def page(lang, a, data):
   </div>
 </dialog>
 {signup(lang, bool(office.meta().get("signup")))}
+<script type="module" data-girco-drift src="/drift/drift.js"></script>
 <script type="application/json" id="app-config">{cfg}</script>
 </body>
 </html>

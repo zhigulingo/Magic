@@ -83,6 +83,16 @@ in localStorage; until then, or if GitHub refuses, the red star mark stays. The 
 Security Policy adds only `comments.zgo.design` and `api.github.com` to `connect-src` and
 `avatars.githubusercontent.com` to `img-src`.
 
+## Dodge Challenger drift
+
+`drift/drift.js` and `drift/dodge.png` (Graphic Magic, design-assets `chatgpt/office-scene`,
+`projects/office-scene/drift/`, commit 3c0801b) are served as they are from `/drift/`, outside the
+bundle: one `<script type="module" data-girco-drift>` per page, added by `tools/build.py`. The car on
+Sude's shelf drives out along the bottom of the window, drifts, shows the temporary COMING SOON
+plate (remove with `data-no-teaser` on the tag) and parks back after 7 s. It starts once per tab, 30 s
+after the atlas loads, unless motion is reduced, a dialog is open or the agents are paused; a click,
+Enter or Space on the shelf car replays it. To update, copy both files again from that folder.
+
 ## Signup board ("Are you a content creator???")
 
 A sandwich board in Sude's corner of the office (slot `sign` in `tools/art/sprites/slots.json`,
