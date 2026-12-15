@@ -1,7 +1,7 @@
 {
  "source_repo": "zhigulingo/design-assets",
  "source_branch": "chatgpt/office-scene",
- "source_commit": "704c7a7",
+ "source_commit": "373b2cf",
  "sprites": {
   "jacket_on_pouf": {
    "source": "projects/office-scene/sprites/jacket-on-pouf.png",
@@ -1015,6 +1015,26 @@
     "blob_sha": "527f908e4e8e342eb8a9fcaa5814728d6ee5e41f",
     "sha256": "df11fca7564bf4628b6bce25e37719bc4b0f9265281190c07e31328a50e71f85"
    }
+  },
+  "sign": {
+   "source": "projects/office-scene/objects/sign.png",
+   "blob_sha": "c02c37f6a962f71ceeb95c42ba5fadc9f2d7d333",
+   "crop": [
+    0,
+    0,
+    150,
+    235
+   ],
+   "size": [
+    150,
+    235
+   ],
+   "box_scene": [
+    288,
+    152,
+    318,
+    199
+   ]
   },
   "ssd": {
    "source": "projects/office-scene/objects/ssd.png",

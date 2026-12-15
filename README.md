@@ -89,8 +89,9 @@ A sandwich board in Sude's corner of the office (slot `sign` in `tools/art/sprit
 drawn by Graphic Magic) opens a small form: an e-mail, an explicit consent tick and a hidden
 honeypot (`src/scripts/signup.js`). It posts `{email, consent, lang, source, company}` to
 `SIGNUP["api"]` in `tools/build.py`, Romeo's endpoint on the comments server, which keeps the
-list and sends a double opt-in e-mail; the site stores nothing. The board and the form appear
-only when `SIGNUP["live"]` is true and `objects/sign.png` is in the scene.
+list and sends a double opt-in e-mail; the site stores nothing. The board is in the scene and
+clickable whenever `objects/sign.png` is; until `SIGNUP["live"]` is true it opens a short "the
+list opens soon" note that points to the comments instead of the form.
 
 ## Build-in-public panel
 

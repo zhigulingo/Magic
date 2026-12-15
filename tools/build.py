@@ -54,8 +54,8 @@ CSP = "; ".join([
 
 # "Are you a content creator???": the sandwich board in the office opens an e-mail signup form that
 # posts to Romeo's endpoint on the comments server (double opt-in there; the site stores nothing).
-# Both the board and the form appear only once the endpoint answers ("live") and Graphic Magic's
-# board sprite is in the scene (tools/art/sprites/objects/sign.png).
+# The board is clickable whenever Graphic Magic's sprite is in the scene (objects/sign.png); until the
+# endpoint answers ("live") it opens a short "the list opens soon" note that points to the comments.
 SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": False}
 CSP_BASE = CSP                                       # /telegram/ does not call the comments API
 # Comments: the GirCo API, plus commenters' public GitHub profiles (api.github.com) and avatars.
@@ -167,22 +167,35 @@ SIGNUP_T = {
                note="E-postan yalnızca bu haberler için kullanılır, kimseyle paylaşılmaz.",
                sending="Gönderiliyor…", done="Teşekkürler! Onaylaman için sana bir e-posta gönderdik.",
                badEmail="Geçerli bir e-posta yaz.", needConsent="Devam etmek için onay kutusunu işaretle.",
-               tooFast="Çok hızlı denedin, biraz bekle.", failed="Şu an gönderilemedi. Biraz sonra tekrar dene."),
+               tooFast="Çok hızlı denedin, biraz bekle.", failed="Şu an gönderilemedi. Biraz sonra tekrar dene.",
+               soon="Haber listesi çok yakında açılıyor. O zamana kadar yorumlara bir selam bırak, ilk sana yazalım.",
+               toComments="Yorumlara git"),
     "en": dict(title="Are you a content creator?", lead="We'll email you Magic's first news.",
                email="Email", ph="you@example.com", send="Keep me posted", close="Close",
                consent="I agree to receive emails with Magic's first news. I can unsubscribe at any time with one click.",
                note="Your email is used only for this news and is never shared.",
                sending="Sending…", done="Thanks! We sent you an email to confirm.",
                badEmail="Enter a valid email.", needConsent="Tick the consent box to continue.",
-               tooFast="Too fast, wait a moment.", failed="Couldn't send right now. Please try again in a bit."),
+               tooFast="Too fast, wait a moment.", failed="Couldn't send right now. Please try again in a bit.",
+               soon="The news list opens soon. Until then, say hi in the comments and we'll write to you first.",
+               toComments="Go to comments"),
 }
 
 
-def signup(lang):
-    """The signup dialog behind the office sandwich board (see SIGNUP)."""
-    if not SIGNUP["live"]:
+def signup(lang, on_scene):
+    """The dialog behind the office sandwich board (see SIGNUP): the form once live, else a short note."""
+    if not on_scene:
         return ""
     t = SIGNUP_T[lang]
+    if not SIGNUP["live"]:
+        return f"""<dialog class="signup" aria-labelledby="signup-title">
+  <div class="signup-box">
+    <button type="button" class="signup-x" data-signup-close aria-label="{esc(t['close'])}">×</button>
+    <h2 id="signup-title" class="signup-title">{esc(t['title'])}</h2>
+    <p class="signup-lead">{esc(t['soon'])}</p>
+    <a class="signup-send signup-go" href="#talk-h" data-signup-close>{esc(t['toComments'])}</a>
+  </div>
+</dialog>"""
     attr = {"sending": "sending", "done": "done", "badEmail": "bad-email", "needConsent": "need-consent",
             "tooFast": "too-fast", "failed": "failed"}           # read in signup.js as form.dataset.<key>
     msgs = " ".join(f'data-{v}="{esc(t[k])}"' for k, v in attr.items())
@@ -209,7 +222,7 @@ def page(lang, a, data):
     url = SITE_URL + ("en/" if lang == "en" else "")
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"], a, signup=SIGNUP["live"])
+    scene = office.scene(lang, p + a["office.webp"], a)
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -301,7 +314,7 @@ def page(lang, a, data):
     </div>
   </div>
 </dialog>
-{signup(lang)}
+{signup(lang, bool(office.meta().get("signup")))}
 <script type="application/json" id="app-config">{cfg}</script>
 </body>
 </html>

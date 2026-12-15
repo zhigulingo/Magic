@@ -157,7 +157,11 @@ def walkers(lang, walkways, urls):
 SCENE_META = ROOT / "src" / "images" / "office.json"
 
 
-def scene(lang, img_url, urls=None, signup=False):
+def meta():
+    return json.loads(SCENE_META.read_text(encoding="utf-8"))
+
+
+def scene(lang, img_url, urls=None):
     """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
@@ -188,7 +192,7 @@ def scene(lang, img_url, urls=None, signup=False):
         o.append(f'<rect class="scene-figure scene-figure-{who}" x="{x - 22}" y="{y}" width="44" height="48" fill="none"/>')
     o.append("</svg>")
     o += walkers(lang, m.get("walkways", {}), urls or {})
-    if signup and m.get("signup"):                              # the sandwich board in Sude's corner (signup form)
+    if m.get("signup"):                                         # the sandwich board in Sude's corner (signup form)
         x0, y0, x1, y1 = m["signup"]
         o.append(f'<button type="button" class="sign-hit" data-signup aria-haspopup="dialog" aria-label="{html.escape(SIGN[lang])}" '
                  f'title="{html.escape(SIGN[lang])}" style="--x:{x0};--y:{y0};--w:{x1 - x0};--h:{y1 - y0}"></button>')

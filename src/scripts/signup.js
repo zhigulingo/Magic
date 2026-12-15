@@ -5,28 +5,30 @@
  */
 export function initSignup() {
   const dialog = document.querySelector('dialog.signup');
-  const form = dialog?.querySelector('form');
-  if (!dialog || !form) return;
-  const api = form.dataset.api || '';
-  if (!api.startsWith('https://')) return;
-  const status = form.querySelector('[data-signup-status]');
-  const submit = form.querySelector('button[type="submit"]');
-  const msg = (key) => form.dataset[key] || '';
+  if (!dialog) return;
   let opener = null;
-
   const open = (from) => {
     opener = from;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
-    form.elements.namedItem('email')?.focus();
+    dialog.querySelector('input[name="email"], .signup-go')?.focus();
   };
   const close = () => (typeof dialog.close === 'function' ? dialog.close() : dialog.removeAttribute('open'));
-
   document.querySelectorAll('[data-signup]').forEach((btn) => btn.addEventListener('click', () => open(btn)));
   dialog.addEventListener('click', (e) => {
+    const go = e.target.closest('.signup-go');
+    if (go) opener = null; // the link moves focus to the comments
     if (e.target === dialog || e.target.closest('[data-signup-close]')) close();
   });
   dialog.addEventListener('close', () => opener?.focus());
+
+  // the form, once the signup endpoint is live
+  const form = dialog.querySelector('form');
+  const api = form?.dataset.api || '';
+  if (!form || !api.startsWith('https://')) return;
+  const status = form.querySelector('[data-signup-status]');
+  const submit = form.querySelector('button[type="submit"]');
+  const msg = (key) => form.dataset[key] || '';
 
   const say = (text, ok = false) => {
     status.textContent = text;

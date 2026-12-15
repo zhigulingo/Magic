@@ -1716,6 +1716,11 @@ a.girco-author:hover {
   cursor: pointer;
   box-shadow: 3px 3px 0 #7a3a0c;
 }
+.signup-go {
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
 .signup-send:disabled {
   opacity: 0.6;
   cursor: default;
