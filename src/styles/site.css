@@ -182,7 +182,7 @@ a {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'stage' 'follow' 'nums' 'stream';
+  grid-template-areas: 'copy' 'stage' 'follow' 'stream';
   gap: clamp(16px, 3vw, 28px);
   padding: clamp(20px, 4vw, 40px) var(--pad) clamp(28px, 4vw, 48px);
   max-width: 1520px;
@@ -208,44 +208,93 @@ a {
 }
 /* beside the office: the follow buttons and every metric; under it, the office log and the
    comments in one stream ("In the office now") */
-.hero-nums {
-  grid-area: nums;
-  min-width: 0;
-  text-align: left;
-}
-.hero-nums .kick {
-  margin: 0 0 8px;
-  font-size: 11px;
-}
-.hero-nums .dash-tiles {
+.acct-grid {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
+  text-align: left;
 }
-.hero-nums .dash-tile {
+@media (min-width: 700px) {
+  .acct-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.acct-grid .dash-tile {
   padding: 8px 10px 9px;
   box-shadow: 2px 2px 0 #000;
 }
-.hero-nums .dash-label {
+/* an account card is a link: white frame and lift, like the old follow buttons */
+.acct-grid .acct {
+  padding: 0;
+  border-color: #fff;
+  box-shadow: 3px 3px 0 #3a3a44;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.acct-grid .acct:hover,
+.acct-grid .acct:focus-within {
+  transform: translate(-1px, -1px);
+  box-shadow: 4px 4px 0 var(--red);
+}
+.acct-grid .acct.is-soon {
+  padding: 8px 10px 9px;
+  border-color: #4a4756;
+  box-shadow: none;
+  opacity: 0.75;
+}
+.acct-link {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  padding: 8px 10px 9px;
+  color: inherit;
+  text-decoration: none;
+}
+.acct-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.acct-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.acct-head svg {
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+.acct-grid .dash-label {
   font-size: 9px;
   letter-spacing: 0.08em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
-.hero-nums .dash-value {
+.acct-grid .dash-value {
   font-size: 20px;
 }
-.hero-nums .dash-sub {
+.acct-grid .dash-value.is-empty {
+  color: #8f8a9e;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+}
+.acct-grid .is-soon .dash-value.is-empty {
+  color: var(--red-hi);
+  font-size: 11px;
+  margin-top: 6px;
+}
+.acct-grid .dash-sub {
   font-size: 10px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
-.hero-nums .dash-spark {
+.acct-grid .dash-spark {
   height: 12px;
   padding-top: 4px;
-}
-@media (min-width: 700px) {
-  .hero-nums .dash-tiles {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
 }
 .stream {
   grid-area: stream;
@@ -1630,8 +1679,8 @@ a.girco-author:hover {
 @media (min-width: 1080px) {
   .hero {
     grid-template-columns: minmax(320px, 5fr) minmax(0, 8fr);
-    grid-template-areas: 'copy stage' 'follow stage' 'nums stage' 'stream stream';
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: 'copy stage' 'follow stage' 'stream stream';
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     column-gap: clamp(28px, 4vw, 64px);
   }
@@ -1661,12 +1710,9 @@ a.girco-author:hover {
   .stage {
     align-items: flex-end;
   }
-  .hero-nums {
-    align-self: start;
-  }
   /* the left column (headline, follow buttons, numbers) is taller than the office: centre the set */
   .stage {
-    grid-row: 1 / 4;
+    grid-row: 1 / 3;
     align-self: center;
   }
 }

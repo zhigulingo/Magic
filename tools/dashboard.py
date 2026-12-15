@@ -146,10 +146,29 @@ def metrics_html(lang, office):
         change = t["first"] if d is None else f"{'+' if d >= 0 else '−'}{fmt(abs(d), lang)} {t['week']}"
         out.append(tile(s["label"][lang], fmt(pts[-1]["value"], lang, pts[-1].get("approx")),
                         f"{s['unit'][lang]} · {change}", spark(pts)))
+    out += project_tiles(lang, office)
+    return f'<ul class="dash-tiles">{"".join(out)}</ul>' if out else ""
+
+
+def change_text(lang, pts):
+    """The unit line of a series tile: the change over 7 days, or "first snapshot"."""
+    t = COPY[lang]
+    d = delta(pts)
+    return t["first"] if d is None else f"{'+' if d >= 0 else '−'}{fmt(abs(d), lang)} {t['week']}"
+
+
+def project_tiles(lang, office):
+    """The project's own numbers: commits in 7 days (a link to the repository), plan, roadmap."""
+    t = COPY[lang]
+    out = []
     act = activity()
     if act and act["commits"]:
         week = sum(d["value"] for d in act["daily"][-7:])
-        out.append(tile(t["repo"], str(week), t["commits"], spark(act["daily"])))
+        repo = load("team").get("repo", "")
+        body = (f'<span class="dash-label">{esc(t["repo"])}</span><b class="dash-value">{week}</b>'
+                f'<span class="dash-sub">{esc(t["commits"])}</span>{spark(act["daily"])}')
+        out.append(f'<li class="dash-tile acct"><a class="acct-link" href="https://github.com/{esc(repo)}" '
+                   f'target="_blank" rel="noopener noreferrer">{body}</a></li>' if repo else f'<li class="dash-tile">{body}</li>')
     tasks = office.get("tasks", [])
     if tasks:
         done = sum(1 for x in tasks if x.get("status") == "done")
@@ -157,7 +176,7 @@ def metrics_html(lang, office):
     ms = office.get("milestones", [])
     if ms:
         out.append(tile(t["roadmap"], f"{sum(1 for m in ms if m.get('done'))}/{len(ms)}", t["roadmap_unit"]))
-    return f'<ul class="dash-tiles">{"".join(out)}</ul>' if out else ""
+    return out
 
 
 def posts_html(lang):

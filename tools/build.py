@@ -67,7 +67,7 @@ T = {
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
-        soon="YAKINDA", followers="takipçi",
+        soon="YAKINDA", followers="takipçi", follow_cta="takip et →",
         talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
         live_sub="Ofisten haberler ve yorumların, tek akışta",
@@ -86,7 +86,7 @@ T = {
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Want to know what is next?", hook2="Follow us",
-        soon="SOON", followers="followers",
+        soon="SOON", followers="followers", follow_cta="follow →",
         talk="Comments", talk_kick="BUILD IN PUBLIC",
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
         live_sub="News from the office and your comments, in one stream",
@@ -136,8 +136,36 @@ ICON_GH = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 1h14v14H1z" f
 ICONS = {"linkedin": ICON_IN, "instagram": ICON_IG, "github": ICON_GH}
 
 
+def follow_grid(lang, t, data):
+    """One grid beside the office: every account of the team as a card that links to it and carries
+    its latest number, change over 7 days and sparkline (data/team.json, data/metrics.json), then the
+    project's own numbers (commits, plan, roadmap)."""
+    series = {s.get("account", s["id"]): s for s in dashboard.load("metrics").get("series", [])}
+    out = []
+    for acc in dashboard.load("team").get("accounts", []):
+        icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
+        s = series.get(acc["id"]) or {}
+        pts = s.get("points") or []
+        head = f'<span class="acct-head">{icon}<span class="dash-label">{label}</span></span>'
+        if not href:
+            out.append(f'<li class="dash-tile acct is-soon" aria-disabled="true">{head}'
+                       f'<b class="dash-value is-empty">{esc(t["soon"])}</b></li>')
+            continue
+        if pts:
+            last = pts[-1]
+            body = (f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
+                    f'<span class="dash-sub">{esc(s["unit"][lang])} · {esc(dashboard.change_text(lang, pts))}</span>'
+                    f'{dashboard.spark(pts)}')
+        else:
+            body = f'<b class="dash-value is-empty">—</b><span class="dash-sub">{esc(t["follow_cta"])}</span>'
+        out.append(f'<li class="dash-tile acct"><a class="acct-link" href="{esc(href)}" target="_blank" '
+                   f'rel="noopener noreferrer">{head}{body}</a></li>')
+    out += dashboard.project_tiles(lang, data)
+    return f'<ul class="dash-tiles acct-grid">{"".join(out)}</ul>'
+
+
 def social(lang, t):
-    """The team's accounts (data/team.json); their numbers are in the panel row (dashboard.numbers)."""
+    """The team's accounts as plain links (kept for reference; the page uses follow_grid)."""
     out = []
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
@@ -300,9 +328,8 @@ def page(lang, a, data, *, static_card=False):
   </figure>
   <div class="follow">
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
-    <ul class="socials">{social(lang, t)}</ul>
+    {follow_grid(lang, t, data)}
   </div>
-  {dashboard.numbers(lang, data)}
   {live(lang, t, data)}
 </main>
 {dashboard.section(lang, data, a)}
