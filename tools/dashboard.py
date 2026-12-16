@@ -26,13 +26,13 @@ HN = "https://hn.algolia.com/api/v1/search"
 PLATFORMS = ("instagram", "linkedin", "x", "telegram", "youtube", "tiktok", "blog", "other")
 
 COPY = {
-    "tr": dict(kick="PANEL · BUILD IN PUBLIC", title="Rakamlarla", week="7 günde", first="ilk ölçüm",
+    "tr": dict(kick="PANEL · BUILD IN PUBLIC", title="Rakamlarla", week="7 günde", first="ilk ölçüm", since="{} – bugün",
                plan="Plan", plan_unit="görev bitti", roadmap="Yol haritası", roadmap_unit="hedef tamam",
                posts="Gönderiler", published="Yayında", planned="Planlanan", news="Gündem",
                news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →",
                ship="Geliştirme", ship_src="GitHub · son değişiklikler", commits="commit · 7 günde",
                repo="GitHub · Magic", agents="Ajan ekibi", agents_kick="KİM NE YAPIYOR", now="Görev"),
-    "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot",
+    "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot", since="since {}",
                plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
                posts="Posts", published="Published", planned="Planned", news="On the radar",
                news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →",
@@ -85,16 +85,49 @@ def delta(points, days=7):
 
 
 def spark(points, w=96, h=24):
-    """A tiny SVG line of the series (flat until there are two snapshots)."""
-    values = [p["value"] for p in points[-30:]] or [0]
-    if len(values) == 1:
-        values = values * 2
+    """A tiny SVG trend of the last 30 snapshots: a line over a faint area, the newest point marked.
+    Nothing until there are two snapshots: one point is no trend, and a flat line would claim one.
+    The dates and values ride along (data-dates, data-values) for the hover tooltip (sparks.js)."""
+    pts = points[-30:]
+    if len(pts) < 2:
+        return ""
+    values = [p["value"] for p in pts]
     lo, hi = min(values), max(values)
     span = (hi - lo) or 1
     step = w / (len(values) - 1)
-    pts = " ".join(f"{i * step:.1f},{h - 2 - (v - lo) / span * (h - 4):.1f}" for i, v in enumerate(values))
-    return (f'<svg class="dash-spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true">'
-            f'<polyline points="{pts}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>')
+    xy = [(i * step, h - 2 - (v - lo) / span * (h - 4)) for i, v in enumerate(values)]
+    line = " ".join(f"{x:.1f},{y:.1f}" for x, y in xy)
+    area = f"0,{h} {line} {w},{h}"
+    dates = ",".join(p["date"] for p in pts)
+    vals = ",".join(str(v) for v in values)
+    return (f'<svg class="dash-spark" viewBox="0 0 {w} {h}" preserveAspectRatio="none" aria-hidden="true" '
+            f'data-dates="{dates}" data-values="{vals}">'
+            f'<polygon class="dash-spark-area" points="{area}"/>'
+            f'<polyline points="{line}" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+            f'<line class="dash-spark-now" x1="{xy[-1][0]:.1f}" y1="{xy[-1][1]:.1f}" x2="{xy[-1][0]:.1f}" y2="{xy[-1][1]:.1f}"/></svg>')
+
+
+def growth(lang, points):
+    """The growth line of a series tile: ▲ +12 (+6,6%) · 7 günde, against the newest snapshot at least
+    7 days old, else since the first one; "first snapshot · 14.12" while there is only one."""
+    t = COPY[lang]
+    if not points:
+        return ""
+    if len(points) < 2:
+        d = points[0]["date"]
+        return f'<span class="dash-delta" data-dir="none">{esc(t["first"])} · {d[8:10]}.{d[5:7]}</span>'
+    last = points[-1]
+    day = dt.date.fromisoformat(last["date"])
+    older = [p for p in points[:-1] if (day - dt.date.fromisoformat(p["date"])).days >= 7]
+    base = older[-1] if older else points[0]
+    diff = last["value"] - base["value"]
+    pct = (diff / base["value"] * 100) if base["value"] else 0
+    period = t["week"] if older else t["since"].format(f'{base["date"][8:10]}.{base["date"][5:7]}')
+    sign, arrow, way = ("+", "▲", "up") if diff > 0 else ("−", "▼", "down") if diff < 0 else ("±", "■", "flat")
+    num = f"{sign}{fmt(abs(diff), lang)}"
+    share = f"{abs(pct):.1f}".replace(".", "," if lang == "tr" else ".")
+    return (f'<span class="dash-delta" data-dir="{way}"><i aria-hidden="true">{arrow}</i> {num} '
+            f'({sign}{share}%) · {esc(period)}</span>')
 
 
 @functools.lru_cache(maxsize=None)

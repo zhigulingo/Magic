@@ -138,6 +138,13 @@ Nothing on the panel is typed in by hand. It fills itself from:
 
 **Floating agents.** Use the approved geometric set 03. The paths in `src/images/office.json` and IDs in `data/agents.json` drive the scene. Keep both transparent sheets per ID under `tools/art/sprites/agents/`. The 480×120 `<id>-walk.png` is the hover loop at 24 scene units. The 256×64 `<id>.png` is the card loop. Each has four frames at 350 ms.
 
+**Growth on the cards.** Every series card shows its latest value, the change against the newest
+snapshot at least 7 days old (else since the first one) as ▲/▼, the number and the percentage,
+and a trend line of the last 30 snapshots with a hover tooltip (`src/scripts/sparks.js`). A series
+with one snapshot shows "first snapshot · date" and no line. The growth comes from the history in
+`data/metrics.json`, so it fills in as snapshots arrive: daily from the collectors (GitHub now,
+Instagram once its token is set) and from Instinct's updates.
+
 Scheduled jobs (`.github/workflows/`):
 
 - `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.

@@ -2028,3 +2028,62 @@ a.girco-author:hover {
     animation: none;
   }
 }
+
+/* growth on the metric cards: the signed change, its share and the period, the arrow by direction */
+.dash-delta {
+  display: block;
+  margin-top: 2px;
+  font: 700 10px/1.3 var(--pixel);
+  letter-spacing: 0.03em;
+  color: #c9c2d6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dash-delta i {
+  font-style: normal;
+  font-size: 8px;
+}
+.dash-delta[data-dir='up'] i {
+  color: #5fae55;
+}
+.dash-delta[data-dir='down'] i {
+  color: #ff6b6b;
+}
+.dash-delta[data-dir='flat'] i,
+.dash-delta[data-dir='none'] {
+  color: #8f8a9e;
+}
+.dash-spark-area {
+  fill: currentColor;
+  opacity: 0.14;
+}
+.dash-spark-now,
+.dash-spark-hover {
+  stroke: #fff4e6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.dash-spark-hover {
+  display: none;
+  stroke: #ffc46b;
+}
+.dash-spark.is-hover .dash-spark-hover {
+  display: inline;
+}
+.dash-spark.is-hover .dash-spark-now {
+  opacity: 0.4;
+}
+.spark-tip {
+  position: fixed;
+  z-index: 20;
+  transform: translate(-50%, -100%);
+  padding: 3px 7px;
+  background: #fff4e6;
+  color: #120c08;
+  font: 700 11px/1.2 var(--pixel);
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 2px 2px 0 #000;
+}

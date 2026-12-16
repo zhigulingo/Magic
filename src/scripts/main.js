@@ -14,6 +14,7 @@ import { initWalkers } from './walkers.js';
 import { initAgents } from './agents.js';
 import { initComments } from './comments.js';
 import { initSignup } from './signup.js';
+import { initSparks } from './sparks.js';
 const config = readConfig();
 
 initCountdown(config);
@@ -26,3 +27,4 @@ initWalkers();
 initAgents();
 initComments();
 initSignup();
+initSparks();

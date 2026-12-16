@@ -154,8 +154,8 @@ def follow_grid(lang, t, data):
         if pts:
             last = pts[-1]
             body = (f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
-                    f'<span class="dash-sub">{esc(s["unit"][lang])} · {esc(dashboard.change_text(lang, pts))}</span>'
-                    f'{dashboard.spark(pts)}')
+                    f'<span class="dash-sub">{esc(s["unit"][lang])}</span>'
+                    f'{dashboard.growth(lang, pts)}{dashboard.spark(pts)}')
         else:
             body = f'<b class="dash-value is-empty">—</b><span class="dash-sub">{esc(t["follow_cta"])}</span>'
         out.append(f'<li class="dash-tile acct"><a class="acct-link" href="{esc(href)}" target="_blank" '
