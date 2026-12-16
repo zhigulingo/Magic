@@ -66,6 +66,7 @@ T = {
         logo=["Yaratıcı", "Ekip"], other="EN", other_label="English", other_href="en/",
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
+        h1_alt=("Hedefimiz… ", "Büyük rakamlar"),
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
         soon="YAKINDA", followers="takipçi", follow_cta="takip et →",
         total_note="Her hesabın bilinen son değerlerinin toplamı",
@@ -86,6 +87,7 @@ T = {
         logo=["Creator", "Team"], other="TR", other_label="Türkçe", other_href="../",
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
+        h1_alt=("We are making… ", "Big numbers"),
         hook="Want to know what is next?", hook2="Follow us",
         soon="SOON", followers="followers", follow_cta="follow →",
         total_note="Sum of each account's last known value",
@@ -124,8 +126,8 @@ ICON_CHAT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 2h14v9H7l-3
 
 # headline parts: plain text, the red accent word, and the animated 8-bit ✨ (tools/art/sparkle.py)
 HEADLINE_PART = {
-    None: lambda x: esc(x),
-    "em": lambda x: f"<em>{esc(x)}</em>",
+    None: lambda x: f'<span class="h1-lead">{esc(x)}</span>',
+    "em": lambda x: f'<em class="h1-em">{esc(x)}</em>',
     "sparkle": lambda x: '<span class="sparkle" aria-hidden="true"></span>',
 }
 
@@ -270,6 +272,10 @@ def page(lang, a, data, *, static_card=False):
 <meta property="og:video:width" content="1200">
 <meta property="og:video:height" content="630">"""
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
+    # the headline now and then retypes itself as its second line (src/scripts/headline.js);
+    # screen readers keep the first one
+    h1_label = esc("".join(x for x, kind in t["h1"] if kind != "sparkle"))
+    h1_attrs = f'aria-label="{h1_label}" data-alt-lead="{esc(t["h1_alt"][0])}" data-alt-em="{esc(t["h1_alt"][1])}"'
     chat = CHAT[lang]
     scene = office.scene(lang, p + a["office.webp"], a, launch=t["kick"])
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
@@ -328,7 +334,7 @@ def page(lang, a, data, *, static_card=False):
 </header>
 <main id="main" class="hero">
   <div class="copy">
-    <h1>{h1}<span class="caret" aria-hidden="true"></span></h1>
+    <h1 {h1_attrs}><span class="h1-text" aria-hidden="true">{h1}</span><span class="caret" aria-hidden="true"></span></h1>
     <p class="live" hidden>{esc(t['live'])}</p>
   </div>
   <figure class="stage">

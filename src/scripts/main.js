@@ -15,6 +15,7 @@ import { initAgents } from './agents.js';
 import { initComments } from './comments.js';
 import { initSignup } from './signup.js';
 import { initSparks } from './sparks.js';
+import { initHeadline } from './headline.js';
 const config = readConfig();
 
 initCountdown(config);
@@ -28,3 +29,4 @@ initAgents();
 initComments();
 initSignup();
 initSparks();
+initHeadline();

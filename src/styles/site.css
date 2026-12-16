@@ -2153,3 +2153,7 @@ a.girco-author:hover {
 .acct-num .dash-sub {
   min-width: 0;
 }
+
+.sparkle[hidden] {
+  display: none;
+}
