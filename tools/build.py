@@ -163,8 +163,8 @@ def follow_grid(lang, t, data):
             continue
         if pts:
             last = pts[-1]
-            body = (f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
-                    f'<span class="dash-sub">{esc(s["unit"][lang])}</span>'
+            body = (f'<span class="acct-num"><b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
+                    f'<span class="dash-sub">{esc(s["unit"][lang])}</span></span>'
                     f'{dashboard.growth(lang, pts)}{dashboard.spark(pts)}')
         else:
             body = f'<b class="dash-value is-empty">—</b><span class="dash-sub">{esc(t["follow_cta"])}</span>'
@@ -271,7 +271,7 @@ def page(lang, a, data, *, static_card=False):
 <meta property="og:video:height" content="630">"""
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"], a)
+    scene = office.scene(lang, p + a["office.webp"], a, launch=t["kick"])
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -328,7 +328,6 @@ def page(lang, a, data, *, static_card=False):
 </header>
 <main id="main" class="hero">
   <div class="copy">
-    <p class="kick">{esc(t['kick'])}</p>
     <h1>{h1}<span class="caret" aria-hidden="true"></span></h1>
     <p class="live" hidden>{esc(t['live'])}</p>
   </div>

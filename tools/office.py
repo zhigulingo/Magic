@@ -162,7 +162,7 @@ def meta():
     return json.loads(SCENE_META.read_text(encoding="utf-8"))
 
 
-def scene(lang, img_url, urls=None):
+def scene(lang, img_url, urls=None, launch=""):
     """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
@@ -200,6 +200,9 @@ def scene(lang, img_url, urls=None):
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
+    if launch:                                                  # "LAUNCH · 01.01.2027" on the timer, centred above it
+        x0, y0, x1, _ = m["clock"]
+        o.append(f'<span class="scene-cap scene-launch" style="--x:{(x0 + x1) / 2};--y:{y0 - 1}">{html.escape(launch)}</span>')
     for who, (x, y, tz, city) in m.get("captions", {}).items():   # comic caption boxes with live local time
         o.append(f'<span class="scene-cap scene-cap-{who}" style="--x:{x};--y:{y}" data-tz="{tz}"><b>{html.escape(city)}</b> <time>--:--</time></span>')
     for z, (x, y) in m["tags"].items():
