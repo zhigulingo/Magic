@@ -51,7 +51,8 @@
    "points": [
     {
      "date": "2026-12-13",
-     "value": 30600
+     "value": 30600,
+     "approx": true
     }
    ]
   },

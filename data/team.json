@@ -125,5 +125,22 @@
   "days": 7,
   "min_points": 20,
   "limit": 6
+ },
+ "followers_total": {
+  "about": "The founders' combined followers: the sum of these series, each at its last known value on every date from the day all of them have a snapshot.",
+  "series": [
+   "gleb_instagram",
+   "gleb_linkedin",
+   "sude_instagram",
+   "sude_linkedin"
+  ],
+  "label": {
+   "tr": "Kurucular · toplam takipçi",
+   "en": "Founders · total followers"
+  },
+  "sub": {
+   "tr": "4 hesap · Instagram + LinkedIn",
+   "en": "4 accounts · Instagram + LinkedIn"
+  }
  }
 }

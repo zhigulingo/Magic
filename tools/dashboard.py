@@ -107,6 +107,28 @@ def spark(points, w=96, h=24):
             f'<line class="dash-spark-now" x1="{xy[-1][0]:.1f}" y1="{xy[-1][1]:.1f}" x2="{xy[-1][0]:.1f}" y2="{xy[-1][1]:.1f}"/></svg>')
 
 
+def total_points():
+    """The founders' combined followers (team.json followers_total): for every snapshot date from
+    the day all its series have one, the sum of each series' last known value. Rounded parts make
+    the total rounded too."""
+    cfg = load("team").get("followers_total") or {}
+    ids = cfg.get("series") or []
+    series = {s["id"]: sorted(s.get("points") or [], key=lambda p: p["date"])
+              for s in load("metrics").get("series", [])}
+    parts = [series.get(i) or [] for i in ids]
+    if not ids or not all(parts):
+        return []
+    start = max(p[0]["date"] for p in parts)
+    out = []
+    for day in sorted({x["date"] for p in parts for x in p if x["date"] >= start}):
+        known = [[x for x in p if x["date"] <= day][-1] for p in parts]
+        point = {"date": day, "value": sum(x["value"] for x in known)}
+        if any(x.get("approx") for x in known):
+            point["approx"] = True
+        out.append(point)
+    return out
+
+
 def growth(lang, points):
     """The growth line of a series tile: ▲ +12 (+6,6%) · 7 günde, against the newest snapshot at least
     7 days old, else since the first one; "first snapshot · 14.12" while there is only one."""

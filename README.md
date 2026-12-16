@@ -143,7 +143,11 @@ snapshot at least 7 days old (else since the first one) as ▲/▼, the number a
 and a trend line of the last 30 snapshots with a hover tooltip (`src/scripts/sparks.js`). A series
 with one snapshot shows "first snapshot · date" and no line. The growth comes from the history in
 `data/metrics.json`, so it fills in as snapshots arrive: daily from the collectors (GitHub now,
-Instagram once its token is set) and from Instinct's updates.
+Instagram once its token is set) and from Instinct, who reads the four founders' public pages
+in his browser once a day and posts the counts to the Notion card "Instinct → CEO Dashboard";
+a daily scheduled pickup puts the new lines on the site. The first card is the founders' total
+(`followers_total` in `data/team.json`): for each date, the sum of each account's last known
+value, from the day all of them have a snapshot.
 
 Scheduled jobs (`.github/workflows/`):
 

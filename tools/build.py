@@ -68,6 +68,7 @@ T = {
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
         soon="YAKINDA", followers="takipçi", follow_cta="takip et →",
+        total_note="Her hesabın bilinen son değerlerinin toplamı",
         talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
         live_sub="Ofisten haberler ve yorumların, tek akışta",
@@ -87,6 +88,7 @@ T = {
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         hook="Want to know what is next?", hook2="Follow us",
         soon="SOON", followers="followers", follow_cta="follow →",
+        total_note="Sum of each account's last known value",
         talk="Comments", talk_kick="BUILD IN PUBLIC",
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
         live_sub="News from the office and your comments, in one stream",
@@ -142,6 +144,14 @@ def follow_grid(lang, t, data):
     project's own numbers (commits, plan, roadmap)."""
     series = {s.get("account", s["id"]): s for s in dashboard.load("metrics").get("series", [])}
     out = []
+    total, cfg = dashboard.total_points(), dashboard.load("team").get("followers_total") or {}
+    if total:                                    # the founders' combined followers lead the grid
+        last = total[-1]
+        out.append(f'<li class="dash-tile acct-total" title="{esc(t["total_note"])}">'
+                   f'<span class="dash-label">{esc(cfg["label"][lang])}</span>'
+                   f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
+                   f'<span class="dash-sub">{esc(cfg["sub"][lang])}</span>'
+                   f'{dashboard.growth(lang, total)}{dashboard.spark(total, w=300)}</li>')
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
         s = series.get(acc["id"]) or {}

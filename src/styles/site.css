@@ -2087,3 +2087,34 @@ a.girco-author:hover {
   pointer-events: none;
   box-shadow: 2px 2px 0 #000;
 }
+
+/* the founders' combined followers: a full-width card at the head of the grid */
+.acct-grid .acct-total {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'label label' 'value spark' 'sub spark' 'delta spark';
+  column-gap: 14px;
+  align-items: end;
+  border-color: #ffc46b;
+  box-shadow: 3px 3px 0 #7a3a0c;
+}
+.acct-total .dash-label {
+  grid-area: label;
+}
+.acct-total .dash-value {
+  grid-area: value;
+  font-size: 28px;
+}
+.acct-total .dash-sub {
+  grid-area: sub;
+}
+.acct-total .dash-delta {
+  grid-area: delta;
+}
+.acct-total .dash-spark {
+  grid-area: spark;
+  height: 34px;
+  align-self: stretch;
+  margin-top: 0;
+}
