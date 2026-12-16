@@ -3,16 +3,22 @@
  * the pointer gets a dot and a tooltip with its date and value. The whole card is the hit area,
  * so the thin line is easy to read. Values are drawn with textContent only.
  */
-export function initSparks() {
-  const sparks = [...document.querySelectorAll('svg.dash-spark[data-dates]')];
+let tip = null;
+
+// Call again with the new container after the cards were swapped in (live.js).
+export function initSparks(root = document) {
+  const sparks = [...root.querySelectorAll('svg.dash-spark[data-dates]')];
   if (!sparks.length || !matchMedia('(hover: hover)').matches) return;
   const lang = document.documentElement.lang === 'tr' ? 'tr' : 'en';
   const num = new Intl.NumberFormat(lang === 'tr' ? 'tr-TR' : 'en');
-  const tip = document.createElement('div');
-  tip.className = 'spark-tip';
-  tip.hidden = true;
-  tip.setAttribute('aria-hidden', 'true');
-  document.body.append(tip);
+  if (!tip) {
+    tip = document.createElement('div');
+    tip.className = 'spark-tip';
+    tip.hidden = true;
+    tip.setAttribute('aria-hidden', 'true');
+    document.body.append(tip);
+    addEventListener('scroll', () => (tip.hidden = true), { passive: true });
+  }
   const NS = 'http://www.w3.org/2000/svg';
 
   for (const svg of sparks) {
@@ -55,5 +61,4 @@ export function initSparks() {
     card.addEventListener('pointermove', show);
     card.addEventListener('pointerleave', hide);
   }
-  addEventListener('scroll', () => (tip.hidden = true), { passive: true });
 }

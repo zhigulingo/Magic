@@ -2157,3 +2157,24 @@ a.girco-author:hover {
 .sparkle[hidden] {
   display: none;
 }
+
+/* a card whose number just changed while the page was open (live.js) */
+.acct-grid > li.is-new .dash-value {
+  animation: num-new 2.4s ease-out 2;
+}
+@keyframes num-new {
+  0%,
+  40% {
+    color: #ffc46b;
+    text-shadow: 0 0 10px rgba(255, 196, 107, 0.8);
+  }
+  100% {
+    color: inherit;
+    text-shadow: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .acct-grid > li.is-new .dash-value {
+    animation: none;
+  }
+}

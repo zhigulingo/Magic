@@ -16,6 +16,7 @@ import { initComments } from './comments.js';
 import { initSignup } from './signup.js';
 import { initSparks } from './sparks.js';
 import { initHeadline } from './headline.js';
+import { initLive } from './live.js';
 const config = readConfig();
 
 initCountdown(config);
@@ -30,3 +31,4 @@ initComments();
 initSignup();
 initSparks();
 initHeadline();
+initLive();
