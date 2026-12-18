@@ -64,7 +64,11 @@ def latest(account):
 
 
 def fmt(value, lang, approx=False):
-    """448 -> 448, 30600 -> 30.6K (30,6K in Turkish), 30000 -> 30K; a '+' marks a rounded figure."""
+    """448 -> 448, 3454 -> 3,454 (3.454 in Turkish), 30600 -> 30.6K (30,6K); a '+' marks a rounded figure.
+    Below 10,000 the number is shown in full, so a small account's growth stays visible."""
+    if value < 10_000 and value >= 1_000:
+        text = f"{value:,}"
+        return (text.replace(",", ".") if lang == "tr" else text) + ("+" if approx else "")
     if value >= 1_000:
         text = f"{value / 1000:.1f}".rstrip("0").rstrip(".") + "K"
         if lang == "tr":
