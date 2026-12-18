@@ -2178,3 +2178,48 @@ a.girco-author:hover {
     animation: none;
   }
 }
+
+/* signed out: email sign-in in one line, GitHub as a small second button, an optional news tick */
+.girco-email {
+  flex: 1;
+}
+.girco-email-input {
+  resize: none;
+}
+.girco-badge-gh {
+  max-width: none;
+  padding: 0 10px;
+  color: #d8d1dc;
+  text-decoration: none;
+}
+.girco-badge-gh:hover {
+  border-color: var(--gold);
+  color: #fff;
+}
+.girco-news {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 8px;
+  color: #a8a0b0;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.girco-news input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 1px 0 0;
+  accent-color: #ff8a1f;
+}
+/* email users have no GitHub picture: their first letter */
+.girco-avatar-letter {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background: #3a2a1a;
+  color: #ffc46b;
+  font: 700 12px/1 var(--pixel);
+}

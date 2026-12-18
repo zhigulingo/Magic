@@ -38,6 +38,13 @@ const COPY = {
     tooLong: 'Yorum en fazla 3000 karakter olabilir.',
     badgeIn: 'GitHub ile giriş',
     writeOut: 'Yazmak için giriş yap…',
+    github: 'GitHub',
+    emailPh: 'E-postanla giriş yap…',
+    emailSend: 'Giriş bağlantısı gönder',
+    emailSent: 'Giriş bağlantısını e-postana gönderdik. 15 dakika geçerli, gelen kutunu kontrol et.',
+    emailBad: 'Geçerli bir e-posta yaz.',
+    alsoNews: "Magic'in ilk haberlerini de e-postayla almak istiyorum. İstediğim zaman çıkabilirim.",
+    orGithub: 'veya GitHub ile',
     repos: 'repo',
     followers: 'takipçi',
     since: (y) => `${y}`,
@@ -77,6 +84,13 @@ const COPY = {
     tooLong: 'Comments can be up to 3000 characters.',
     badgeIn: 'Sign in with GitHub',
     writeOut: 'Sign in to write…',
+    github: 'GitHub',
+    emailPh: 'Sign in with your email…',
+    emailSend: 'Send sign-in link',
+    emailSent: 'We sent a sign-in link to your email. It works for 15 minutes; check your inbox.',
+    emailBad: 'Enter a valid email.',
+    alsoNews: "Also email me Magic's first news. I can unsubscribe at any time.",
+    orGithub: 'or with GitHub',
     repos: 'repos',
     followers: 'followers',
     since: (y) => `since ${y}`,
@@ -147,6 +161,11 @@ function profile(login) {
     );
   }
   return profiles.get(login);
+}
+
+// People who signed in by email have no GitHub profile: their first letter stands in for it.
+function letterAvatar(name) {
+  return node('span', 'girco-avatar-letter', (name.trim()[0] || '?').toUpperCase());
 }
 
 function avatarImg(p) {
@@ -302,9 +321,12 @@ export function initComments() {
 
     const avatar = node('span', 'girco-avatar');
     avatar.setAttribute('aria-hidden', 'true');
-    avatar.append(brandAvatar());
+    const byEmail = item.provider === 'email';
+    avatar.append(byEmail ? letterAvatar(author) : brandAvatar());
     const line = node('p', 'girco-line-text');
-    if (LOGIN.test(author)) {
+    if (byEmail) {
+      line.append(node('strong', 'girco-author', author));
+    } else if (LOGIN.test(author)) {
       avatar.dataset.gh = author;
       const name = node('a', 'girco-author', author);
       name.href = `https://github.com/${author}`;
@@ -377,22 +399,52 @@ export function initComments() {
     if (data?.login) {
       const badge = node('span', 'girco-badge');
       const pic = node('span', 'girco-badge-pic');
-      pic.dataset.gh = data.login;
-      pic.append(brandAvatar());
+      if (data.provider === 'email') pic.append(letterAvatar(data.login));
+      else {
+        pic.dataset.gh = data.login;
+        pic.append(brandAvatar());
+      }
       badge.append(pic, node('span', 'girco-badge-name', data.login));
       const out = actionButton('×', 'logout', 'girco-badge-out');
       out.setAttribute('aria-label', copy.signOut);
       out.title = copy.signOut;
       badge.append(out);
       row.append(badge, makeForm(copy, lang));
-    } else {
-      const login = node('a', 'girco-composer-login');
-      login.href = `${API}/auth/login?lang=${lang}`;
-      const badge = node('span', 'girco-badge girco-badge-in', copy.badgeIn);
-      login.append(badge, node('span', 'girco-fake-input', copy.writeOut));
-      row.append(login);
+      return row;
     }
-    return row;
+    // signed out: a one-line email sign-in (creators rarely have GitHub), GitHub as the second way
+    const form = node('form', 'girco-form girco-email');
+    form.dataset.gircoForm = 'email';
+    form.noValidate = true;
+    const label = node('label', 'sr-only', copy.emailPh);
+    label.htmlFor = 'girco-email';
+    const input = node('input', 'girco-input girco-email-input');
+    input.id = 'girco-email';
+    input.type = 'email';
+    input.name = 'email';
+    input.required = true;
+    input.autocomplete = 'email';
+    input.inputMode = 'email';
+    input.maxLength = 254;
+    input.placeholder = copy.emailPh;
+    const send = node('button', 'girco-button girco-button-primary girco-send', '➤');
+    send.type = 'submit';
+    send.setAttribute('aria-label', copy.emailSend);
+    send.title = copy.emailSend;
+    form.append(label, input, send);
+    const gh = node('a', 'girco-badge girco-badge-gh', copy.github);
+    gh.href = `${API}/auth/login?lang=${lang}`;
+    gh.title = copy.badgeIn;
+    gh.setAttribute('aria-label', copy.badgeIn);
+    row.append(form, gh);
+    const news = node('label', 'girco-news');
+    const box = node('input');
+    box.type = 'checkbox';
+    box.name = 'subscribe';
+    news.append(box, node('span', '', copy.alsoNews));
+    const wrap = node('div', 'girco-signin');
+    wrap.append(row, news);
+    return wrap;
   }
 
   function render() {
@@ -452,6 +504,7 @@ export function initComments() {
       if (!result || typeof result !== 'object' || !Array.isArray(result.items)) throw new Error('bad response');
       data = {
         login: typeof result.login === 'string' ? result.login : null,
+        provider: result.provider === 'email' ? 'email' : 'github',
         admin: result.admin === true,
         items: result.items.filter((item) => item && typeof item === 'object' && item.id != null),
       };
@@ -543,10 +596,48 @@ export function initComments() {
     }
   });
 
+  async function emailSignIn(form) {
+    const input = form.elements.namedItem('email');
+    const email = String(input?.value || '').trim();
+    if (!input.checkValidity() || !email) {
+      notice = copy.emailBad;
+      render();
+      return;
+    }
+    const subscribe = Boolean(root.querySelector('.girco-news input')?.checked);
+    const send = form.querySelector('button[type="submit"]');
+    if (send) send.disabled = true;
+    try {
+      const response = await fetch(`${API}/auth/email`, {
+        method: 'POST',
+        mode: 'cors',
+        credentials: 'omit',
+        cache: 'no-store',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, lang, subscribe }),
+      });
+      notice =
+        response.status === 429
+          ? copy.rateLimited
+          : response.status === 400
+            ? copy.emailBad
+            : response.ok
+              ? copy.emailSent
+              : copy.requestError;
+    } catch {
+      notice = copy.requestError;
+    }
+    render();
+  }
+
   root.addEventListener('submit', async (event) => {
     const form = event.target.closest('form[data-girco-form]');
     if (!form || !root.contains(form)) return;
     event.preventDefault();
+    if (form.dataset.gircoForm === 'email') {
+      await emailSignIn(form);
+      return;
+    }
     const input = form.elements.namedItem('body');
     const body = typeof input?.value === 'string' ? input.value.trim() : '';
     if (!body) {

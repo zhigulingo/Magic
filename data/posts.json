@@ -66,6 +66,17 @@
     "tr": "100/100: İstanbul hackathon'undan sonra uyku",
     "en": "100/100: sleep after the Istanbul hackathon"
    }
+  },
+  {
+   "who": "gleb",
+   "platform": "linkedin",
+   "date": "2026-12-17",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539325342503550976/",
+   "status": "published",
+   "title": {
+    "tr": "MacBook tamiri ve GirCo hackathon'u",
+    "en": "MacBook repair and the GirCo hackathon"
+   }
   }
  ]
 }

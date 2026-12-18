@@ -52,7 +52,7 @@ CSP = "; ".join([
 # posts to Romeo's endpoint on the comments server (double opt-in there; the site stores nothing).
 # The board is clickable whenever Graphic Magic's sprite is in the scene (objects/sign.png); until the
 # endpoint answers ("live") it opens a short "the list opens soon" note that points to the comments.
-SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": False}
+SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": True}   # Romeo's endpoint is live (Magic #6)
 CSP_BASE = CSP                                       # /telegram/ does not call the comments API
 # Comments: the GirCo API, plus commenters' public GitHub profiles (api.github.com) and avatars.
 CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design https://api.github.com")

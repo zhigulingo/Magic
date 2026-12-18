@@ -80,6 +80,11 @@ colour) between the comments, oldest first, newest by the one-line composer. Wit
 the latest log lines stay. The page order is: office, beside it the follow buttons and all metrics;
 then the stream; then posts, shipping and news; then the agent team.
 
+Signed out, the composer is a one-line email sign-in (`POST /auth/email` on the GirCo server sends a
+15-minute link; an optional tick also subscribes to the news), with GitHub as a small second button.
+People who signed in by email (`provider: "email"`) get their first letter as the avatar and are
+never looked up on GitHub.
+
 Each commenter gets their public GitHub avatar and an activity marker (public repos, followers, year
 the account was made), read in the browser from `api.github.com/users/<login>` and cached for a day
 in localStorage; until then, or if GitHub refuses, the red star mark stays. The main-page Content
@@ -103,8 +108,8 @@ drawn by Graphic Magic) opens a small form: an e-mail, an explicit consent tick 
 honeypot (`src/scripts/signup.js`). It posts `{email, consent, lang, source, company}` to
 `SIGNUP["api"]` in `tools/build.py`, Romeo's endpoint on the comments server, which keeps the
 list and sends a double opt-in e-mail; the site stores nothing. The board is in the scene and
-clickable whenever `objects/sign.png` is; until `SIGNUP["live"]` is true it opens a short "the
-list opens soon" note that points to the comments instead of the form.
+clickable whenever `objects/sign.png` is; with `SIGNUP["live"]` true (on since Romeo's endpoint went live, Magic #6) it opens the
+form; set it false to fall back to a short "the list opens soon" note.
 
 ## Build-in-public panel
 
