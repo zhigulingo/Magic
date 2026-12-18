@@ -33,6 +33,39 @@
     "tr": "Human Touch",
     "en": "Human Touch"
    }
+  },
+  {
+   "who": "gleb",
+   "platform": "linkedin",
+   "date": "2026-12-09",
+   "url": "https://lnkd.in/p/dr9q6QQg",
+   "status": "published",
+   "title": {
+    "tr": "Kelebek etkisi: İstanbul gezisi ve AI hackathon",
+    "en": "The butterfly effect: Istanbul trip and AI hackathon"
+   }
+  },
+  {
+   "who": "girisimciler",
+   "platform": "linkedin",
+   "date": "2026-12-10",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536830648548904962/",
+   "status": "published",
+   "title": {
+    "tr": "Gleb'in «Kelebek etkisi» gönderisini paylaştı",
+    "en": "Reposted Gleb's “The butterfly effect”"
+   }
+  },
+  {
+   "who": "gleb",
+   "platform": "linkedin",
+   "date": "2026-12-12",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537301942281166849/",
+   "status": "published",
+   "title": {
+    "tr": "100/100: İstanbul hackathon'undan sonra uyku",
+    "en": "100/100: sleep after the Istanbul hackathon"
+   }
   }
  ]
 }
