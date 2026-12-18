@@ -2105,35 +2105,40 @@ a.girco-author:hover {
   box-shadow: 2px 2px 0 #000;
 }
 
-/* the founders' combined followers: a full-width card at the head of the grid */
+/* the founders' combined followers, with attention (post engagement) in the right half */
 .acct-grid .acct-total {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: 'label label' 'value spark' 'sub spark' 'delta spark';
-  column-gap: 14px;
-  align-items: end;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
   border-color: #ffc46b;
   box-shadow: 3px 3px 0 #7a3a0c;
 }
-.acct-total .dash-label {
-  grid-area: label;
+.acct-grid .acct-total.has-att {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.total-half {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.total-att {
+  padding-left: 10px;
+  border-left: 1px dashed #5a4630;
 }
 .acct-total .dash-value {
-  grid-area: value;
-  font-size: 28px;
+  font-size: 26px;
 }
-.acct-total .dash-sub {
-  grid-area: sub;
-}
-.acct-total .dash-delta {
-  grid-area: delta;
+.total-att .dash-value {
+  font-size: 22px;
 }
 .acct-total .dash-spark {
-  grid-area: spark;
-  height: 34px;
-  align-self: stretch;
-  margin-top: 0;
+  height: 22px;
+  margin-top: auto;
+}
+.total-att .dash-spark {
+  color: #e8b04a;
 }
 
 /* the launch date sits on the timer in the scene */

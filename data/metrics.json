@@ -111,6 +111,19 @@
      "value": 14
     }
    ]
+  },
+  {
+   "id": "post_engagement",
+   "label": {
+    "tr": "Dikkat · gönderi etkileşimi",
+    "en": "Attention · post engagement"
+   },
+   "unit": {
+    "tr": "tepki + yorum",
+    "en": "reactions + comments"
+   },
+   "about": "Reactions plus comments on all the founders' posts in data/posts.json (Gleb, Sude, Girişimciler Co.), as counted by Instinct; it adds up, so it grows as people engage.",
+   "points": []
   }
  ]
 }
