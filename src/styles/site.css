@@ -2223,3 +2223,35 @@ a.girco-author:hover {
   color: #ffc46b;
   font: 700 12px/1 var(--pixel);
 }
+
+/* a post's title is its link: underlined, an accent arrow, and the whole row clicks through */
+.dash-list li:has(.dash-post) {
+  position: relative;
+}
+.dash-post {
+  color: #fff4e6;
+  text-decoration: underline;
+  text-decoration-color: var(--red-hi);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.dash-post::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.dash-post i {
+  font-style: normal;
+  color: var(--red-hi);
+}
+.dash-list li:has(.dash-post):hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.dash-list li:has(.dash-post):hover .dash-post {
+  color: var(--red-hi);
+  text-decoration-color: currentColor;
+}
+.dash-post:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}

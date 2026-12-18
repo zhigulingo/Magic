@@ -249,10 +249,12 @@ def posts_html(lang):
         who = people.get(p["who"], {}).get(lang, p["who"])
         title = p["title"].get(lang) or p["title"].get("tr", "")
         state = t["planned"] if p.get("status") == "planned" else t["published"]
-        link = (f' <a href="{esc(p["url"])}" target="_blank" rel="noopener noreferrer">{t["open"]}</a>'
-                if str(p.get("url", "")).startswith("https://") else "")
+        url = str(p.get("url", ""))
+        # the title itself is the link to the post (and the whole row is its hit area, see CSS)
+        text = (f'<a class="dash-post" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(title)}'
+                f'<i aria-hidden="true"> ↗</i></a>' if url.startswith("https://") else esc(title))
         rows.append(f'<li data-status="{esc(p.get("status", "published"))}"><b>{esc(who)}</b> '
-                    f'<span class="dash-tag">{esc(p["platform"])}</span> {esc(title)}{link} '
+                    f'<span class="dash-tag">{esc(p["platform"])}</span> {text} '
                     f'<time datetime="{esc(p["date"])}">{esc(p["date"][8:10])}.{esc(p["date"][5:7])} · {state}</time></li>')
     return (f'<div class="dash-col"><h3 class="dash-h">{t["posts"]}</h3>'
             f'<ol class="dash-list">{"".join(rows)}</ol></div>')
