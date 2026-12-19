@@ -1,12 +1,12 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-19T05:02:49Z",
+ "fetched": "2026-12-19T11:56:53Z",
  "items": [
   {
    "id": "50869724",
    "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
    "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "points": 705,
+   "points": 706,
    "comments": 269,
    "at": "2026-12-12T21:18:38Z",
    "topic": "AI agents"
@@ -24,7 +24,7 @@
    "id": "50921788",
    "title": "Allstate has been attacked almost continuously by AI tools",
    "url": "https://www.allstate.com/serviceupdate",
-   "points": 555,
+   "points": 556,
    "comments": 408,
    "at": "2026-12-16T16:22:03Z",
    "topic": "AI content"
