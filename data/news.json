@@ -1,16 +1,7 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-19T21:13:01Z",
+ "fetched": "2026-12-19T23:51:34Z",
  "items": [
-  {
-   "id": "50869724",
-   "title": "AI agent cracks HDMI's HDCP 2.x encryption with keys from 303 monitors",
-   "url": "https://mlq.ai/news/ai-agent-cracks-hdcp-2x-hdmi-encryption-using-private-keys-from-303-monitor-models/",
-   "points": 706,
-   "comments": 269,
-   "at": "2026-12-12T21:18:38Z",
-   "topic": "AI agents"
-  },
   {
    "id": "50883914",
    "title": "Young viewers are losing interest in AI-made content",
@@ -55,6 +46,15 @@
    "comments": 3,
    "at": "2026-12-16T20:19:19Z",
    "topic": "AI agents"
+  },
+  {
+   "id": "50958206",
+   "title": "Youtubers using AI to generate videos",
+   "url": "https://news.ycombinator.com/item?id=50958206",
+   "points": 21,
+   "comments": 33,
+   "at": "2026-12-18T22:23:26Z",
+   "topic": "AI video"
   }
  ]
 }
