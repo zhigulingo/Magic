@@ -152,6 +152,8 @@ def growth(lang, points):
     sign, arrow, way = ("+", "▲", "up") if diff > 0 else ("−", "▼", "down") if diff < 0 else ("±", "■", "flat")
     num = f"{sign}{fmt(abs(diff), lang)}"
     share = f"{abs(pct):.1f}".replace(".", "," if lang == "tr" else ".")
+    if diff and abs(pct) < 0.05:                 # a real but tiny change: not "+0,0%"
+        share = "<0,1" if lang == "tr" else "<0.1"
     return (f'<span class="dash-delta" data-dir="{way}"><i aria-hidden="true">{arrow}</i> {num} '
             f'({sign}{share}%) · {esc(period)}</span>')
 

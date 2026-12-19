@@ -19,7 +19,11 @@
     },
     {
      "date": "2026-12-18",
-     "value": 195
+     "value": 194
+    },
+    {
+     "date": "2026-12-19",
+     "value": 194
     }
    ]
   },
@@ -38,6 +42,14 @@
     {
      "date": "2026-12-14",
      "value": 682
+    },
+    {
+     "date": "2026-12-18",
+     "value": 696
+    },
+    {
+     "date": "2026-12-19",
+     "value": 696
     }
    ]
   },
@@ -57,6 +69,11 @@
      "date": "2026-12-18",
      "value": 26500,
      "approx": true
+    },
+    {
+     "date": "2026-12-19",
+     "value": 26500,
+     "approx": true
     }
    ]
   },
@@ -74,7 +91,11 @@
    "points": [
     {
      "date": "2026-12-18",
-     "value": 3454
+     "value": 3468
+    },
+    {
+     "date": "2026-12-19",
+     "value": 3470
     }
    ]
   },
@@ -123,7 +144,16 @@
     "en": "reactions + comments"
    },
    "about": "Reactions plus comments on all the founders' posts in data/posts.json (Gleb, Sude, Girişimciler Co.), as counted by Instinct; it adds up, so it grows as people engage.",
-   "points": []
+   "points": [
+    {
+     "date": "2026-12-18",
+     "value": 495
+    },
+    {
+     "date": "2026-12-19",
+     "value": 495
+    }
+   ]
   }
  ]
 }
