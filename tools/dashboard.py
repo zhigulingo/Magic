@@ -153,7 +153,7 @@ def growth(lang, points):
     num = f"{sign}{fmt(abs(diff), lang)}"
     share = f"{abs(pct):.1f}".replace(".", "," if lang == "tr" else ".")
     if diff and abs(pct) < 0.05:                 # a real but tiny change: not "+0,0%"
-        share = "<0,1" if lang == "tr" else "<0.1"
+        share = "&lt;0,1" if lang == "tr" else "&lt;0.1"   # already HTML: the line is not escaped again
     return (f'<span class="dash-delta" data-dir="{way}"><i aria-hidden="true">{arrow}</i> {num} '
             f'({sign}{share}%) · {esc(period)}</span>')
 
