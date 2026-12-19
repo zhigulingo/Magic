@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-19T11:56:53Z",
+ "fetched": "2026-12-19T16:58:22Z",
  "items": [
   {
    "id": "50869724",
@@ -42,7 +42,7 @@
    "id": "50879674",
    "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
    "url": "https://www.air.security/blog-posts/ai-hulud",
-   "points": 108,
+   "points": 109,
    "comments": 76,
    "at": "2026-12-13T18:47:49Z",
    "topic": "AI agents"
