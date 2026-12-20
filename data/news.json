@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-20T12:04:52Z",
+ "fetched": "2026-12-20T17:16:59Z",
  "items": [
   {
    "id": "50883914",
@@ -9,15 +9,6 @@
    "points": 588,
    "comments": 819,
    "at": "2026-12-14T01:37:28Z",
-   "topic": "AI content"
-  },
-  {
-   "id": "50921788",
-   "title": "Allstate has been attacked almost continuously by AI tools",
-   "url": "https://www.allstate.com/serviceupdate",
-   "points": 556,
-   "comments": 408,
-   "at": "2026-12-16T16:22:03Z",
    "topic": "AI content"
   },
   {
