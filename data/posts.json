@@ -99,6 +99,17 @@
     "tr": "Neden iPad aldım?",
     "en": "Why did I buy an iPad?"
    }
+  },
+  {
+   "who": "gleb",
+   "platform": "linkedin",
+   "date": "2026-12-20",
+   "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540205991900917760/",
+   "status": "published",
+   "title": {
+    "tr": "Magic'te geri bildirim nasıl işliyor",
+    "en": "How feedback works in Magic"
+   }
   }
  ]
 }
