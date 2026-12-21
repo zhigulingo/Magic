@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-21T05:28:45Z",
+ "fetched": "2026-12-21T15:02:13Z",
  "items": [
   {
    "id": "50921788",
@@ -12,12 +12,12 @@
    "topic": "AI content"
   },
   {
-   "id": "50984235",
-   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
-   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
-   "points": 137,
-   "comments": 65,
-   "at": "2026-12-21T01:58:31Z",
+   "id": "50984133",
+   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+   "points": 185,
+   "comments": 122,
+   "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
   },
   {
@@ -30,13 +30,13 @@
    "topic": "AI agents"
   },
   {
-   "id": "50984133",
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "points": 122,
-   "comments": 71,
-   "at": "2026-12-21T01:45:19Z",
-   "topic": "AI agents"
+   "id": "50988148",
+   "title": "Epic Games Prohibits AI Models to Train on Their Content",
+   "url": "https://legal.epicgames.com/epicgames/tos/preview",
+   "points": 59,
+   "comments": 62,
+   "at": "2026-12-21T09:38:13Z",
+   "topic": "AI content"
   },
   {
    "id": "50925475",
