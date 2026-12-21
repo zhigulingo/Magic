@@ -1,24 +1,24 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-20T21:31:21Z",
+ "fetched": "2026-12-21T05:28:45Z",
  "items": [
-  {
-   "id": "50883914",
-   "title": "Young viewers are losing interest in AI-made content",
-   "url": "https://kidscreen.com/2026/05/04/report-young-viewers-are-rapidly-losing-interest-in-ai-made-content/",
-   "points": 588,
-   "comments": 821,
-   "at": "2026-12-14T01:37:28Z",
-   "topic": "AI content"
-  },
   {
    "id": "50921788",
    "title": "Allstate has been attacked almost continuously by AI tools",
    "url": "https://www.allstate.com/serviceupdate",
-   "points": 556,
+   "points": 557,
    "comments": 408,
    "at": "2026-12-16T16:22:03Z",
    "topic": "AI content"
+  },
+  {
+   "id": "50984235",
+   "title": "EY study: 58% employees say checking the output of AI agents takes more effort",
+   "url": "https://www.ey.com/en_gl/newsroom/2026/12/ey-study-finds-ai-is-everywhere-but-value-is-lost-where-work-hasnt-been-redesigned",
+   "points": 137,
+   "comments": 65,
+   "at": "2026-12-21T01:58:31Z",
+   "topic": "AI agents"
   },
   {
    "id": "50899739",
@@ -27,6 +27,15 @@
    "points": 133,
    "comments": 66,
    "at": "2026-12-15T01:24:02Z",
+   "topic": "AI agents"
+  },
+  {
+   "id": "50984133",
+   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
+   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
+   "points": 122,
+   "comments": 71,
+   "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
   },
   {
