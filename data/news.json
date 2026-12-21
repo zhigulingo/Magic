@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-21T15:02:13Z",
+ "fetched": "2026-12-21T22:35:39Z",
  "items": [
   {
    "id": "50921788",
@@ -15,8 +15,8 @@
    "id": "50984133",
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "points": 185,
-   "comments": 122,
+   "points": 190,
+   "comments": 135,
    "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
   },
@@ -33,10 +33,19 @@
    "id": "50988148",
    "title": "Epic Games Prohibits AI Models to Train on Their Content",
    "url": "https://legal.epicgames.com/epicgames/tos/preview",
-   "points": 59,
-   "comments": 62,
+   "points": 62,
+   "comments": 63,
    "at": "2026-12-21T09:38:13Z",
    "topic": "AI content"
+  },
+  {
+   "id": "50996897",
+   "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
+   "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
+   "points": 34,
+   "comments": 1,
+   "at": "2026-12-21T20:35:49Z",
+   "topic": "AI video"
   },
   {
    "id": "50925475",
@@ -46,15 +55,6 @@
    "comments": 3,
    "at": "2026-12-16T20:19:19Z",
    "topic": "AI agents"
-  },
-  {
-   "id": "50958206",
-   "title": "Youtubers using AI to generate videos",
-   "url": "https://news.ycombinator.com/item?id=50958206",
-   "points": 22,
-   "comments": 33,
-   "at": "2026-12-18T22:23:26Z",
-   "topic": "AI video"
   }
  ]
 }
