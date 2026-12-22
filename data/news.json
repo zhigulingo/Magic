@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-21T22:35:39Z",
+ "fetched": "2026-12-22T06:39:20Z",
  "items": [
   {
    "id": "50921788",
@@ -16,25 +16,16 @@
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
    "points": 190,
-   "comments": 135,
+   "comments": 136,
    "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
   },
   {
-   "id": "50899739",
-   "title": "Brazil's Nubank will provide an MCP server for AI agents",
-   "url": "https://nu-mcp.nubank.com.br/?lang=en",
-   "points": 133,
-   "comments": 66,
-   "at": "2026-12-15T01:24:02Z",
-   "topic": "AI agents"
-  },
-  {
    "id": "50988148",
-   "title": "Epic Games Prohibits AI Models to Train on Their Content",
+   "title": "Epic Games prohibits AI models to train on their content",
    "url": "https://legal.epicgames.com/epicgames/tos/preview",
-   "points": 62,
-   "comments": 63,
+   "points": 63,
+   "comments": 65,
    "at": "2026-12-21T09:38:13Z",
    "topic": "AI content"
   },
@@ -42,8 +33,8 @@
    "id": "50996897",
    "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
    "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
-   "points": 34,
-   "comments": 1,
+   "points": 51,
+   "comments": 3,
    "at": "2026-12-21T20:35:49Z",
    "topic": "AI video"
   },
@@ -55,6 +46,15 @@
    "comments": 3,
    "at": "2026-12-16T20:19:19Z",
    "topic": "AI agents"
+  },
+  {
+   "id": "50958206",
+   "title": "Youtubers using AI to generate videos",
+   "url": "https://news.ycombinator.com/item?id=50958206",
+   "points": 22,
+   "comments": 33,
+   "at": "2026-12-18T22:23:26Z",
+   "topic": "AI video"
   }
  ]
 }
