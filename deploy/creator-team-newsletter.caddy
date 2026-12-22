@@ -1,0 +1,8 @@
+# Add this matcher inside the existing comments.zgo.design site block, before
+# its catch-all reverse_proxy 127.0.0.1:8787.
+@creator_newsletter path /newsletter/subscribe
+handle @creator_newsletter {
+	reverse_proxy 127.0.0.1:8788 {
+		header_up X-Forwarded-For {remote_host}
+	}
+}

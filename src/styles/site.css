@@ -936,6 +936,95 @@ a.soc:hover {
   color: #c9c2d6;
   max-width: 60ch;
 }
+.newsletter {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px var(--pad) 36px;
+  border-top: 1px solid var(--line);
+}
+.newsletter h2 {
+  margin: 4px 0 6px;
+  font: 700 clamp(20px, 2.4vw, 28px) / 1.2 var(--pixel);
+}
+.newsletter-lead {
+  margin: 0 0 18px;
+  max-width: 60ch;
+  color: #c9c2d6;
+}
+.newsletter-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  max-width: 680px;
+}
+.newsletter-email {
+  display: grid;
+  gap: 6px;
+  color: #d8d1de;
+  font-size: 13px;
+  font-weight: 700;
+}
+.newsletter-email input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 12px;
+  border: 1px solid #49414a;
+  border-radius: 2px;
+  background: #151214;
+  color: var(--ink);
+  font: 400 16px/1.4 var(--text);
+}
+.newsletter-email input:focus-visible {
+  border-color: var(--gold);
+}
+.newsletter-consent {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  align-items: start;
+  gap: 9px;
+  max-width: 68ch;
+  color: #b9b3c9;
+  font-size: 13px;
+}
+.newsletter-consent input {
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--red-hi);
+}
+.newsletter-submit {
+  min-height: 46px;
+  padding: 10px 16px;
+  border: 1px solid var(--red-hi);
+  background: var(--red);
+  color: #fff;
+  font: 700 14px var(--pixel);
+  cursor: pointer;
+}
+.newsletter-submit:hover:not(:disabled) {
+  background: #f21e2a;
+}
+.newsletter-submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.newsletter-status {
+  grid-column: 1 / -1;
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--gold);
+  font-size: 14px;
+}
+.newsletter-trap {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .girco {
   border: 1px solid #332c30;
   background: linear-gradient(145deg, rgba(26, 22, 23, 0.96), rgba(15, 13, 14, 0.96));
@@ -1083,11 +1172,13 @@ a.soc:hover {
   flex: 0 0 34px;
   display: grid;
   place-items: center;
-  border: 1px solid #8a6a39;
   border-radius: 50%;
-  background: #211b16;
-  color: var(--gold);
-  font: 700 11px/1 var(--pixel);
+  background: var(--red);
+}
+.girco-avatar-star {
+  width: 18px;
+  height: 18px;
+  fill: var(--ink);
 }
 .girco-identity {
   min-width: 0;
@@ -1180,6 +1271,12 @@ a.soc:hover {
   .top {
     padding-top: 10px;
     padding-bottom: 10px;
+  }
+  .newsletter-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .newsletter-submit {
+    width: 100%;
   }
   .hero {
     gap: 14px;

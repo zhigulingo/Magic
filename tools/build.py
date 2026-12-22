@@ -67,6 +67,12 @@ T = {
         soon="YAKINDA", followers="takipçi",
         talk="Yorumlar", talk_kick="BUILD IN PUBLIC",
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
+        newsletter="Lansman haberlerini al",
+        newsletter_kick="GÜNCELLEMELER",
+        newsletter_lead="Creator Team hazır olduğunda haber verelim. Yalnızca lansman ve önemli ürün güncellemeleri için yazacağız.",
+        newsletter_email="E-posta adresin",
+        newsletter_consent="Creator Team lansmanı ve ürün güncellemeleri için e-posta gönderilmesini kabul ediyorum. E-postam yalnızca bu amaçla kullanılacak; istediğim zaman abonelikten çıkabilirim.",
+        newsletter_submit="Beni haberdar et",
         units=["gün", "saat", "dakika", "saniye"],
         timer="1 Ocak 2027'ye geri sayım",
         live="1 Ocak 2027 geldi. Platform yayında.",
@@ -85,6 +91,12 @@ T = {
         soon="SOON", followers="followers",
         talk="Comments", talk_kick="BUILD IN PUBLIC",
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
+        newsletter="Get launch updates",
+        newsletter_kick="OCCASIONAL UPDATES",
+        newsletter_lead="We’ll let you know when Creator Team is ready. Only launch news and important product updates.",
+        newsletter_email="Your email address",
+        newsletter_consent="I agree to receive emails about the Creator Team launch and product updates. My email will only be used for this purpose, and I can unsubscribe at any time.",
+        newsletter_submit="Keep me posted",
         units=["days", "hours", "minutes", "seconds"],
         timer="Countdown to 1 January 2027",
         live="1 January 2027 is here. The platform is live.",
@@ -154,6 +166,25 @@ def talk(lang, t):
             f'aria-label="{esc(t["talk"])}"><p class="girco-status" role="status" aria-live="polite">'
             f'{"Yorumlar yükleniyor…" if lang == "tr" else "Loading comments…"}</p>'
             f'<noscript>JavaScript is required to load comments.</noscript></div></div></section>')
+
+
+def newsletter(lang, t):
+    """Explicit opt-in for launch/news updates; JavaScript posts to the private API."""
+    return (f'<section class="newsletter" aria-labelledby="newsletter-h">'
+            f'<p class="kick">{esc(t["newsletter_kick"])}</p>'
+            f'<h2 id="newsletter-h">{esc(t["newsletter"])}</h2>'
+            f'<p class="newsletter-lead">{esc(t["newsletter_lead"])}</p>'
+            f'<form class="newsletter-form" data-newsletter-form novalidate>'
+            f'<label class="newsletter-email"><span>{esc(t["newsletter_email"])}</span>'
+            f'<input name="email" type="email" inputmode="email" autocomplete="email" maxlength="320" '
+            f'placeholder="name@example.com" required></label>'
+            f'<div class="newsletter-trap" aria-hidden="true"><label>Leave this field empty'
+            f'<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>'
+            f'<label class="newsletter-consent"><input name="consent" type="checkbox" value="yes" required>'
+            f'<span>{esc(t["newsletter_consent"])}</span></label>'
+            f'<button class="newsletter-submit" type="submit">{esc(t["newsletter_submit"])}</button>'
+            f'<p class="newsletter-status" data-newsletter-status role="status" aria-live="polite"></p>'
+            f'</form></section>')
 
 
 def page(lang, a, data):
@@ -232,6 +263,7 @@ def page(lang, a, data):
     <ul class="socials">{social(lang, t)}</ul>
   </div>
 </main>
+{newsletter(lang, t)}
 {dashboard.section(lang, data, a)}
 {talk(lang, t)}
 <footer class="foot"><p>{esc(t['foot'])}</p></footer>

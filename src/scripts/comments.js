@@ -81,6 +81,17 @@ function node(tag, className, text) {
   return result;
 }
 
+function brandAvatar() {
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'girco-avatar-star');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const star = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  star.setAttribute('d', 'M12 1 14.9 9.1 23 12l-8.1 2.9L12 23l-2.9-8.1L1 12l8.1-2.9z');
+  svg.append(star);
+  return svg;
+}
+
 function actionButton(label, action, className = 'girco-button') {
   const button = node('button', className, label);
   button.type = 'button';
@@ -143,8 +154,9 @@ export function initComments() {
     card.dataset.commentId = id;
 
     const heading = node('header', 'girco-comment-head');
-    const avatar = node('span', 'girco-avatar', Array.from(author).slice(0, 2).join('').toUpperCase());
+    const avatar = node('span', 'girco-avatar');
     avatar.setAttribute('aria-hidden', 'true');
+    avatar.append(brandAvatar());
     const identity = node('div', 'girco-identity');
     identity.append(node('strong', 'girco-author', author));
     const created = dateLabel(item.created, copy.dateLocale);

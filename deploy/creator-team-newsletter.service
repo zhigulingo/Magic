@@ -1,0 +1,35 @@
+[Unit]
+Description=Creator Team newsletter opt-in endpoint
+After=network.target
+
+[Service]
+Type=simple
+User=creator-newsletter
+Group=creator-newsletter
+WorkingDirectory=/opt/creator-team-newsletter
+Environment=NEWSLETTER_ALLOWED_ORIGIN=https://girisimciler.zgo.design
+Environment=NEWSLETTER_SEGMENT_ID=configure-before-start
+LoadCredential=resend-api-key:/etc/creator-team-newsletter/resend-api-key
+ExecStart=/usr/bin/node /opt/creator-team-newsletter/server.mjs
+Restart=on-failure
+RestartSec=5s
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=null
+StandardError=journal
+SyslogIdentifier=creator-team-newsletter
+
+[Install]
+WantedBy=multi-user.target
