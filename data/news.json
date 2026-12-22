@@ -1,22 +1,13 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-22T06:39:20Z",
+ "fetched": "2026-12-22T16:42:08Z",
  "items": [
-  {
-   "id": "50921788",
-   "title": "Allstate has been attacked almost continuously by AI tools",
-   "url": "https://www.allstate.com/serviceupdate",
-   "points": 557,
-   "comments": 408,
-   "at": "2026-12-16T16:22:03Z",
-   "topic": "AI content"
-  },
   {
    "id": "50984133",
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "points": 190,
-   "comments": 136,
+   "points": 191,
+   "comments": 137,
    "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
   },
@@ -33,7 +24,7 @@
    "id": "50996897",
    "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
    "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
-   "points": 51,
+   "points": 52,
    "comments": 3,
    "at": "2026-12-21T20:35:49Z",
    "topic": "AI video"
