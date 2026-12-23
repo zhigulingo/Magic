@@ -153,18 +153,16 @@ def sude():
             if (x + y) % 3 == 0: f.px([(x, y)], '#5a4a55')
     f.part(lambda d: (d.rectangle((14, 55, 20, 61)), d.rectangle((23, 55, 29, 61))), '#5c3626')
     f.part(lambda d: d.polygon([(13, 44), (30, 44), (32, 50), (11, 50)]), '#33272b')
-    # exam day: the navy Boğaziçi varsity jacket from the pouf, open over the purple knit
-    NAVY = '#24306e'
-    f.part(lambda d: d.rounded_rectangle((10, 31, 33, 47), 5), NAVY)
+    # puffer jacket (quilted) + purple knit
+    f.part(lambda d: d.rounded_rectangle((10, 31, 33, 47), 5), '#2e2d38')
     f.part(lambda d: d.rectangle((19, 32, 24, 46)), '#7c46b4')
-    f.rect(18, 32, 18, 46, '#f4f2ee'); f.rect(25, 32, 25, 46, '#f4f2ee')     # knit trim along the opening
-    f.part(lambda d: d.rounded_rectangle((6, 33, 13, 47), 4), NAVY)
-    f.part(lambda d: d.rounded_rectangle((30, 33, 37, 47), 4), NAVY)
-    for x0 in (7, 31):                                                       # striped knit cuffs
-        f.rect(x0, 43, x0 + 5, 43, '#f4f2ee'); f.rect(x0, 44, x0 + 5, 44, NAVY); f.rect(x0, 45, x0 + 5, 45, '#f4f2ee')
-    f.rect(12, 37, 15, 39, '#f4f2ee'); f.px([(13, 38), (14, 38)], '#3a7ad8')   # crest on the chest
-    f.part(lambda d: d.ellipse((7, 45, 12, 50)), SKIN)                       # hands
-    f.part(lambda d: d.ellipse((31, 45, 36, 50)), SKIN)
+    for y in (36, 40, 44):
+        f.rect(11, y, 18, y, '#1f1e27'); f.rect(25, y, 32, y, '#1f1e27')
+    f.part(lambda d: d.rounded_rectangle((6, 33, 13, 47), 4), '#2e2d38')
+    f.part(lambda d: d.rounded_rectangle((30, 33, 37, 47), 4), '#2e2d38')
+    f.part(lambda d: d.ellipse((6, 44, 12, 50)), '#8a52c8')                 # purple gloves
+    f.part(lambda d: d.ellipse((31, 44, 37, 50)), '#8a52c8')
+    f.px([(x, 33 + (x - 12) // 2) for x in range(12, 19)], '#7a4a2c')      # bag strap
     # head
     f.part(lambda d: d.ellipse((10, 8, 33, 33)), '#d29a70')
     # front hair: centre part, curtains, side locks
@@ -190,14 +188,6 @@ def sude():
     f.px([(21, 25)], '#b57d56')                                             # nose
     f.px([(19, 28), (23, 28)], '#b84a64'); f.rect(20, 29, 22, 29, '#c9566e'); f.px([(21, 29)], '#e88095')   # soft smile
     f.rect(12, 26, 14, 26, '#d9847a'); f.rect(29, 26, 31, 26, '#d9847a')     # blush
-    # graduation cap: a flat board over a snug skull cap, gold tassel to the right
-    f.part(lambda d: d.rounded_rectangle((11, 5, 32, 12), 3), '#26263a')               # skull cap over the hair
-    f.part(lambda d: d.polygon([(21, 0), (38, 5), (21, 10), (4, 5)]), '#34345a')       # the board, seen a little from above
-    f.px([(x, 5 + (x - 4) * 5 // 17 + 1) for x in range(5, 21)] + [(x, 10 - (x - 21) * 5 // 17 + 1) for x in range(22, 38)], '#14141e')   # board edge
-    f.px([(x, 5 - (x - 4) * 5 // 17 + 1) for x in range(8, 20)], '#5a5a86')          # lit back edge
-    f.px([(21, 4)], '#ffd03a')
-    for y in range(4, 13): f.px([(30 + (y - 4) // 3, y)], '#ffd03a')         # tassel cord
-    f.rect(31, 12, 33, 15, '#ffd03a'); f.px([(32, 16)], '#e0a020')
     return f.img
 
 if __name__ == '__main__':

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T18:28:01Z",
+ "updated": "2026-12-23T22:48:03Z",
  "tasks": [
   {
    "id": "t1",
@@ -184,8 +184,8 @@
   "sude": {
    "zone": "table",
    "doing": {
-    "tr": "Sınava çalışıyor, bugün meşgul",
-    "en": "Studying for her exam, busy today"
+    "tr": "Sınavlar bitti, ofise geri döndü",
+    "en": "Exams are done, back in the office"
    }
   }
  }
