@@ -1,13 +1,22 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-23T05:54:25Z",
+ "fetched": "2026-12-23T13:39:28Z",
  "items": [
+  {
+   "id": "50921788",
+   "title": "Allstate has been attacked almost continuously by AI tools",
+   "url": "https://www.allstate.com/serviceupdate",
+   "points": 557,
+   "comments": 408,
+   "at": "2026-12-16T16:22:03Z",
+   "topic": "AI content"
+  },
   {
    "id": "51011848",
    "title": "I do not consent to be governed by AI corporations",
    "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
-   "points": 431,
-   "comments": 207,
+   "points": 460,
+   "comments": 227,
    "at": "2026-12-22T19:28:08Z",
    "topic": "AI content"
   },
@@ -46,15 +55,6 @@
    "comments": 3,
    "at": "2026-12-16T20:19:19Z",
    "topic": "AI agents"
-  },
-  {
-   "id": "50958206",
-   "title": "Youtubers using AI to generate videos",
-   "url": "https://news.ycombinator.com/item?id=50958206",
-   "points": 22,
-   "comments": 33,
-   "at": "2026-12-18T22:23:26Z",
-   "topic": "AI video"
   }
  ]
 }
