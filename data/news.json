@@ -1,13 +1,13 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-24T01:24:48Z",
+ "fetched": "2026-12-24T10:13:44Z",
  "items": [
   {
    "id": "51011848",
    "title": "I do not consent to be governed by AI corporations",
    "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
-   "points": 496,
-   "comments": 257,
+   "points": 502,
+   "comments": 260,
    "at": "2026-12-22T19:28:08Z",
    "topic": "AI content"
   },
@@ -15,7 +15,7 @@
    "id": "50984133",
    "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
    "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "points": 193,
+   "points": 194,
    "comments": 137,
    "at": "2026-12-21T01:45:19Z",
    "topic": "AI agents"
@@ -24,8 +24,8 @@
    "id": "51028083",
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
-   "points": 110,
-   "comments": 61,
+   "points": 171,
+   "comments": 81,
    "at": "2026-12-23T19:56:25Z",
    "topic": "AI agents"
   },
@@ -33,8 +33,8 @@
    "id": "51028795",
    "title": "Anthropic's \"shadow company\" of AI agents",
    "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
-   "points": 90,
-   "comments": 75,
+   "points": 98,
+   "comments": 90,
    "at": "2026-12-23T20:58:30Z",
    "topic": "AI agents"
   },
