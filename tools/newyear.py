@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 import dashboard
 
 ART = pathlib.Path(__file__).resolve().parent.parent / "src" / "images" / "newyear"
-FILES = ("tree.png", "glow.webp", "fireworks.png")
+FILES = ("tree.png", "shadow.png", "glow.webp", "fireworks.png")
 T = {"tr": dict(tree="Yılbaşı ağacı · Sude'nin gönderisini aç", kick="LINKEDIN", close="Kapat", go="LinkedIn'de gönderiyi aç →"),
      "en": dict(tree="New Year tree · open Sude's post", kick="LINKEDIN", close="Close", go="Open the post on LinkedIn →")}
 esc = lambda s: html.escape(s, quote=True)
@@ -30,7 +30,8 @@ def under(urls):
     if not config(): return ""
     m = json.loads((ART / "newyear.json").read_text())
     p = urls["_base"]
-    return (f'<i class="ny ny-glow" aria-hidden="true" style="{_box(m["glow"])};background-image:url({p}{urls["ny-glow.webp"]})"></i>'
+    return (f'<i class="ny ny-shadow" aria-hidden="true" style="{_box(m["glow"])};background-image:url({p}{urls["ny-shadow.png"]})"></i>'
+            f'<i class="ny ny-glow" aria-hidden="true" style="{_box(m["glow"])};background-image:url({p}{urls["ny-glow.webp"]})"></i>'
             f'<i class="ny ny-fire" aria-hidden="true" style="{_box(m["sky"])};background-image:url({p}{urls["ny-fireworks.png"]})"></i>')
 
 

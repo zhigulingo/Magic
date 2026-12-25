@@ -3,7 +3,8 @@
 
 Writes transparent layers over src/images/office.webp to src/images/newyear/ (the scene itself is not touched):
     tree.png        two frames side by side: the garland lights take turns
-    glow.webp       the garland's light on the room, two colour phases side by side; blended with "screen"
+    shadow.png      the tree's shadow on the floor, for both phases
+    glow.webp       the garland's light on the room, for both phases; blended with "screen"
     fireworks.png   one volley, FRAMES frames top to bottom, only over the night sky behind the glass
     newyear.json    where the layers sit, in scene pixels
 data/newyear.json says until when the page shows them. Run again after the scene changes.
@@ -36,7 +37,9 @@ def h(c, a=255):
 
 
 GREEN = [h(x) for x in ("#12291f", "#1a3b2a", "#235239", "#30694a", "#4a8a5c")]
-BULB = [("#fff3b0", "#c98f35"), ("#ff9a86", "#8f3a34"), ("#9fe8ff", "#3a6f86")]
+# bulbs: lit colour, unlit colour, the light it throws. Two circuits take turns; neighbours in a row differ
+CIRCUIT = {True: [("#ff6a5a", "#7d2f2c", "#ff2a1c"), ("#ffd65c", "#8a6428", "#ffab1e"), ("#7dff8a", "#2f7040", "#22e04a")],
+           False: [("#6fc4ff", "#2c5480", "#1e78ff"), ("#ff8af0", "#7a3a78", "#f02ad0"), ("#ffd65c", "#8a6428", "#ffab1e")]}
 
 
 def tree(on):
@@ -57,7 +60,7 @@ def tree(on):
     d.polygon([(cx - 13, b - 13), (cx + 13, b - 13), (cx + 10, b), (cx - 10, b)], fill=h("#7a1f2b"))
     d.rectangle((cx - 14, b - 15, cx + 14, b - 11), fill=h("#a32c37")); d.rectangle((cx + 4, b - 10, cx + 7, b - 1), fill=h("#a32c37"))
     n = 0
-    for by, w in ((26, 9), (35, 11), (43, 16), (52, 17), (60, 21), (71, 25)):
+    for row, (by, w) in enumerate(((26, 9), (35, 11), (43, 16), (52, 17), (60, 21), (71, 25))):
         by, w = k(by), k(w)
         for x in range(cx - w, cx + w + 1):
             t = (x - cx) / w; y = round(by - 7 + 6 * (1 - t * t) + t * 2)
@@ -65,9 +68,9 @@ def tree(on):
                 continue
             if (x - cx + w) % 7 != 3:
                 p[x, y] = h("#16301f"); continue
-            n += 1; lit = (n % 2 == 0) == on; c = BULB[n % 3 if n % 4 else 0]
-            if len(BULBS) < 200 and lit: BULBS.append((x, y, c[0], on))
-            p[x, y] = h("#fffbe6") if lit else h(c[1])
+            n += 1; mine = n % 2 == 0; lit = mine == on; c = CIRCUIT[mine][(row + (x > cx) + (abs(x - cx) > w * .55)) % 3]
+            if len(BULBS) < 200 and lit: BULBS.append((x, y, c[2], on))
+            p[x, y] = h("#fffdf2") if lit else h(c[1])
             for a, e in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 if lit: p[x + a, y + e] = h(c[0])
             for a, e in ((1, 1), (-1, -1), (1, -1), (-1, 1), (2, 0), (-2, 0), (0, 2), (0, -2)):
@@ -99,11 +102,11 @@ def front():
     """What stands before the tree: Sude and the things on her desk."""
     m = Image.new("L", (1600, 1000)); slots = json.loads((HERE / "sprites/slots.json").read_text())
     s = chibi.sude(); s = s.resize((s.width * U, s.height * U), Image.NEAREST).split()[3]; m.paste(255, (202 * U, 92 * U), s)
-    for oid in ("ipad", "phone", "desklamp", "duck", "mug"):
+    for oid in ("ipad", "phone", "desklamp", "duck", "mug", "sign"):
         x0, _, x1, y1 = find(slots, oid)["box_scene"]
         a = Image.open(HERE / f"sprites/objects/{oid}.png").convert("RGBA").split()[3]
         m.paste(255, (int((x0 + x1) / 2 * U - a.width / 2), int(y1 * U) - a.height), a)
-    m.paste(255, (160 * U, 128 * U, 1600, 1000))     # and the desk itself
+    m.paste(255, (160 * U, 128 * U, 287 * U, 1000)); m.paste(255, (0, 105 * U, 193 * U, 1000))     # the desk, the timer
     return m
 
 
@@ -111,32 +114,58 @@ X0, Y0 = round(CX * U - TW * P / 2), BASE * U - (TH - 1) * P
 GLOW = (160, 40, 320, 200)
 
 
+def shade(ux, uy, phase):
+    """How dark the floor is around the pot, 0..1: the tree keeps its own light off the boards below it. The shadow leans
+    away from the side whose circuit is brighter, so it moves a little when the garland changes."""
+    if uy < 113: return 0
+    a = ((ux + .5 - CX - (2.5 if phase else -2.5)) / 17) ** 2 + ((uy + .5 - BASE + .4) / 5.5) ** 2
+    b = ((ux + .5 - CX) / 9.5) ** 2 + ((uy + .5 - BASE + .4) / 2.4) ** 2
+    return max(0, min(.5, .75 * (1 - a)), .72 if b < 1 else 0)
+
+
+BAYER = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
+
+
+def shadow(phase, mask):
+    gx0, gy0, gx1, gy1 = GLOW; im = Image.new("RGBA", ((gx1 - gx0) * U, (gy1 - gy0) * U))
+    for uy in range(113, 136):
+        for ux in range(CX - 24, CX + 25):
+            v = math.floor(shade(ux, uy, phase) * 6 + (BAYER[uy % 4][ux % 4] + .5) / 16) / 6
+            if v: im.paste((8, 5, 14, int(v * 255)), ((ux - gx0) * U, (uy - gy0) * U, (ux - gx0 + 1) * U, (uy - gy0 + 1) * U))
+    im.putalpha(Image.composite(Image.new("L", im.size), im.split()[3], mask.crop([v * U for v in GLOW])))
+    return im
+
+
 def glow(phase, trees, mask):
-    """Light of the lit bulbs on every surface of the room (tinted by the surface), dithered in steps like the scene's
-    own light."""
-    gx0, gy0, gx1, gy1 = GLOW; w, hh = gx1 - gx0, gy1 - gy0
-    im = Image.new("RGB", (w * U, hh * U)); q = im.load()
-    bulbs = [((X0 + x * P) / U, (Y0 + y * P) / U, h(c)) for x, y, c, on in BULBS if on == phase]
-    bayer = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]]
-    tr = trees[phase].split()[3]
+    """Light of the burning bulbs on what is behind and beside the tree: wall, shelf, floor, a little through the glass.
+    Everything in front of the tree (Sude, the desk and what stands on it) stays dark towards us; only the edge of
+    Sude's hair on the tree's side catches it. Near the tree each bulb leaves its own colour; steps are dithered."""
+    gx0, gy0, gx1, gy1 = GLOW
+    im = Image.new("RGB", ((gx1 - gx0) * U, (gy1 - gy0) * U)); q = im.load(); mk = mask.load()
+    bulbs = [((X0 + x * P) / U, (Y0 + y * P) / U, [v / 255 for v in h(c)[:3]]) for x, y, c, on in BULBS if on == phase]
+    tr = trees[phase].split()[3].load(); tw, th = trees[phase].size
+    s = chibi.sude().split()[3]; sude = lambda x, y: 0 <= x - 202 < s.width and 0 <= y - 92 < s.height and s.getpixel((x - 202, y - 92)) > 0
     for uy in range(gy0, gy1):
         for ux in range(gx0, gx1):
-            glass = ux < 256 and uy < 89
-            light = [0, 0, 0]
+            rim = sude(ux, uy) and ux > 230 and uy < 124 and not (sude(ux + 1, uy) and sude(ux + 2, uy))
+            if not rim and mk[ux * U + 2, uy * U + 2] and uy >= 128: continue
+            near, wide = [0, 0, 0], [0, 0, 0]
             for bx, by, c in bulbs:
-                f = 1 / (1 + ((ux - bx) ** 2 + ((uy - by) * 1.1) ** 2) / 420)
-                for i in range(3): light[i] += c[i] / 255 * f * f
-            n = len(bulbs) / 5
-            light = [min(1, v / n) for v in light]
-            step = 12; t = (bayer[uy % 4][ux % 4] + .5) / 16
-            light = [math.floor(v * step + t) / step for v in light]
-            if glass: light = [v * .12 for v in light]
+                d2 = (ux - bx) ** 2 + (uy - by) ** 2
+                a, b = 1 / (1 + d2 / 45) ** 2, 1 / (1 + d2 / 520) ** 2
+                for i in range(3): near[i] += c[i] * a; wide[i] += c[i] * b
+            light = [near[i] * .5 + wide[i] * 4.2 / len(bulbs) for i in range(3)]
+            k = .8 if rim else 0 if ux < 256 and uy < 89 else .4 if ux < 256 and uy < 112 else 1 - min(1, shade(ux, uy, phase) * 1.3)
+            t = (BAYER[uy % 4][ux % 4] + .5) / 16
+            light = [min(1, math.floor(min(1, v) * k * 12 + t) / 12) for v in light]
             if not any(light): continue
             for y in range(uy * U, uy * U + U):
                 for x in range(ux * U, ux * U + U):
-                    r = SP[x, y]; tx, ty = x - X0, y - Y0
-                    if 0 <= tx < tr.width and 0 <= ty < tr.height and tr.getpixel((tx, ty)) and not mask.getpixel((x, y)): continue
-                    q[x - gx0 * U, y - gy0 * U] = tuple(min(255, int(light[i] ** 1.4 * (r[i] * 1.5 + (94, 58, 26)[i]))) for i in range(3))
+                    if not rim and mk[x, y]: continue
+                    tx, ty = x - X0, y - Y0
+                    if 0 <= tx < tw and 0 <= ty < th and tr[tx, ty] and not mk[x, y]: continue
+                    v = SP[x, y]; g = sum(v) / 3
+                    q[x - gx0 * U, y - gy0 * U] = tuple(min(255, int(light[i] * ((v[i] + g) * .7 + 58))) for i in range(3))
     return im
 
 
@@ -178,21 +207,28 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     trees = {on: tree(on) for on in (False, True)}; mask = front()
     pair = Image.new("RGBA", (TW * P * 2, TH * P)); m = mask.crop((X0, Y0, X0 + TW * P, Y0 + TH * P))
+    dark = Image.new("RGBA", ((GLOW[2] - GLOW[0]) * U * 2, (GLOW[3] - GLOW[1]) * U))
     light = Image.new("RGB", ((GLOW[2] - GLOW[0]) * U * 2, (GLOW[3] - GLOW[1]) * U))
     for i, on in enumerate((False, True)):
         t = trees[on].copy(); t.putalpha(Image.composite(Image.new("L", t.size, 0), t.split()[3], m)); pair.paste(t, (i * t.width, 0))
+        dark.paste(shadow(on, mask), (i * light.width // 2, 0))
         light.paste(glow(on, trees, mask), (i * light.width // 2, 0))
     pair.quantize(128, method=Image.Quantize.FASTOCTREE).save(OUT / "tree.png", optimize=True)
     light.save(OUT / "glow.webp", quality=82, method=6)
+    dark.save(OUT / "shadow.png", optimize=True)
     fireworks().save(OUT / "fireworks.png", optimize=True)
     (OUT / "newyear.json").write_text(json.dumps(dict(
         tree=[X0 / U, Y0 / U, (X0 + TW * P) / U, (Y0 + TH * P) / U], glow=GLOW, sky=SKY, frames=FRAMES)) + "\n")
     # the same composition as the page, for a quick look: python3 tools/art/newyear.py preview.png
     if len(sys.argv) > 1:
         from PIL import ImageChops
-        im = SRC.copy(); box = [v * U for v in GLOW]; half = light.width // 2
-        im.paste(ImageChops.screen(im.crop(box), light.crop((half, 0, half * 2, light.height))), box[:2])
-        t = pair.crop((TW * P, 0, TW * P * 2, TH * P)); im.paste(t, (X0, Y0), t); im.save(sys.argv[1])
+        both = Image.new("RGB", (1600, 1000)); box = [v * U for v in GLOW]; half = light.width // 2
+        for i in (0, 1):
+            im = SRC.copy(); part = (half * i, 0, half * (i + 1), light.height)
+            im.paste(dark.crop(part).convert("RGB"), box[:2], dark.crop(part))
+            im.paste(ImageChops.screen(im.crop(box), light.crop(part)), box[:2])
+            t = pair.crop((TW * P * i, 0, TW * P * (i + 1), TH * P)); im.paste(t, (X0, Y0), t); both.paste(im.crop((800, 0, 1600, 1000)), (800 * i, 0))
+        both.save(sys.argv[1])
     print({f.name: f.stat().st_size for f in sorted(OUT.iterdir())})
 
 

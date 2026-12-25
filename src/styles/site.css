@@ -2272,10 +2272,13 @@ a.girco-author:hover {
   image-rendering: pixelated;
   pointer-events: none;
 }
+.ny-shadow,
 .ny-glow {
   background-size: 200% 100%;
+  animation: ny-blink 3.2s step-end infinite;
+}
+.ny-glow {
   mix-blend-mode: screen;
-  animation: ny-blink 2.4s step-end infinite;
 }
 .ny-tree {
   z-index: 1;
@@ -2285,7 +2288,7 @@ a.girco-author:hover {
   background-size: 200% 100%;
   cursor: pointer;
   pointer-events: auto;
-  animation: ny-blink 2.4s step-end infinite;
+  animation: ny-blink 3.2s step-end infinite;
 }
 .ny-tree:hover {
   filter: brightness(1.15);
@@ -2351,6 +2354,7 @@ a.girco-author:hover {
   color: #ffc46b;
 }
 @media (prefers-reduced-motion: reduce) {
+  .ny-shadow,
   .ny-glow,
   .ny-tree,
   .ny-fire {
