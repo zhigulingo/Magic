@@ -1,13 +1,13 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-25T10:22:53Z",
+ "fetched": "2026-12-25T18:41:33Z",
  "items": [
   {
    "id": "51011848",
    "title": "I do not consent to be governed by AI corporations",
    "url": "https://humanparadox.org/i-do-not-consent-to-be-governed-by-ai-corporations/",
    "points": 505,
-   "comments": 261,
+   "comments": 262,
    "at": "2026-12-22T19:28:08Z",
    "topic": "AI content"
   },
@@ -15,8 +15,8 @@
    "id": "51028083",
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
-   "points": 214,
-   "comments": 107,
+   "points": 217,
+   "comments": 108,
    "at": "2026-12-23T19:56:25Z",
    "topic": "AI agents"
   },
