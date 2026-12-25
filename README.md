@@ -158,6 +158,11 @@ Scheduled jobs (`.github/workflows/`):
 
 - `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.
 
+**Visitors.** `tools/visits/server.py` runs on the VPS behind `comments.zgo.design/visits/` (setup: `tools/visits/ROMEO.md`)
+and counts visitors per day without cookies or stored IP addresses. `tools/visits.py` copies the days into
+`data/visits.json` once a day: that file is the archive, and it also switches the visitor card on. Sources,
+devices and languages stay on the server: `server.py report`.
+
 - `news.yml`, every 3 hours: refreshes `data/news.json`; the page re-reads it in the browser.
 - `notion.yml`, on every data change and daily: mirrors the log, plan, roadmap, posts and every
   metric snapshot into five Notion databases (`tools/notion_sync.py`). Setup, once: create an

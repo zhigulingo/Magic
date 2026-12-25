@@ -46,6 +46,8 @@ jobs:
           IG_TOKEN_GLEB: ${{ secrets.IG_TOKEN_GLEB }}
           GITHUB_TOKEN: ${{ github.token }} # public GitHub profiles (followers)
         run: python3 tools/social.py
+      - name: Archive the site's visitors
+        run: python3 tools/visits.py
       - name: Rebuild the site
         run: python3 tools/build.py
       - name: Commit if anything changed

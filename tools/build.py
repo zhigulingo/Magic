@@ -170,6 +170,7 @@ def follow_grid(lang, t, data):
                    f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
                    f'<span class="dash-sub">{esc(cfg["sub"][lang])}</span>'
                    f'{dashboard.growth(lang, total)}{dashboard.spark(total, w=200)}</div>{attention}</li>')
+    out.append(dashboard.visits_tile(lang))
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
         s = series.get(acc["id"]) or {}
