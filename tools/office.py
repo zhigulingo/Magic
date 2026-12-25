@@ -29,6 +29,8 @@ import re
 import json
 import pathlib
 
+import newyear
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "office.json"
 
@@ -171,7 +173,8 @@ def scene(lang, img_url, urls=None, launch=""):
     """
     m = json.loads(SCENE_META.read_text(encoding="utf-8"))
     W, H = m["size"]
-    o = [f'<svg class="scene-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="scene-title"><title id="scene-title">{html.escape(TITLES[lang])}</title>']
+    o = [newyear.under(urls or {}),
+         f'<svg class="scene-ov" viewBox="0 0 {W} {H}" role="img" aria-labelledby="scene-title"><title id="scene-title">{html.escape(TITLES[lang])}</title>']
     for i, (x0, y0, x1, y1) in enumerate(m["cards"]):
         cx = (x0 + x1 + 1) / 2
         o.append(f'<text class="cd-num" data-cd="{i}" x="{cx}" y="{y0 + 14.6}" font-size="10" text-anchor="middle">--</text>')
@@ -197,6 +200,7 @@ def scene(lang, img_url, urls=None, launch=""):
         x0, y0, x1, y1 = m["signup"]
         o.append(f'<button type="button" class="sign-hit" data-signup aria-haspopup="dialog" aria-label="{html.escape(SIGN[lang])}" '
                  f'title="{html.escape(SIGN[lang])}" style="--x:{x0};--y:{y0};--w:{x1 - x0};--h:{y1 - y0}"></button>')
+    o.append(newyear.tree(lang, urls or {}))
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')

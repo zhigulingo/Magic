@@ -1,0 +1,13 @@
+{
+ "about": "New Year in the office: tree, garland light and fireworks (tools/art/newyear.py). Shown through `until` (Istanbul date); after it the daily build leaves them out. A click on the tree opens a preview of `post` (its title and date come from data/posts.json) with facts from the event page.",
+ "until": "2027-01-10",
+ "post": "https://tr.linkedin.com/posts/sudenazsarimese_eventstanbul-giri%C5%9Fimciler-company-activity-7541552431126708224-WuYF",
+ "event": {
+  "name": "Cybersecurity & Christmas",
+  "when": {"tr": "26 Aralık Cumartesi · Padok Hub, Levent, İstanbul", "en": "Saturday, 26 December · Padok Hub, Levent, Istanbul"},
+  "program": [
+   {"time": "17:00–20:00", "tr": "Siber güvenlik workshop'u", "en": "Cybersecurity workshop"},
+   {"time": "20:00–00:00", "tr": "Yılbaşı partisi", "en": "New Year party"}
+  ]
+ }
+}

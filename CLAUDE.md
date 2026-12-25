@@ -5,6 +5,8 @@
   (an issue comment with the ID, slot, view, light and size; brief: `projects/office-scene/brief/`)
   and integrate the PNGs it delivers to `chatgpt/office-scene`. Composing the scene from
   finished transparent sprites (placement, scale, layering, shadows, light) is fine.
+- Exception, asked by Gleb on 25.12.2026: the New Year tree, garland light and fireworks are drawn in code
+  (`tools/art/newyear.py`), shown until the date in `data/newyear.json`.
 - Keep the chibi characters unless the owner asks to change them.
 - Sprites: `python3 tools/art/import_assets.py <design-assets> <commit>`, slots in
   `tools/art/sprites/slots.json`, scene `python3 tools/art/office_v2.py --site`, site `python3 tools/build.py`.

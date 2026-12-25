@@ -2260,3 +2260,100 @@ a.girco-author:hover {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }
+
+/* New Year in Sude's room (tools/newyear.py): garland light, fireworks and the tree over the scene */
+.ny {
+  position: absolute;
+  left: calc(var(--x) / 320 * 100%);
+  top: calc(var(--y) / 200 * 100%);
+  width: calc(var(--w) / 320 * 100%);
+  height: calc(var(--h) / 200 * 100%);
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.ny-glow {
+  background-size: 200% 100%;
+  mix-blend-mode: screen;
+  animation: ny-blink 2.4s step-end infinite;
+}
+.ny-tree {
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  background-size: 200% 100%;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: ny-blink 2.4s step-end infinite;
+}
+.ny-tree:hover {
+  filter: brightness(1.15);
+}
+.ny-tree:focus-visible {
+  outline: 2px solid #ffc46b;
+  outline-offset: 2px;
+}
+@keyframes ny-blink {
+  0% {
+    background-position: 0 0;
+  }
+  50% {
+    background-position: 100% 0;
+  }
+}
+/* one volley of 84 frames, then a quiet sky: the last frame is empty */
+.ny-fire {
+  background-size: 100% 8400%;
+  background-position: 0 100%;
+  animation: ny-fire 24s infinite;
+}
+@keyframes ny-fire {
+  0% {
+    background-position: 0 0;
+    animation-timing-function: steps(83, end);
+  }
+  32%,
+  100% {
+    background-position: 0 100%;
+  }
+}
+.ny-by {
+  display: grid;
+  gap: 4px;
+  margin: 0 44px 0 0;
+  font-size: 15px;
+}
+.ny-by span {
+  color: #ffc46b;
+  font: 700 11px/1.2 var(--pixel);
+  letter-spacing: 0.1em;
+}
+.ny-event {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-left: 4px solid #30694a;
+  background: #17211c;
+  color: #d8d3e6;
+  font-size: 14px;
+}
+.ny-event > b {
+  color: #fff;
+  font-size: 16px;
+}
+.ny-event ul {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.ny-event li b {
+  color: #ffc46b;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ny-glow,
+  .ny-tree,
+  .ny-fire {
+    animation: none;
+  }
+}

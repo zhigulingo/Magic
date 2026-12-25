@@ -20,6 +20,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import newyear  # noqa: E402
 import office  # noqa: E402
 import dashboard  # noqa: E402
 
@@ -294,7 +295,7 @@ def page(lang, a, data, *, static_card=False):
     h1_label = esc("".join(x for x, kind in t["h1"] if kind != "sparkle"))
     h1_attrs = f'aria-label="{h1_label}" data-alt-lead="{esc(t["h1_alt"][0])}" data-alt-em="{esc(t["h1_alt"][1])}"'
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"], a, launch=t["kick"])
+    scene = office.scene(lang, p + a["office.webp"], {**a, "_base": p}, launch=t["kick"])
     cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
@@ -386,6 +387,7 @@ def page(lang, a, data, *, static_card=False):
   </div>
 </dialog>
 {signup(lang, bool(office.meta().get("signup")))}
+{newyear.dialog(lang)}
 <script type="module" data-girco-drift src="/drift/drift.js"></script>
 <script type="application/json" id="app-config">{cfg}</script>
 </body>
@@ -465,6 +467,8 @@ def images(urls):
     """Scene image, favicon, touch icon and the link-preview cover and clip, all hashed."""
     scene = SRC / "images" / "office.webp"
     urls["office.webp"] = hashed(scene, scene.read_bytes())
+    for name in newyear.FILES if newyear.config() else ():     # New Year layer, by date (tools/newyear.py)
+        urls[f"ny-{name}"] = hashed(pathlib.Path(f"ny-{name}"), (newyear.ART / name).read_bytes())
     identity = SRC / "images" / "identity"
     for f in sorted(identity.glob("star-*.png")):
         urls[f.name] = hashed(f, f.read_bytes())
