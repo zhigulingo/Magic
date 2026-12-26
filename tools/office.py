@@ -198,6 +198,8 @@ def scene(lang, img_url, urls=None, launch=""):
                 o.append(f'<rect class="cd-colon" x="{x1 + .3}" y="{yy}" width="1.1" height="1.1"/>')
     for k, (x, y) in enumerate(m["stars"]):
         o.append(f'<rect class="twinkle twinkle-star" style="--d:{(k * 0.37) % 3:.2f}s" x="{x}" y="{y}" width="1" height="1"/>')
+    for k, (x, y) in enumerate(m.get("glitter", [])):           # sparks on Gleb's silver notebook
+        o.append(f'<path class="twinkle glint" style="--d:{(k * 0.71) % 2.8:.2f}s" d="M{x - 1} {y}h3M{x + .5} {y - 1.5}v3"/>')
     for k, (x, y) in enumerate(m["pins"]):
         o.append(f'<rect class="twinkle twinkle-pin" style="--d:{(k * 0.53) % 2.4:.2f}s" x="{x}" y="{y - 1}" width="1" height="2"/>')
     for (x0, y0, x1, y1) in m["leds"]:

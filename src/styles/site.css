@@ -876,6 +876,24 @@ h1 em {
   animation: twinkle 2.8s ease-in-out infinite;
   animation-delay: calc(var(--d) * -1);
 }
+.glint {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.6;
+  opacity: 0;
+  animation: glint 2.8s ease-in-out infinite;
+  animation-delay: calc(var(--d) * -1);
+}
+@keyframes glint {
+  0%,
+  70%,
+  100% {
+    opacity: 0;
+  }
+  85% {
+    opacity: 1;
+  }
+}
 .twinkle-pin {
   fill: #ff2a3a;
   animation: pin 2.4s steps(2) infinite;
