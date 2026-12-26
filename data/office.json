@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T13:00:01Z",
+ "updated": "2026-12-26T13:01:21Z",
  "tasks": [
   {
    "id": "t1",
@@ -124,7 +124,7 @@
     "tr": "Başka kurucular için bir Karne",
     "en": "A Karne for other founders"
    },
-   "status": "todo",
+   "status": "doing",
    "owner": "team"
   }
  ],
@@ -362,6 +362,15 @@
    "type": "task_added",
    "who": "team",
    "ref": "g18"
+  },
+  {
+   "id": "e21",
+   "at": "2026-12-26T13:01:21Z",
+   "type": "task_moved",
+   "who": "team",
+   "ref": "g18",
+   "from": "todo",
+   "to": "doing"
   }
  ],
  "presence": {
