@@ -11,7 +11,7 @@
 - Sprites: `python3 tools/art/import_assets.py <design-assets> <commit>`, slots in
   `tools/art/sprites/slots.json`, scene `python3 tools/art/office_v2.py --site`, site `python3 tools/build.py`.
 - Live log: `python3 tools/office.py ...` edits `data/office.json`.
-- The site is called **Karne** (founder dashboard; the metrics are shared by both co-founders). Achievements need a public proof link:
+- The site is called **Karne** (subtitle "Founders Dashboard" in both languages, never "Report Card"; the metrics are shared by both co-founders). Achievements need a public proof link:
   `python3 tools/dashboard.py win`.
 - Panel data: `python3 tools/dashboard.py metric|post|news` edits `data/metrics.json`, `data/posts.json`,
   `data/news.json`; team settings live in `data/team.json`. Notion is a mirror (`tools/notion_sync.py`), never the source.

@@ -2465,6 +2465,97 @@ a.girco-author:hover {
   color: #ffc46b;
 }
 
+/* the co-founders badge on the scene: bottom centre on phones (between the pan buttons), top left on wide screens */
+.cof {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  z-index: 5;
+  transform: translateX(-50%);
+}
+.cof-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  border: 2px solid #ffc46b;
+  background: rgba(15, 12, 11, 0.9);
+  color: #ffc46b;
+  font: 700 11px/1 var(--pixel);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cof-badge::after {
+  content: '';
+  position: absolute;
+  inset: -10px 0;
+}
+.cof-badge:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.cof-badge i {
+  width: 7px;
+  height: 7px;
+}
+.cof-g {
+  background: #a8e07a;
+}
+.cof-s {
+  margin-right: 3px;
+  background: #d0aaf8;
+}
+.cof-tip {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  width: min(270px, 78vw);
+  margin: 0;
+  padding: 10px 12px;
+  transform: translateX(-50%);
+  border: 2px solid #ffc46b;
+  background: #14110f;
+  box-shadow: 4px 4px 0 #000;
+  color: #d8d3e6;
+  font: 400 13px/1.45 var(--text);
+  text-align: left;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.15s;
+}
+.cof-tip b {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffc46b;
+  font: 700 13px/1.3 var(--pixel);
+}
+.cof.is-open .cof-tip,
+.cof-badge:focus-visible + .cof-tip {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: hover) {
+  .cof:hover .cof-tip {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+@media (min-width: 860px) {
+  .cof {
+    left: 10px;
+    top: 12px;
+    bottom: auto;
+    transform: none;
+  }
+  .cof-tip {
+    top: calc(100% + 10px);
+    bottom: auto;
+    left: 0;
+    transform: none;
+  }
+}
+
 /* the founders' shared report card, opened from the total card (tools/karne.py) */
 .karne {
   display: grid;

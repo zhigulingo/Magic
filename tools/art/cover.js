@@ -13,7 +13,7 @@ const data = (f, type) => `data:${type};base64,${fs.readFileSync(path.join(root,
     img{position:absolute;left:-285px;top:-235px;width:1600px;image-rendering:pixelated}
     .name{left:595px;top:36px;width:auto;transform:translateX(-50%)}
     div{position:absolute;left:515px;top:362px;transform:translate(-50%,-50%);font:700 31px/1.25 X;letter-spacing:.08em;color:#ffc46b;text-align:center;white-space:nowrap}</style>
-    <img src="${data('src/images/office.webp', 'image/webp')}"><img class="name" src="${data('src/images/identity/wordmark-xl.png', 'image/png')}"><div>FOUNDER<br>DASHBOARD</div>`);
+    <img src="${data('src/images/office.webp', 'image/webp')}"><img class="name" src="${data('src/images/identity/wordmark-xl.png', 'image/png')}"><div>FOUNDERS<br>DASHBOARD</div>`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(root, 'src/images/share/karne.jpg'), type: 'jpeg', quality: 88 });

@@ -63,9 +63,9 @@ CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zg
 # Copy is taken verbatim from the current public V2.
 T = {
     "tr": dict(
-        html_lang="tr", title="Karne | Gleb ve Sude'nin founder dashboard'u",
-        desc="İki kurucunun ortak karnesi: takipçiler, gönderiler, başarılar ve Magic'in yapımı, her gün güncel.",
-        logo=["Karne", "Founder Dashboard"], other="EN", other_label="English", other_href="en/",
+        html_lang="tr", title="Karne | Gleb ve Sude'nin founders dashboard'u",
+        desc="İki kurucunun ortak dashboard'u: takipçiler, gönderiler, başarılar ve Magic'in yapımı, her gün güncel.",
+        logo=["Karne", "Founders Dashboard"], other="EN", other_label="English", other_href="en/",
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("Hedefimiz… ", "Büyük rakamlar"),
@@ -85,9 +85,9 @@ T = {
         prefix="",
     ),
     "en": dict(
-        html_lang="en", title="Karne | Gleb and Sude's founder dashboard",
-        desc="Two founders, one report card: followers, posts, achievements and the making of Magic, updated daily.",
-        logo=["Karne", "Founder Report Card"], other="TR", other_label="Türkçe", other_href="../",
+        html_lang="en", title="Karne | Gleb and Sude's founders dashboard",
+        desc="Two founders, one dashboard: followers, posts, achievements and the making of Magic, updated daily.",
+        logo=["Karne", "Founders Dashboard"], other="TR", other_label="Türkçe", other_href="../",
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("We are making… ", "Big numbers"),

@@ -164,6 +164,20 @@ def meta():
     return json.loads(SCENE_META.read_text(encoding="utf-8"))
 
 
+COFOUNDERS = {   # the badge in the corner of the scene and its tooltip
+    "tr": ("Bu bir co-founder dashboard'u", "Gleb ve Sude iki kurucu. Bu yüzden istatistikler ortak: iki kurucunun rakamları birlikte sayılır."),
+    "en": ("This is a co-founder dashboard", "Gleb and Sude are two founders, so the stats are shared: both founders' numbers are counted together."),
+}
+
+
+def cofounders(lang):
+    """The co-founders badge: hover or focus shows the tooltip, a tap pins it (src/scripts/cofounders.js)."""
+    head, text = map(html.escape, COFOUNDERS[lang])
+    return (f'<div class="cof"><button type="button" class="cof-badge" aria-describedby="cof-tip">'
+            f'<i class="cof-g" aria-hidden="true"></i><i class="cof-s" aria-hidden="true"></i>CO-FOUNDERS</button>'
+            f'<p class="cof-tip" id="cof-tip" role="tooltip"><b>{head}</b> {text}</p></div>')
+
+
 def scene(lang, img_url, urls=None, launch=""):
     """The office scene on the page: the lit image, live text and motion on top.
 
@@ -221,7 +235,7 @@ def scene(lang, img_url, urls=None, launch=""):
     pan = "".join(f'<button type="button" class="scene-pan scene-pan-{who}" data-pan="{d}" aria-label="{html.escape(PAN[lang][who])}">{label}</button>'
                   for who, d, label in (("gleb", -1, "‹ GLEB"), ("sude", 1, "SUDE ›")))
     return (f'<div class="scene-wrap"><div class="scene" data-scene-pan><div class="scene-frame">{snaps}<img class="scene-img" src="{img_url}" alt="" width="1600" height="1000" decoding="async" fetchpriority="high">'
-            + "".join(o) + f"</div></div>{pan}</div>")
+            + "".join(o) + f"</div></div>{pan}{cofounders(lang)}</div>")
 
 
 def feed_list(lang, d):
