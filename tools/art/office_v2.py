@@ -746,7 +746,7 @@ if '--site' in sys.argv:
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
             dict(id='gleb-notebook', r=[141, 147, 151, 160], tr='Gleb\'in defteri · gümüş simli', en='Gleb\'s notebook · silver glitter'),
-            dict(id='girconote', r=[190, 144, 202, 161], tr='Sude\'nin defteri · Girişimciler Co.', en='Sude\'s notebook · Girişimciler Co.'),
+            dict(id='girconote', r=[190, 144, 202, 161], tr='Sude\'nin defteri', en='Sude\'s notebook'),
             dict(id='bookstack', r=[160, 138, 192, 160], tr='Hamster çay partisi kitapları', en='Hamster tea-party books'),
             dict(id='monster', r=[126, 139, 132, 153], tr='Monster Energy Zero Ultra', en='Monster Energy Zero Ultra'),
             dict(id='redbull-sf', r=[132, 143, 137, 155], tr='Red Bull Sugarfree', en='Red Bull Sugarfree'),
