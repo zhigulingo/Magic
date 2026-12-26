@@ -2722,7 +2722,7 @@ a.girco-author:hover {
   pointer-events: none;
 }
 /* a small office: the badge must not reach the city label */
-@media (min-width: 700px) and (max-width: 1299px), (min-width: 1080px) and (max-height: 760px) {
+@media (min-width: 1080px) and (max-width: 1299px), (min-width: 1080px) and (max-height: 760px) {
   .cof {
     left: 6px;
     top: 6px;
