@@ -158,6 +158,10 @@ Scheduled jobs (`.github/workflows/`):
 
 - `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.
 
+**Karne.** The site is the founders' shared report card. `tools/karne.py` adds both founders' numbers up for the last seven
+days and lists achievements: `data/wins.json` (`tools/dashboard.py win`, a proof link is required) plus round-number
+milestones found in `data/metrics.json`. Link cover: `node tools/art/cover.js`.
+
 **Visitors.** `tools/visits/server.py` runs on the VPS behind `comments.zgo.design/visits/` (setup: `tools/visits/ROMEO.md`)
 and counts visitors per day without cookies or stored IP addresses. `tools/visits.py` copies the days into
 `data/visits.json` once a day: that file is the archive, and it also switches the visitor card on. Sources,

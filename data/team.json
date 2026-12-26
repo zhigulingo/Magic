@@ -1,8 +1,8 @@
 {
  "about": "Everything specific to this team. The engine (tools/, src/) reads it; another team changes only this folder.",
  "name": {
-  "tr": "Yaratıcı Ekip",
-  "en": "Creator Team"
+  "tr": "Karne",
+  "en": "Karne"
  },
  "repo": "zhigulingo/Magic",
  "people": {

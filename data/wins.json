@@ -1,0 +1,8 @@
+{
+ "about": "The founders' shared achievements on the site (block Başarılar). Only what a public link proves; add with tools/dashboard.py win. Round-number milestones (200 followers, 3,500 followers) are not here: tools/karne.py finds them in data/metrics.json.",
+ "wins": [
+  {"date": "2026-12-09", "who": "gleb", "url": "https://lnkd.in/p/dr9q6QQg", "title": {"tr": "İstanbul'daki AI hackathon'una katıldı", "en": "Took part in the AI hackathon in Istanbul"}},
+  {"date": "2026-12-14", "who": "team", "url": "https://girisimciler.zgo.design/#talk-h", "title": {"tr": "Kendi yorum motorumuz yayına girdi", "en": "Our own comment engine went live"}},
+  {"date": "2026-12-26", "who": "sude", "url": "https://tr.linkedin.com/posts/sudenazsarimese_eventstanbul-giri%C5%9Fimciler-company-activity-7541552431126708224-WuYF", "title": {"tr": "Cybersecurity & Christmas gecesinin ev sahiplerinden", "en": "Co-host of the Cybersecurity & Christmas night"}}
+ ]
+}

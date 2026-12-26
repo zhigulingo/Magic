@@ -20,6 +20,7 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
+import karne  # noqa: E402
 import newyear  # noqa: E402
 import office  # noqa: E402
 import dashboard  # noqa: E402
@@ -62,9 +63,9 @@ CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zg
 # Copy is taken verbatim from the current public V2.
 T = {
     "tr": dict(
-        html_lang="tr", title="Yaratıcı Ekip | Yaratıcılar için AI içerik ekibi",
-        desc="Yaratıcılar için AI içerik ekibi. Lansmana kalan süre: 01.01.2027.",
-        logo=["Yaratıcı", "Ekip"], other="EN", other_label="English", other_href="en/",
+        html_lang="tr", title="Karne | Gleb ve Sude'nin founder dashboard'u",
+        desc="İki kurucunun ortak karnesi: takipçiler, gönderiler, başarılar ve Magic'in yapımı, her gün güncel.",
+        logo=["Karne", "Founder Dashboard"], other="EN", other_label="English", other_href="en/",
         ask="Bize sor", kick="LANSMAN · 01.01.2027",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("Hedefimiz… ", "Büyük rakamlar"),
@@ -78,15 +79,15 @@ T = {
         units=["gün", "saat", "dakika", "saniye"],
         timer="1 Ocak 2027'ye geri sayım",
         live="1 Ocak 2027 geldi. Platform yayında.",
-        foot="9 Aralık 2026'da hazırlandı. Şimdilik hiçbir şey satmıyor, hiçbir şey bağlamıyoruz.",
+        foot="Karne: okul karnesi gibi, ama kurucular için. Rakamlar herkese açık hesaplarımızdan, her gün güncelleniyor.",
         skip="İçeriğe geç",
-        cover_alt="Gleb ve Sude masalarında; arkada Dahab'da gün batımı ve İstanbul silueti. Creator Team'in üzerinde altın bir yıldız parlıyor.",
+        cover_alt="Karne: Gleb ve Sude ortak masada; solda Dahab'da gün batımı, sağda gece İstanbul.",
         prefix="",
     ),
     "en": dict(
-        html_lang="en", title="Creator Team | An AI content team for creators",
-        desc="An AI content team for creators. Time to launch: 01.01.2027.",
-        logo=["Creator", "Team"], other="TR", other_label="Türkçe", other_href="../",
+        html_lang="en", title="Karne | Gleb and Sude's founder dashboard",
+        desc="Two founders, one report card: followers, posts, achievements and the making of Magic, updated daily.",
+        logo=["Karne", "Founder Report Card"], other="TR", other_label="Türkçe", other_href="../",
         ask="Ask us", kick="LAUNCH · 01.01.2027",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("We are making… ", "Big numbers"),
@@ -100,9 +101,9 @@ T = {
         units=["days", "hours", "minutes", "seconds"],
         timer="Countdown to 1 January 2027",
         live="1 January 2027 is here. The platform is live.",
-        foot="Prepared on 9 December 2026. We are not selling anything yet, and not connecting anything yet.",
+        foot="“Karne” is Turkish for a school report card. This one is for founders: numbers from our public accounts, updated daily.",
         skip="Skip to content",
-        cover_alt="Gleb and Sude at their desks against the Dahab sunset and Istanbul skyline. A golden star shines over Creator Team.",
+        cover_alt="Karne: Gleb and Sude at their shared desk, the Dahab sunset on the left, Istanbul at night on the right.",
         prefix="../",
     ),
 }
@@ -283,12 +284,6 @@ def page(lang, a, data, *, static_card=False):
     other = ("/en/" if lang == "tr" else "/") if static_card else t["other_href"]
     card_url = url + "wa/" if static_card else url
     robots = '<meta name="robots" content="noindex,follow">' if static_card else ""
-    video = "" if static_card else f"""
-<meta property="og:video" content="{SITE_URL}{a['creator-team.mp4']}">
-<meta property="og:video:secure_url" content="{SITE_URL}{a['creator-team.mp4']}">
-<meta property="og:video:type" content="video/mp4">
-<meta property="og:video:width" content="1200">
-<meta property="og:video:height" content="630">"""
     h1 = "".join(HEADLINE_PART[kind](x) for x, kind in t["h1"])
     # the headline now and then retypes itself as its second line (src/scripts/headline.js);
     # screen readers keep the first one
@@ -318,23 +313,22 @@ def page(lang, a, data, *, static_card=False):
 <link rel="icon" type="image/png" sizes="32x32" href="/{a['star-32.png']}">
 <link rel="icon" type="image/png" sizes="16x16" href="/{a['star-16.png']}">
 <link rel="apple-touch-icon" sizes="180x180" href="/{a['star-180.png']}">
-<meta name="apple-mobile-web-app-title" content="{esc(' '.join(t['logo']))}">
+<meta name="apple-mobile-web-app-title" content="{esc(t['logo'][0])}">
 <link rel="manifest" href="/{a[lang + '.webmanifest']}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="{esc(' '.join(t['logo']))}">
+<meta property="og:site_name" content="{esc(t['logo'][0])}">
 <meta property="og:title" content="{esc(t['title'])}">
 <meta property="og:description" content="{esc(t['desc'])}">
 <meta property="og:url" content="{card_url}">
 <meta property="og:locale" content="{'tr_TR' if lang == 'tr' else 'en_US'}">
-<meta property="og:image" content="{SITE_URL}{a['creator-team.jpg']}">
-<meta property="og:image:secure_url" content="{SITE_URL}{a['creator-team.jpg']}">
+<meta property="og:image" content="{SITE_URL}{a['karne.jpg']}">
+<meta property="og:image:secure_url" content="{SITE_URL}{a['karne.jpg']}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(t['cover_alt'])}">
-{video}
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="{SITE_URL}{a['creator-team.jpg']}">
+<meta name="twitter:image" content="{SITE_URL}{a['karne.jpg']}">
 <meta name="twitter:image:alt" content="{esc(t['cover_alt'])}">
 <link rel="preload" href="{p}{a['pixelify-700.woff2']}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{p}{a['office.webp']}" as="image" type="image/webp">
@@ -344,7 +338,7 @@ def page(lang, a, data, *, static_card=False):
 <body>
 <a class="skip" href="#main">{esc(t['skip'])}</a>
 <header class="top">
-  <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' '.join(t['logo']))}"><span>{esc(t['logo'][0])}</span><span>{esc(t['logo'][1])}</span></a>
+  <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' · '.join(t['logo']))}"><span class="logo-name">{esc(t['logo'][0])}</span><span class="logo-sub">{esc(t['logo'][1])}</span></a>
   <nav class="top-actions">
     <a class="lang" href="{other}" hreflang="{t['other'].lower()}" lang="{t['other'].lower()}" aria-label="{esc(t['other_label'])}">{t['other']}</a>
     <button class="ask" type="button" data-open-chat aria-haspopup="dialog" aria-label="{esc(t['ask'])}">{ICON_CHAT}</button>
@@ -363,6 +357,7 @@ def page(lang, a, data, *, static_card=False):
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
     {follow_grid(lang, t, data)}
   </div>
+  {karne.html(lang)}
   {live(lang, t, data)}
 </main>
 {dashboard.section(lang, data, a)}
@@ -405,7 +400,7 @@ def not_found(a):
 <meta http-equiv="Content-Security-Policy" content="{CSP_BASE}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="robots" content="noindex">
-<title>404 · Yaratıcı Ekip</title>
+<title>404 · Karne</title>
 <link rel="icon" type="image/png" sizes="48x48" href="/{a['favicon.png']}">
 <link rel="stylesheet" href="/{a['site.css']}">
 </head>
@@ -476,7 +471,7 @@ def images(urls):
     shutil.copyfile(identity / "favicon.ico", ROOT / "favicon.ico")
     shutil.copyfile(identity / "star-180.png", ROOT / "apple-touch-icon.png")
     for lang in ("tr", "en"):
-        title = " ".join(T[lang]["logo"])
+        title = T[lang]["logo"][0]
         manifest = {
             "name": title, "short_name": title, "lang": lang,
             "start_url": "/en/" if lang == "en" else "/", "scope": "/", "display": "browser",

@@ -400,6 +400,8 @@ def cli():
     p.add_argument("--date", default=today())
     p.add_argument("--url", default="")
     p.add_argument("--planned", action="store_true")
+    w = sub.add_parser("win"); w.add_argument("who", choices=("gleb", "sude", "team")); w.add_argument("tr"); w.add_argument("en")
+    w.add_argument("--date", default=today()); w.add_argument("--url", required=True, help="https link that proves it")
     sub.add_parser("news")
     sub.add_parser("show")
     args = ap.parse_args()
@@ -421,6 +423,12 @@ def cli():
                            "status": "planned" if args.planned else "published",
                            "title": {"tr": args.tr, "en": args.en or args.tr}})
         save("posts", d)
+    elif args.cmd == "win":
+        if not args.url.startswith("https://"):
+            raise SystemExit("--url must be an https link")
+        d = load("wins")
+        d["wins"].append({"date": args.date, "who": args.who, "url": args.url, "title": {"tr": args.tr, "en": args.en}})
+        save("wins", d)
     elif args.cmd == "news":
         for n in fetch_news():
             print(n["points"], n["title"])
