@@ -362,24 +362,6 @@
    "type": "task_added",
    "who": "team",
    "ref": "g18"
-  },
-  {
-   "id": "e21",
-   "at": "2026-12-26T13:01:21Z",
-   "type": "task_moved",
-   "who": "team",
-   "ref": "g18",
-   "from": "todo",
-   "to": "doing"
-  },
-  {
-   "id": "e22",
-   "at": "2026-12-26T13:02:46Z",
-   "type": "task_moved",
-   "who": "team",
-   "ref": "g18",
-   "from": "doing",
-   "to": "todo"
   }
  ],
  "presence": {
