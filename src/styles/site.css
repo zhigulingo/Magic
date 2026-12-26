@@ -1785,21 +1785,20 @@ a.girco-author:hover {
 /* ≥ 1080px: editorial split, text left, set right */
 @media (min-width: 1080px) {
   .hero {
-    grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
-    grid-template-areas: 'copy stage' 'follow stage' 'stream stream';
-    grid-template-rows: auto 1fr auto;
+    --gap: clamp(28px, 4vw, 64px);
+    /* the office takes two thirds, less when the window is low, so that it fits the first screen
+       below the headline; the cards take the rest */
+    grid-template-columns:
+      minmax(300px, 1fr)
+      min(calc((100% - var(--gap)) * 2 / 3), max(720px, calc((100vh - 250px) * 1.6)));
+    grid-template-areas: 'copy copy' 'follow stage' 'stream stream';
+    grid-template-rows: auto auto auto;
     align-items: start;
     row-gap: 18px;
-    column-gap: clamp(28px, 4vw, 64px);
+    column-gap: var(--gap);
   }
-  .copy,
   .follow {
     text-align: left;
-  }
-  /* edges line up with the office: the headline on its top edge, the last cards on its bottom edge */
-  .copy {
-    align-self: start;
-    container-type: inline-size;
   }
   .follow {
     align-self: stretch;
@@ -1812,19 +1811,12 @@ a.girco-author:hover {
     grid-template-rows: auto;
     grid-auto-rows: 1fr;
   }
-  /* one line, as large as the column allows (--fit: longest headline of the language, in cqi) */
+  /* one centred line between the header and the office */
   h1 {
-    margin: 0;
-    font-size: calc(var(--fit) * 1cqi);
+    font-size: clamp(34px, 3.4vw, 50px);
     line-height: 1.12;
     max-width: none;
     white-space: nowrap;
-  }
-  h1:lang(tr) {
-    --fit: 6.35;
-  }
-  h1:lang(en) {
-    --fit: 6.25;
   }
   .hook {
     margin-bottom: 10px;
@@ -1849,11 +1841,12 @@ a.girco-author:hover {
     max-width: 460px;
     margin: 0;
   }
-  /* the office spans both rows, its top edge level with the headline */
   .stage {
-    grid-row: 1 / 3;
     align-self: start;
     align-items: flex-end;
+  }
+  .scene-wrap {
+    width: 100%;
   }
 }
 /* a smaller office: tighter cards, so that the left column does not outgrow it */
@@ -2727,4 +2720,17 @@ a.girco-author:hover {
   height: calc(var(--h) / 200 * 100%);
   image-rendering: pixelated;
   pointer-events: none;
+}
+/* a small office: the badge must not reach the city label */
+@media (min-width: 700px) and (max-width: 1299px), (min-width: 1080px) and (max-height: 760px) {
+  .cof {
+    left: 6px;
+    top: 6px;
+  }
+  .cof-badge {
+    gap: 4px;
+    padding: 4px 6px;
+    font-size: 9px;
+    letter-spacing: 0.04em;
+  }
 }
