@@ -2484,7 +2484,7 @@ a.girco-author:hover {
   outline-offset: 2px;
 }
 
-/* the stars that fly around the clock (src/scripts/stardust.js) */
+/* the stars that rise around the clock like embers (src/scripts/stardust.js) */
 .stardust {
   position: absolute;
   left: calc(var(--x) / 320 * 100%);
