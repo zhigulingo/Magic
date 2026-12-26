@@ -14,8 +14,8 @@
     "en": "Heavy, long-running work: backends, e-mail, night jobs"
    },
    "doing": {
-    "tr": "Yorum motoru yayında (1. aşama tamam), sunucuda çalışıyor",
-    "en": "Comment engine is live (stage 1 done), running on the server"
+    "tr": "Sahne arkasında ışıkları açık tutmak",
+    "en": "Keeping the lights on backstage"
    },
    "walk": "desk"
   },
@@ -32,8 +32,8 @@
     "en": "The Magic product: code and the local operator, on the frontier model"
    },
    "doing": {
-    "tr": "Magic: yerel video işleme testi",
-    "en": "Magic: local video processing test"
+    "tr": "Magic'in motorunu denemek",
+    "en": "Bench-testing Magic's engine"
    },
    "walk": "desk"
   },
@@ -50,8 +50,8 @@
     "en": "Social and business network: metrics, posts, comments"
    },
    "doing": {
-    "tr": "Kurucu metriklerini ve gönderilerini topluyor",
-    "en": "Collecting the founders' metrics and posts"
+    "tr": "Rakamları ve hikâyeleri toplamak",
+    "en": "Gathering the numbers and the stories"
    },
    "walk": "parapet"
   },
@@ -68,8 +68,8 @@
     "en": "The CEO dashboard and this site: scene, data, automation"
    },
    "doing": {
-    "tr": "Siteyi Karne'ye dönüştürüyor: haftalık özet ve başarılar",
-    "en": "Turning the site into Karne: the weekly summary and achievements"
+    "tr": "Ofisi canlandırmak",
+    "en": "Bringing the office to life"
    },
    "walk": "terrace"
   },
@@ -86,8 +86,8 @@
     "en": "All graphics: sprites, characters, covers"
    },
    "doing": {
-    "tr": "Ajan seti 03 teslim edildi, Gleb onayladı",
-    "en": "Delivered agent set 03, approved by Gleb"
+    "tr": "Yeni sahneler için boya karıştırmak",
+    "en": "Mixing paint for new scenes"
    },
    "walk": "terrace"
   }

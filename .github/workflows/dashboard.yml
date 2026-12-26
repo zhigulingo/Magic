@@ -1,7 +1,7 @@
 # Keeps the build-in-public panel current without anyone typing numbers:
 # - daily: Instagram followers and posts (tools/social.py) and the GitHub activity window
 # - on a repository_dispatch "dashboard" event: data pushed by an agent (tools/ingest.py)
-# then rebuilds the site, commits, and mirrors everything into Notion.
+# then rebuilds the site and commits.
 name: dashboard
 
 on:
@@ -58,8 +58,3 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "data: dashboard update (${{ github.event_name }})"
           git push
-      - name: Mirror into Notion
-        env:
-          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-          NOTION_PAGE: ${{ secrets.NOTION_PAGE }}
-        run: python3 tools/notion_sync.py

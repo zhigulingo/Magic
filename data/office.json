@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T22:48:03Z",
+ "updated": "2026-12-26T13:00:01Z",
  "tasks": [
   {
    "id": "t1",
@@ -25,7 +25,7 @@
     "tr": "Proje ofisi sahnesi",
     "en": "Project office scene"
    },
-   "status": "doing",
+   "status": "done",
    "owner": "gleb"
   },
   {
@@ -34,8 +34,98 @@
     "tr": "Ajanla canlı senkron",
     "en": "Live sync with the agent"
    },
-   "status": "doing",
+   "status": "done",
    "owner": "agent"
+  },
+  {
+   "id": "g9",
+   "title": {
+    "tr": "Kapıya ziyaretçi sayacı",
+    "en": "A visitor counter at the door"
+   },
+   "status": "done",
+   "owner": "romeo"
+  },
+  {
+   "id": "g10",
+   "title": {
+    "tr": "Ofise yılbaşı havası",
+    "en": "New Year mood in the office"
+   },
+   "status": "done",
+   "owner": "claude"
+  },
+  {
+   "id": "g11",
+   "title": {
+    "tr": "Magic'i ilk meraklı gözlere hazırlamak",
+    "en": "Getting Magic ready for its first curious eyes"
+   },
+   "status": "doing",
+   "owner": "gleb"
+  },
+  {
+   "id": "g12",
+   "title": {
+    "tr": "Her gün yeni bir hikâye",
+    "en": "A new story every day"
+   },
+   "status": "doing",
+   "owner": "sude"
+  },
+  {
+   "id": "g13",
+   "title": {
+    "tr": "Sahne arkasında ışıkları açık tutmak",
+    "en": "Keeping the lights on backstage"
+   },
+   "status": "doing",
+   "owner": "romeo"
+  },
+  {
+   "id": "g14",
+   "title": {
+    "tr": "Magic'in motorunu denemek",
+    "en": "Bench-testing Magic's engine"
+   },
+   "status": "doing",
+   "owner": "codex"
+  },
+  {
+   "id": "g15",
+   "title": {
+    "tr": "Rakamları ve hikâyeleri toplamak",
+    "en": "Gathering the numbers and the stories"
+   },
+   "status": "doing",
+   "owner": "instinct"
+  },
+  {
+   "id": "g16",
+   "title": {
+    "tr": "Ofisi canlandırmak",
+    "en": "Bringing the office to life"
+   },
+   "status": "doing",
+   "owner": "claude"
+  },
+  {
+   "id": "g17",
+   "title": {
+    "tr": "Yeni sahneler için boya karıştırmak",
+    "en": "Mixing paint for new scenes"
+   },
+   "status": "doing",
+   "owner": "graphic"
+  },
+  {
+   "id": "g18",
+   "title": {
+    "tr": "Başka kurucular için bir Karne",
+    "en": "A Karne for other founders"
+   },
+   "status": "todo",
+   "owner": "team"
   }
  ],
  "docs": [
@@ -73,6 +163,51 @@
    "title": {
     "tr": "Sayfa yayında",
     "en": "Page live"
+   },
+   "date": null,
+   "done": true
+  },
+  {
+   "id": "m3",
+   "title": {
+    "tr": "Fikri sınamak",
+    "en": "Testing the idea"
+   },
+   "date": null,
+   "done": false
+  },
+  {
+   "id": "m4",
+   "title": {
+    "tr": "İlk sürüm",
+    "en": "The first version"
+   },
+   "date": null,
+   "done": false
+  },
+  {
+   "id": "m5",
+   "title": {
+    "tr": "İlk kullanıcılar",
+    "en": "The first users"
+   },
+   "date": null,
+   "done": false
+  },
+  {
+   "id": "m6",
+   "title": {
+    "tr": "Büyüme",
+    "en": "Growth"
+   },
+   "date": null,
+   "done": false
+  },
+  {
+   "id": "m7",
+   "title": {
+    "tr": "Büyük adım",
+    "en": "The big step"
    },
    "date": null,
    "done": false
@@ -171,21 +306,77 @@
     "tr": "Kendi yorum motorumuz yayında: sayfanın altında GitHub ile giriş, yanıtlar ve tepkiler",
     "en": "Our own comment engine is live: GitHub sign-in, replies and reactions at the bottom of the page"
    }
+  },
+  {
+   "id": "e13",
+   "at": "2026-12-26T12:58:41Z",
+   "type": "task_added",
+   "who": "gleb",
+   "ref": "g11"
+  },
+  {
+   "id": "e14",
+   "at": "2026-12-26T12:58:41Z",
+   "type": "task_added",
+   "who": "sude",
+   "ref": "g12"
+  },
+  {
+   "id": "e15",
+   "at": "2026-12-26T12:58:41Z",
+   "type": "task_added",
+   "who": "romeo",
+   "ref": "g13"
+  },
+  {
+   "id": "e16",
+   "at": "2026-12-26T12:58:41Z",
+   "type": "task_added",
+   "who": "codex",
+   "ref": "g14"
+  },
+  {
+   "id": "e17",
+   "at": "2026-12-26T12:58:41Z",
+   "type": "task_added",
+   "who": "claude",
+   "ref": "g16"
+  },
+  {
+   "id": "e18",
+   "at": "2026-12-26T13:00:01Z",
+   "type": "task_added",
+   "who": "instinct",
+   "ref": "g15"
+  },
+  {
+   "id": "e19",
+   "at": "2026-12-26T13:00:01Z",
+   "type": "task_added",
+   "who": "graphic",
+   "ref": "g17"
+  },
+  {
+   "id": "e20",
+   "at": "2026-12-26T13:00:01Z",
+   "type": "task_added",
+   "who": "team",
+   "ref": "g18"
   }
  ],
  "presence": {
   "gleb": {
    "zone": "table",
    "doing": {
-    "tr": "Ofis sahnesini kuruyor",
-    "en": "Building the office scene"
+    "tr": "Magic'i ilk meraklı gözlere hazırlamak",
+    "en": "Getting Magic ready for its first curious eyes"
    }
   },
   "sude": {
    "zone": "table",
    "doing": {
-    "tr": "Sınavlar bitti, ofise geri döndü",
-    "en": "Exams are done, back in the office"
+    "tr": "Her gün yeni bir hikâye",
+    "en": "A new story every day"
    }
   }
  }

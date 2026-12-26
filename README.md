@@ -159,7 +159,7 @@ value, from the day all of them have a snapshot.
 
 Scheduled jobs (`.github/workflows/`):
 
-- `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit, mirror to Notion.
+- `dashboard.yml`, daily and on every `dashboard` dispatch: ingest, collect, rebuild, commit.
 
 **Karne.** The site is the founders' shared report card. `tools/karne.py` adds both founders' numbers up for the last seven
 days and lists achievements: `data/wins.json` (`tools/dashboard.py win`, a proof link is required) plus round-number
@@ -172,8 +172,11 @@ and counts visitors per day without cookies or stored IP addresses. `tools/visit
 devices and languages stay on the server: `server.py report`.
 
 - `news.yml`, every 3 hours: refreshes `data/news.json`; the page re-reads it in the browser.
-- `notion.yml`, on every data change and daily: mirrors the log, plan, roadmap, posts and every
-  metric snapshot into five Notion databases (`tools/notion_sync.py`). Setup, once: create an
-  internal integration at notion.so/my-integrations, share a Notion page with it, and add the
-  repository secrets `NOTION_TOKEN` (the integration token) and `NOTION_PAGE` (that page's URL).
-  The first run creates the databases under the page; later runs update rows in place.
+- `tasks.yml`, on every change of an issue labelled `office`: updates what everyone is busy with (`tools/tasks.py`).
+
+**What everyone is busy with.** The site shows a veiled version of the work, never the real backlog. Each line is an issue
+here with the label `office`, a title "Türkçe | English" that is true but general, and a label for who does it (`gleb`,
+`sude`, `team`, `romeo`, `codex`, `instinct`, `claude`, `graphic`); `doing` marks work in progress, closing marks it done. The titles
+are public: no product details, names, dates or numbers. The plan tile, the log, the cards in the scene and the agents'
+dialog follow within a few minutes. The roadmap (`milestones` in `data/office.json`) holds only the names of the stages
+from the team's Notion, and is changed with `tools/office.py milestone`. Nothing is written to Notion.

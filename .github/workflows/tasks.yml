@@ -1,0 +1,56 @@
+# Issues labelled "office" -> what everyone is busy with on the site (tools/tasks.py explains the labels).
+# Only people with access to the repository can add labels, so nobody else can put text on the page.
+name: tasks
+
+on:
+  issues:
+    types: [labeled, unlabeled, edited, closed, reopened, deleted]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: read
+
+concurrency:
+  group: office-tasks
+  cancel-in-progress: false
+
+jobs:
+  tasks:
+    if: >-
+      github.event_name == 'workflow_dispatch' || github.event.label.name == 'office' ||
+      contains(github.event.issue.labels.*.name, 'office')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the panel reads 30 days of git history
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install build tools (pinned, same as local builds)
+        run: |
+          pip install pillow==13.0.0
+          npm ci
+      - name: Update the office, rebuild, publish
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "dashboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3; do
+            python3 tools/tasks.py
+            git diff --quiet -- data && exit 0
+            python3 tools/build.py
+            git add -A
+            git commit -qm "data: office tasks from GitHub issues"
+            git push && exit 0
+            # someone else published meanwhile: start again from their version
+            git fetch -q origin "$GITHUB_REF_NAME" && git reset -q --hard FETCH_HEAD
+          done
+          exit 1

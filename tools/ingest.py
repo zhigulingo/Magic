@@ -7,8 +7,8 @@ Instinct or ChatGPT, n8n, Zapier, an iOS Shortcut) sends a repository_dispatch e
       -H "Authorization: Bearer $TOKEN" -H "Accept: application/vnd.github+json" \\
       -d '{"event_type": "dashboard", "client_payload": {"kind": "metric", "series": "sude_linkedin", "value": 455}}'
 
-The dashboard workflow then runs this script on the payload, rebuilds the site, commits,
-and mirrors into Notion. One payload, or {"items": [...]} for several. Kinds:
+The dashboard workflow then runs this script on the payload, rebuilds the site and commits.
+One payload, or {"items": [...]} for several. Kinds:
 
     metric    series, value (int), approx?, date?            -> data/metrics.json
     post      who, platform, title, url?, date?, planned?    -> data/posts.json

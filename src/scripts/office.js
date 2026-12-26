@@ -12,6 +12,7 @@ import { pageLang } from './config.js';
 const POLL_MS = 30_000;
 const TYPE_MS = 70; // ~14 characters a second
 const CARD_HOLD_MS = 4200;
+const BUSY_MS = [14_000, 22_000]; // pause between the "who is on what" cards
 
 const ZONE = {
   task_added: 'plan',
@@ -73,6 +74,8 @@ const COPY = {
       award: 'ÖDÜL · HACKATHON',
       status: 'DURUM',
       note: 'NOT',
+      now: 'ŞİMDİ',
+      next: 'YOL HARİTASI · SIRADAKİ',
     },
     lines: {
       gleb: [
@@ -133,6 +136,8 @@ const COPY = {
       award: 'PRIZE · HACKATHON',
       status: 'STATUS',
       note: 'NOTE',
+      now: 'NOW',
+      next: 'ROADMAP · NEXT',
     },
     lines: {
       gleb: [
@@ -253,15 +258,15 @@ export function initOffice({ office, base }) {
       return;
     }
     busy = true;
-    const zone = ZONE[ev.type] || 'note';
+    const zone = ev.zone || ZONE[ev.type] || 'note';
     // news about both founders lands in the middle, above the timer, not in one of the offices
     const both = ev.who === 'team';
-    const [x, y] = both ? CENTER : ANCHOR[zone];
+    const [x, y] = both ? CENTER : ev.anchor || ANCHOR[zone];
     anchorX = x;
     card.classList.toggle('is-center', both);
     card.style.setProperty('--y', y);
     card.dataset.zone = zone;
-    card.querySelector('[data-card-head]').textContent = t.head[ev.type] || t.head.note;
+    card.querySelector('[data-card-head]').textContent = ev.head || t.head[ev.type] || t.head.note;
     card.hidden = false;
     placeCard();
     requestAnimationFrame(() => card.classList.add('on'));
@@ -278,6 +283,24 @@ export function initOffice({ office, base }) {
   const showCard = (ev) => {
     queue.push(ev);
     if (!busy) nextCard();
+  };
+
+  /* between the news: who is busy with what, in turn, each on their side of the room, then the next roadmap stage */
+  let busyTurn = Math.floor(Math.random() * 7);
+  const showBusy = () => {
+    const next = data.milestones.find((m) => !m.done);
+    const items = data.tasks
+      .filter((x) => x.status === 'doing')
+      .map((x) => ({
+        who: x.owner,
+        zone: x.owner === 'sude' ? 'status' : 'plan',
+        anchor: x.owner === 'sude' ? ANCHOR.status : ANCHOR.note,
+        head: `${t.who[x.owner] || x.owner} · ${t.head.now}`.toLocaleUpperCase(lang),
+        text: x.title,
+      }));
+    if (next) items.push({ zone: 'roadmap', head: t.head.next, text: next.title });
+    if (items.length && !busy && !document.hidden) showCard(items[busyTurn++ % items.length]);
+    setTimeout(showBusy, BUSY_MS[0] + Math.random() * (BUSY_MS[1] - BUSY_MS[0]));
   };
 
   /* Gleb and Sude take turns: lines from the first site, sometimes what they are doing */
@@ -382,6 +405,7 @@ export function initOffice({ office, base }) {
   const newest = data.events[data.events.length - 1];
   if (newest) setTimeout(() => showCard(newest), 1500); // replay the newest event once
   setTimeout(chatter, 5000);
+  setTimeout(showBusy, 11_000);
   poll();
   setInterval(poll, POLL_MS);
   setInterval(renderFeed, 60_000);
