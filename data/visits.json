@@ -1,5 +1,11 @@
 {
  "about": "Visitors of girisimciler.zgo.design per day (Istanbul time), archived daily by tools/visits.py. A visitor is one browser on one network in one day; today's line is partial.",
  "since": "2026-12-26",
- "days": []
+ "days": [
+  {
+   "date": "2026-12-26",
+   "visitors": 3,
+   "views": 10
+  }
+ ]
 }
