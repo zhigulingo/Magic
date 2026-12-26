@@ -317,8 +317,8 @@ def news_html(lang):
 
 
 def agents_html(lang, urls=None):
-    """One card per agent: sprite (Graphic Magic's 4-frame sheet, when delivered) or a letter
-    badge, name, where it runs, its role and what it is doing right now."""
+    """Hidden source for the agents' dialog (src/scripts/agents.js), which opens from the robots in the
+    office: sprite (Graphic Magic's 4-frame sheet) or a letter badge, name, role, current task."""
     t = COPY[lang]
     urls = urls or {}
     cards = []
@@ -332,7 +332,7 @@ def agents_html(lang, urls=None):
                      f'<span class="agent-now"><i aria-hidden="true"></i>{t["now"]}: {esc(a["doing"][lang])}</span></div></li>')
     if not cards:
         return ""
-    return (f'<div class="agents"><h3 class="dash-h">{t["agents"]} <small>{t["agents_kick"]}</small></h3>'
+    return (f'<div class="agents" hidden><h3 class="dash-h">{t["agents"]} <small>{t["agents_kick"]}</small></h3>'
             f'<ul class="agents-list">{"".join(cards)}</ul></div>')
 
 
@@ -347,7 +347,7 @@ def numbers(lang, office):
 
 
 def section(lang, office, urls=None):
-    """The rest of the panel, under the office stream: posts, shipping, news, then the agents."""
+    """The rest of the panel, under the office stream: posts, shipping, news (and the agents' hidden data)."""
     t = COPY[lang]
     cols = posts_html(lang) + shipping_html(lang) + news_html(lang)
     body = (f'<div class="dash-cols">{cols}</div>' if cols else "") + agents_html(lang, urls)
