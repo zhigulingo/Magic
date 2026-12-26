@@ -182,7 +182,7 @@ a {
   flex: 1;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'copy' 'stage' 'follow' 'karne' 'stream';
+  grid-template-areas: 'copy' 'stage' 'follow' 'stream';
   gap: clamp(16px, 3vw, 28px);
   padding: clamp(20px, 4vw, 40px) var(--pad) clamp(28px, 4vw, 48px);
   max-width: 1520px;
@@ -1679,8 +1679,8 @@ a.girco-author:hover {
 @media (min-width: 1080px) {
   .hero {
     grid-template-columns: minmax(300px, 1fr) minmax(0, 2fr);
-    grid-template-areas: 'copy stage' 'follow stage' 'karne karne' 'stream stream';
-    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas: 'copy stage' 'follow stage' 'stream stream';
+    grid-template-rows: auto 1fr auto;
     align-items: start;
     row-gap: 18px;
     column-gap: clamp(28px, 4vw, 64px);
@@ -2362,10 +2362,11 @@ a.girco-author:hover {
   }
 }
 
-/* the brand: a red name over what the site is */
+/* the brand: the name in the Creator Team lettering (tools/art/wordmark.py) over what the site is */
 .logo-name {
-  font-size: 1.75em;
-  line-height: 0.9;
+  display: block;
+  margin-left: -2px;
+  image-rendering: pixelated;
 }
 .logo-sub {
   margin-top: 4px;
@@ -2375,19 +2376,19 @@ a.girco-author:hover {
   color: #ffc46b;
 }
 
-/* the founders' shared report card: the week and the achievements (tools/karne.py) */
+/* the founders' shared report card, opened from the total card (tools/karne.py) */
 .karne {
-  grid-area: karne;
   display: grid;
-  gap: 10px;
+  gap: 16px;
   min-width: 0;
   text-align: left;
 }
 .karne-box {
   min-width: 0;
-  padding: 12px 16px 14px;
-  border: 1px solid #2a201a;
-  background: #0f0c0b;
+}
+.karne-box + .karne-box {
+  padding-top: 16px;
+  border-top: 1px solid #2a201a;
 }
 .karne-week {
   display: grid;
@@ -2456,8 +2457,29 @@ a.girco-author:hover {
   font-style: normal;
   color: var(--red-hi);
 }
-@media (min-width: 900px) {
-  .karne {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
+.karne-open {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.karne-open span {
+  position: absolute;
+  top: 5px;
+  right: 6px;
+  width: 16px;
+  height: 16px;
+  background: #ffc46b;
+  color: #17110d;
+  font: 700 14px/16px var(--pixel);
+}
+.acct-total:has(.karne-open:hover) {
+  background: #1b130d;
+}
+.karne-open:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
 }

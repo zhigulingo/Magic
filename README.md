@@ -160,7 +160,8 @@ Scheduled jobs (`.github/workflows/`):
 
 **Karne.** The site is the founders' shared report card. `tools/karne.py` adds both founders' numbers up for the last seven
 days and lists achievements: `data/wins.json` (`tools/dashboard.py win`, a proof link is required) plus round-number
-milestones found in `data/metrics.json`. Link cover: `node tools/art/cover.js`.
+milestones found in `data/metrics.json`. Both open from the total card beside
+the office. Name lettering: `python3 tools/art/wordmark.py`; link cover: `node tools/art/cover.js`.
 
 **Visitors.** `tools/visits/server.py` runs on the VPS behind `comments.zgo.design/visits/` (setup: `tools/visits/ROMEO.md`)
 and counts visitors per day without cookies or stored IP addresses. `tools/visits.py` copies the days into

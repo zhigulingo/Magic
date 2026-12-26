@@ -171,7 +171,7 @@ def follow_grid(lang, t, data):
                    f'<div class="total-half"><span class="dash-label">{esc(cfg["label"][lang])}</span>'
                    f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
                    f'<span class="dash-sub">{esc(cfg["sub"][lang])}</span>'
-                   f'{dashboard.growth(lang, total)}{dashboard.spark(total, w=200)}</div>{attention}</li>')
+                   f'{dashboard.growth(lang, total)}{dashboard.spark(total, w=200)}</div>{attention}{karne.button(lang)}</li>')
     out.append(dashboard.visits_tile(lang))
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
@@ -338,7 +338,7 @@ def page(lang, a, data, *, static_card=False):
 <body>
 <a class="skip" href="#main">{esc(t['skip'])}</a>
 <header class="top">
-  <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' · '.join(t['logo']))}"><span class="logo-name">{esc(t['logo'][0])}</span><span class="logo-sub">{esc(t['logo'][1])}</span></a>
+  <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' · '.join(t['logo']))}"><img class="logo-name" src="{p}{a['wordmark.png']}" width="116" height="35" alt=""><span class="logo-sub">{esc(t['logo'][1])}</span></a>
   <nav class="top-actions">
     <a class="lang" href="{other}" hreflang="{t['other'].lower()}" lang="{t['other'].lower()}" aria-label="{esc(t['other_label'])}">{t['other']}</a>
     <button class="ask" type="button" data-open-chat aria-haspopup="dialog" aria-label="{esc(t['ask'])}">{ICON_CHAT}</button>
@@ -357,7 +357,6 @@ def page(lang, a, data, *, static_card=False):
     <p class="hook">{esc(t['hook'])} <em>{esc(t['hook2'])}</em></p>
     {follow_grid(lang, t, data)}
   </div>
-  {karne.html(lang)}
   {live(lang, t, data)}
 </main>
 {dashboard.section(lang, data, a)}
@@ -382,6 +381,7 @@ def page(lang, a, data, *, static_card=False):
   </div>
 </dialog>
 {signup(lang, bool(office.meta().get("signup")))}
+{karne.dialog(lang)}
 {newyear.dialog(lang)}
 <script type="module" data-girco-drift src="/drift/drift.js"></script>
 <script type="application/json" id="app-config">{cfg}</script>
@@ -467,6 +467,7 @@ def images(urls):
     identity = SRC / "images" / "identity"
     for f in sorted(identity.glob("star-*.png")):
         urls[f.name] = hashed(f, f.read_bytes())
+    urls["wordmark.png"] = hashed(identity / "wordmark.png", (identity / "wordmark.png").read_bytes())
     urls["favicon.png"] = urls["star-48.png"]
     shutil.copyfile(identity / "favicon.ico", ROOT / "favicon.ico")
     shutil.copyfile(identity / "star-180.png", ROOT / "apple-touch-icon.png")
