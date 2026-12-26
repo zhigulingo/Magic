@@ -32,7 +32,7 @@ COPY = {
                news_src="Hacker News · son 7 gün", points="puan", comments="yorum", open="aç →",
                ship="Geliştirme", ship_src="GitHub · son değişiklikler", commits="commit · 7 günde",
                repo="GitHub · Magic", agents="Ajan ekibi", agents_kick="KİM NE YAPIYOR", now="Görev",
-               visits="Site ziyaretçileri", visits_since="{} tarihinden beri", visits_today="Bugün", visits_unit="ziyaretçi",
+               visits="Ziyaretçi", visits_since="{} tarihinden beri", visits_today="Bugün",
                visits_note="Çerezsiz sayım. Aynı kişi aynı gün bir kez, başka bir gün yeniden sayılır."),
     "en": dict(kick="PANEL · BUILD IN PUBLIC", title="By the numbers", week="in 7 days", first="first snapshot", since="since {}",
                plan="Plan", plan_unit="tasks done", roadmap="Roadmap", roadmap_unit="goals done",
@@ -40,7 +40,7 @@ COPY = {
                news_src="Hacker News · last 7 days", points="points", comments="comments", open="open →",
                ship="Shipping", ship_src="GitHub · latest changes", commits="commits · 7 days",
                repo="GitHub · Magic", agents="Agent team", agents_kick="WHO DOES WHAT", now="Task",
-               visits="Site visitors", visits_since="since {}", visits_today="Today", visits_unit="visitors",
+               visits="Visitors", visits_since="Since {}", visits_today="Today",
                visits_note="Counted without cookies. The same person counts once a day, and again on another day."),
 }
 
@@ -222,22 +222,17 @@ def change_text(lang, pts):
     return t["first"] if d is None else f"{'+' if d >= 0 else '−'}{fmt(abs(d), lang)} {t['week']}"
 
 
-def visits_tile(lang):
-    """The site's visitors across the grid: the total since counting began, and today's number, which the page fills
-    in from the counter (visits.js). Nothing until data/visits.json exists (tools/visits.py)."""
+def visits_bar(lang):
+    """The site's visitors in the middle of the header: the total since counting began, and today's number, which the
+    page fills in from the counter (visits.js). Nothing until data/visits.json exists (tools/visits.py)."""
     d, t = load("visits"), COPY[lang]
     if not d:
         return ""
-    days, since = d["days"], d["since"]
-    total = sum(x["visitors"] for x in days)
-    line = spark([{"date": x["date"], "value": x["visitors"]} for x in days[:-1]], w=200)   # the last day is partial
-    return (f'<li class="dash-tile acct-total has-att acct-visits" title="{esc(t["visits_note"])}">'
-            f'<div class="total-half"><span class="dash-label">{esc(t["visits"])}</span>'
-            f'<b class="dash-value" data-visits="total" data-value="{total}">{esc(fmt(total, lang))}</b>'
-            f'<span class="dash-sub">{esc(t["visits_since"].format(f"{since[8:10]}.{since[5:7]}.{since[:4]}"))}</span></div>'
-            f'<div class="total-half total-att"><span class="dash-label">{esc(t["visits_today"])}</span>'
-            f'<b class="dash-value is-empty" data-visits="today">—</b>'
-            f'<span class="dash-sub">{esc(t["visits_unit"])}</span>{line}</div></li>')
+    since, total = d["since"], sum(x["visitors"] for x in d["days"])
+    note = t["visits_since"].format(f"{since[8:10]}.{since[5:7]}.{since[:4]}") + ". " + t["visits_note"]
+    return (f'<p class="visits" title="{esc(note)}"><i aria-hidden="true"></i>'
+            f'<span>{esc(t["visits"])} <b data-visits="total" data-value="{total}">{esc(fmt(total, lang))}</b></span>'
+            f'<span>{esc(t["visits_today"])} <b data-visits="today">—</b></span></p>')
 
 
 def project_tiles(lang, office):

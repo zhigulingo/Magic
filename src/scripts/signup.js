@@ -1,14 +1,24 @@
 /**
- * "Are you a content creator???" — the sandwich board in Sude's corner opens a small form: an
+ * "Are you a content creator???" — the sandwich board in Sude's corner, and "Want your own Karne?" in
+ * the header (the same form with its own words and source), open a small form: an
  * e-mail, an explicit consent tick, and the address goes to the team's signup endpoint (Romeo's
  * server, double opt-in by e-mail). The page itself stores nothing. Text is set with textContent.
  */
 export function initSignup() {
   const dialog = document.querySelector('dialog.signup');
   if (!dialog) return;
+  const form = dialog.querySelector('form');
+  const texts = ['title', 'lead', 'consent'].map((key) => {
+    const el = dialog.querySelector(key === 'consent' ? '.signup-consent span' : `.signup-${key}`);
+    return { el, sign: el?.textContent, karne: form?.dataset[`karne${key[0].toUpperCase()}${key.slice(1)}`] };
+  });
   let opener = null;
+  let source = 'office-sign';
   const open = (from) => {
     opener = from;
+    const karne = from.dataset.signup === 'karne';
+    source = karne ? 'karne-header' : 'office-sign';
+    for (const t of texts) if (t.el && t.karne) t.el.textContent = karne ? t.karne : t.sign;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
     dialog.querySelector('input[name="email"], .signup-go')?.focus();
@@ -23,7 +33,6 @@ export function initSignup() {
   dialog.addEventListener('close', () => opener?.focus());
 
   // the form, once the signup endpoint is live
-  const form = dialog.querySelector('form');
   const api = form?.dataset.api || '';
   if (!form || !api.startsWith('https://')) return;
   const status = form.querySelector('[data-signup-status]');
@@ -54,7 +63,7 @@ export function initSignup() {
           email: email.value.trim(),
           consent: true,
           lang: document.documentElement.lang === 'tr' ? 'tr' : 'en',
-          source: 'office-sign',
+          source,
           company: form.elements.namedItem('company')?.value || '', // honeypot: people leave it empty
         }),
       });

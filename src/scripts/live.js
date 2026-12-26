@@ -6,7 +6,6 @@
  * over, and only when it has the same structure as the page's.
  */
 import { initSparks } from './sparks.js';
-import { applyVisits } from './visits.js';
 
 const EVERY_MS = 3 * 60 * 1000;
 
@@ -23,7 +22,6 @@ export function initLive() {
       const doc = new DOMParser().parseFromString(await res.text(), 'text/html');
       const fresh = doc.querySelector('.acct-grid');
       const current = document.querySelector('.acct-grid');
-      if (fresh) applyVisits(fresh);
       if (!fresh || !current || fresh.innerHTML === current.innerHTML) return;
       const before = values(current);
       const node = document.importNode(fresh, true);

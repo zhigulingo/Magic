@@ -111,6 +111,9 @@ list and sends a double opt-in e-mail; the site stores nothing. The board is in 
 clickable whenever `objects/sign.png` is; with `SIGNUP["live"]` true (on since Romeo's endpoint went live, Magic #6) it opens the
 form; set it false to fall back to a short "the list opens soon" note.
 
+The header button "Want your own Karne?" opens the same form with its own words and `source: "karne-header"`
+(the board sends `office-sign`). Next to it are the site's visitors (`dashboard.visits_bar`, `src/scripts/visits.js`).
+
 ## Build-in-public panel
 
 Under the office: metrics with history, posts, and news. Everything specific to the team is in
@@ -165,7 +168,7 @@ the office. Name lettering: `python3 tools/art/wordmark.py`; link cover: `node t
 
 **Visitors.** `tools/visits/server.py` runs on the VPS behind `comments.zgo.design/visits/` (setup: `tools/visits/ROMEO.md`)
 and counts visitors per day without cookies or stored IP addresses. `tools/visits.py` copies the days into
-`data/visits.json` once a day: that file is the archive, and it also switches the visitor card on. Sources,
+`data/visits.json` once a day: that file is the archive, and it also switches the visitors block in the header on. Sources,
 devices and languages stay on the server: `server.py report`.
 
 - `news.yml`, every 3 hours: refreshes `data/news.json`; the page re-reads it in the browser.

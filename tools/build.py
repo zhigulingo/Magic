@@ -172,7 +172,6 @@ def follow_grid(lang, t, data):
                    f'<b class="dash-value">{esc(dashboard.fmt(last["value"], lang, last.get("approx")))}</b>'
                    f'<span class="dash-sub">{esc(cfg["sub"][lang])}</span>'
                    f'{dashboard.growth(lang, total)}{dashboard.spark(total, w=200)}</div>{attention}{karne.button(lang)}</li>')
-    out.append(dashboard.visits_tile(lang))
     for acc in dashboard.load("team").get("accounts", []):
         icon, label, href = ICONS.get(acc["platform"], ICON_IG), esc(acc["label"][lang]), acc.get("url", "")
         s = series.get(acc["id"]) or {}
@@ -230,7 +229,9 @@ SIGNUP_T = {
                badEmail="Geçerli bir e-posta yaz.", needConsent="Devam etmek için onay kutusunu işaretle.",
                tooFast="Çok hızlı denedin, biraz bekle.", failed="Şu an gönderilemedi. Biraz sonra tekrar dene.",
                soon="Haber listesi çok yakında açılıyor. O zamana kadar yorumlara bir selam bırak, ilk sana yazalım.",
-               toComments="Yorumlara git"),
+               toComments="Yorumlara git", want="Sen de Karne ister misin?", karne_title="Kendi Karne'n olsun mu?",
+               karne_lead="Şimdilik yalnızca kendi panelimizi yapıyoruz. Başkalarına da açtığımızda ilk sana haber verelim.",
+               karne_consent="Karne ve Magic haberleri için bana e-posta gönderilmesini kabul ediyorum. İstediğim zaman tek tıkla çıkabilirim."),
     "en": dict(title="Are you a content creator?", lead="We'll email you Magic's first news.",
                email="Email", ph="you@example.com", send="Keep me posted", close="Close",
                consent="I agree to receive emails with Magic's first news. I can unsubscribe at any time with one click.",
@@ -239,7 +240,9 @@ SIGNUP_T = {
                badEmail="Enter a valid email.", needConsent="Tick the consent box to continue.",
                tooFast="Too fast, wait a moment.", failed="Couldn't send right now. Please try again in a bit.",
                soon="The news list opens soon. Until then, say hi in the comments and we'll write to you first.",
-               toComments="Go to comments"),
+               toComments="Go to comments", want="Want your own Karne?", karne_title="A Karne of your own?",
+               karne_lead="For now we are building only our own dashboard. When we open it to others, you'll be the first to know.",
+               karne_consent="I agree to receive emails with Karne and Magic news. I can unsubscribe at any time with one click."),
 }
 
 
@@ -259,6 +262,7 @@ def signup(lang, on_scene):
 </dialog>"""
     attr = {"sending": "sending", "done": "done", "badEmail": "bad-email", "needConsent": "need-consent",
             "tooFast": "too-fast", "failed": "failed"}           # read in signup.js as form.dataset.<key>
+    attr |= {"karne_title": "karne-title", "karne_lead": "karne-lead", "karne_consent": "karne-consent"}   # opened from the header
     msgs = " ".join(f'data-{v}="{esc(t[k])}"' for k, v in attr.items())
     return f"""<dialog class="signup" aria-labelledby="signup-title">
   <form class="signup-box" novalidate data-api="{esc(SIGNUP['api'])}" {msgs}>
@@ -339,6 +343,10 @@ def page(lang, a, data, *, static_card=False):
 <a class="skip" href="#main">{esc(t['skip'])}</a>
 <header class="top">
   <a class="logo" href="{url if static_card else './'}" aria-label="{esc(' · '.join(t['logo']))}"><img class="logo-name" src="{p}{a['wordmark.png']}" width="116" height="35" alt=""><span class="logo-sub">{esc(t['logo'][1])}</span></a>
+  <div class="top-mid">
+    {dashboard.visits_bar(lang)}
+    <button class="want" type="button" data-signup="karne" aria-haspopup="dialog">{esc(SIGNUP_T[lang]['want'])}</button>
+  </div>
   <nav class="top-actions">
     <a class="lang" href="{other}" hreflang="{t['other'].lower()}" lang="{t['other'].lower()}" aria-label="{esc(t['other_label'])}">{t['other']}</a>
     <button class="ask" type="button" data-open-chat aria-haspopup="dialog" aria-label="{esc(t['ask'])}">{ICON_CHAT}</button>
