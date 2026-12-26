@@ -2483,3 +2483,14 @@ a.girco-author:hover {
   outline: 3px solid #fff;
   outline-offset: 2px;
 }
+
+/* the stars that fly around the clock (src/scripts/stardust.js) */
+.stardust {
+  position: absolute;
+  left: calc(var(--x) / 320 * 100%);
+  top: calc(var(--y) / 200 * 100%);
+  width: calc(var(--w) / 320 * 100%);
+  height: calc(var(--h) / 200 * 100%);
+  image-rendering: pixelated;
+  pointer-events: none;
+}

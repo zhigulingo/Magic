@@ -204,6 +204,9 @@ def scene(lang, img_url, urls=None, launch=""):
     for who, (x, y) in m["chips"].items():
         o.append(f'<span class="scene-chip scene-{who}" style="--x:{x};--y:{y}" aria-hidden="true">{who.upper()}</span>')
         o.append(f'<p class="scene-bubble" data-bubble="{who}" style="--x:{x};--y:{y}" hidden><b>{who.upper()}</b><span></span></p>')
+    x0, y0, x1, y1 = m["clock"]; pad = 12                       # the stars that fly around the clock (stardust.js)
+    o.append(f'<canvas class="stardust" data-pad="{pad}" width="{(x1 - x0 + pad * 2) * 2}" height="{(y1 - y0 + pad * 2) * 2}" aria-hidden="true" '
+             f'style="--x:{x0 - pad};--y:{y0 - pad};--w:{x1 - x0 + pad * 2};--h:{y1 - y0 + pad * 2}"></canvas>')
     if launch:                                                  # "LAUNCH · 01.01.2027" on the timer, centred above it
         x0, y0, x1, _ = m["clock"]
         o.append(f'<span class="scene-cap scene-launch" style="--x:{(x0 + x1) / 2};--y:{y0 - 1}">{html.escape(launch)}</span>')
