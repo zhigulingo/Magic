@@ -1,6 +1,6 @@
-# Yaratıcı Ekip · countdown page
+# Karne · Founders Dashboard
 
-The launch page for Yaratıcı Ekip: a countdown to 1 January 2027 (00:00 Istanbul) over a
+The page of Karne, which launches on 1 January 2027: a countdown to 1 January 2027 (00:00 Istanbul) over a
 pixel-art office scene. Live at **https://girisimciler.zgo.design/** (TR) and `/en/` (EN).
 
 ## Structure
@@ -22,7 +22,7 @@ data/office.json         project state shown on the page (tasks, docs, milestone
 index.html, en/, telegram/, 404.html, robots.txt, sitemap.xml, assets/   generated, do not edit by hand
 ```
 
-`/telegram/` is an unlisted internal review page (noindex, not in the sitemap): the Creator Team
+`/telegram/` is an unlisted internal review page (noindex, not in the sitemap): the Karne
 Telegram preview behind a joke "co-founder check" where every answer lets you in.
 
 GitHub Pages serves the branch root; `_config.yml` keeps `src/`, `tools/` and the tooling

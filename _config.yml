@@ -3,6 +3,7 @@
 # tooling out of the published site.
 exclude:
   - CLAUDE.md
+  - AGENTS.md
   - src/
   - tools/
   - node_modules/

@@ -58,7 +58,6 @@ EVENT_TEXT = {
                milestone_done="completed a milestone: {t}", funding="raised funds: {t}", award="· {t}",
                status="· {t}", note="{t}"),
 }
-PLATE = {"tr": "YARATICI EKİP", "en": "CREATOR TEAM"}
 # feed colour per event: the same groups as the cards over the scene
 KIND = dict(task_added="plan", task_moved="plan", doc_added="archive", milestone_added="roadmap",
             milestone_done="roadmap", funding="funding", award="funding", status="status")

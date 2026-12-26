@@ -18,3 +18,5 @@
 - Tasks on the site come from this repository's issues labelled `office` (`tools/tasks.py`): veiled, general titles only, never
   real product information (the repository and the site are public). Do not create pages or databases in Notion (block limit);
   it is read for the roadmap stages only.
+- The repository is public: read `AGENTS.md`, add files by name, run `python3 tools/guard.py` before pushing.
+- Karne itself launches on 01.01.2027 (sign-up is open, the announcement comes later). Magic is a separate project: the work the dashboard reflects.

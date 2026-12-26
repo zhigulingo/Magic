@@ -288,16 +288,6 @@
    }
   },
   {
-   "id": "e11",
-   "at": "2026-12-13T13:41:00Z",
-   "type": "award",
-   "who": "team",
-   "text": {
-    "tr": "Bilge ile hackathon'da 4. olduk! Ödül: OpenAI'dan 2.500 $ kredi",
-    "en": "4th place at the hackathon with Bilge! Prize: $2,500 in OpenAI credits"
-   }
-  },
-  {
    "id": "e12",
    "at": "2026-12-14T18:28:01Z",
    "type": "note",

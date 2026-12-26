@@ -1,4 +1,4 @@
-/** GirCo public comments plugin for the Yaratıcı Ekip launch page. */
+/** GirCo public comments plugin for the Karne page. */
 const API = 'https://comments.zgo.design';
 const PAGE = 'office';
 const EMOJIS = ['👍', '❤️', '🚀'];

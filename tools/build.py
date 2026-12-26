@@ -78,7 +78,7 @@ T = {
         live_sub="Ofisten haberler ve yorumların, tek akışta",
         units=["gün", "saat", "dakika", "saniye"],
         timer="1 Ocak 2027'ye geri sayım",
-        live="1 Ocak 2027 geldi. Platform yayında.",
+        live="1 Ocak 2027 geldi. Karne yayında.",
         foot="Karne: okul karnesi gibi, ama kurucular için. Rakamlar herkese açık hesaplarımızdan, her gün güncelleniyor.",
         skip="İçeriğe geç",
         cover_alt="Karne: Gleb ve Sude ortak masada; solda Dahab'da gün batımı, sağda gece İstanbul.",
@@ -100,8 +100,8 @@ T = {
         live_sub="News from the office and your comments, in one stream",
         units=["days", "hours", "minutes", "seconds"],
         timer="Countdown to 1 January 2027",
-        live="1 January 2027 is here. The platform is live.",
-        foot="“Karne” is Turkish for a school report card. This one is for founders: numbers from our public accounts, updated daily.",
+        live="1 January 2027 is here. Karne is live.",
+        foot="Karne is a dashboard for founders: numbers from our public accounts, updated daily.",
         skip="Skip to content",
         cover_alt="Karne: Gleb and Sude at their shared desk, the Dahab sunset on the left, Istanbul at night on the right.",
         prefix="../",
@@ -494,8 +494,7 @@ def images(urls):
         }
         key = lang + ".webmanifest"
         urls[key] = hashed(pathlib.Path(key), json.dumps(manifest).encode("utf-8"))
-    # link preview: ChatGPT's Creator Team cover (1200x630) and its 6-second clip (design-assets
-    # creator-team-source.zip); /telegram/ shows and offers the same two files
+    # link preview: the Karne cover (tools/art/cover.js)
     for f in sorted((SRC / "images" / "share").iterdir()):
         urls[f.name] = hashed(f, f.read_bytes())
     # agent sprites from Graphic Magic (4-frame sheets), once delivered
@@ -506,7 +505,7 @@ def images(urls):
 
 
 def telegram(a):
-    """/telegram/: the Creator Team Telegram preview with its joke entry gate (ru/en/tr).
+    """/telegram/: the Karne Telegram preview with its joke entry gate (ru/en/tr).
 
     An internal, unlisted review page (noindex, not in the sitemap). The template
     src/telegram/index.html names files as {{name}}; they are served from assets/ with

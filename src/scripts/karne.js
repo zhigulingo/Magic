@@ -1,4 +1,4 @@
-/** The total card opens the founders' report card: the week and the achievements (tools/karne.py). */
+/** The total card opens the founders' week: the numbers and the achievements (tools/karne.py). */
 export function initKarne() {
   const open = document.querySelector('[data-karne]');
   const dialog = document.querySelector('dialog.karne-dialog');

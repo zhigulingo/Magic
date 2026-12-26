@@ -1,5 +1,5 @@
 /**
- * Yaratıcı Ekip · countdown page.
+ * Karne · Founders Dashboard.
  * Entry point: bundled and minified by tools/build.py into assets/app.<hash>.js.
  */
 import { readConfig } from './config.js';

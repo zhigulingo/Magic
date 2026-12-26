@@ -46,6 +46,6 @@ def draw(cell, side, line, src):
 
 
 if __name__ == "__main__":
-    src = Image.open(ROOT / "src/images/share/creator-team.png").convert("RGB")
+    src = Image.open(ROOT / "tools/art/sprites/creator-team-cover.png").convert("RGB")
     for name, args in (("wordmark.png", (4, 2, 1)), ("wordmark-xl.png", (18, 12, 6))):
         im = draw(*args, src); im.save(OUT / name, optimize=True); print(name, im.size)

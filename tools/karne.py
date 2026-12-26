@@ -1,4 +1,4 @@
-"""The founders' shared report card, a dialog behind the total card beside the office: the week in numbers and what they achieved.
+"""The founders' shared week, a dialog behind the total card beside the office: the week in numbers and what they achieved.
 
 The two run the project as co-founders, so the numbers are added up; the per-account cards stay above.
 Everything is computed at build time from data/metrics.json, data/posts.json, data/wins.json and git."""
@@ -10,7 +10,7 @@ from dashboard import esc, fmt, load
 T = {
     "tr": dict(open="Haftanın karnesini ve başarıları aç", close="Kapat", week="Haftanın karnesi", wins="Başarılar", linkedin="LinkedIn takipçisi", instagram="Instagram takipçisi", posts="yeni gönderi",
                commits="site güncellemesi", total="toplam", followers="takipçi", engagement="Gönderilerde {} tepki ve yorum", both="Gleb + Sude"),
-    "en": dict(open="Open the weekly report card and achievements", close="Close", week="Report card of the week", wins="Achievements", linkedin="LinkedIn followers", instagram="Instagram followers", posts="new posts",
+    "en": dict(open="Open this week's numbers and achievements", close="Close", week="This week", wins="Achievements", linkedin="LinkedIn followers", instagram="Instagram followers", posts="new posts",
                commits="site updates", total="total", followers="followers", engagement="{} reactions and comments on our posts", both="Gleb + Sude"),
 }
 day = lambda d: f"{d[8:10]}.{d[5:7]}"
@@ -95,7 +95,7 @@ def wins_html(lang):
 
 
 def button(lang):
-    """Covers the total card, so the whole card opens the report card."""
+    """Covers the total card, so the whole card opens it."""
     return (f'<button type="button" class="karne-open" data-karne aria-haspopup="dialog" aria-label="{esc(T[lang]["open"])}">'
             '<span aria-hidden="true">+</span></button>')
 

@@ -2,3 +2,7 @@ __pycache__/
 docs/
 BRIEF.md
 node_modules/
+/media/
+/newsletter/
+/deploy/
+.env*

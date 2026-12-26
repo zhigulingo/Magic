@@ -14,7 +14,7 @@ export function initPreview() {
     play = $('#play'),
     action = $('#action'),
     modal = $('dialog');
-  const caption = 'Creator Team ✨\nAn AI content team for creators.\nLaunch: 01.01.2027.\n' + url;
+  const caption = 'Karne ✨\nTwo founders, one dashboard.\nLaunch: 01.01.2027.\n' + url;
   const code = document.getElementById('share-meta').textContent;
   $('#codeblock').textContent = code;
   video.muted = true;
