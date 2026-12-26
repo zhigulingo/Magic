@@ -641,7 +641,7 @@ else: put_hi('jacket_on_pouf', 294.5, 117)           # the pouf with the Boğazi
 put_hi('tokyo_torii', 304.6, 58.6)
 put_hi('redbull_trophy', 308.2, 82.2)
 put_hi('study_books', 261.6, 82.4)
-put_hi('girco_notebook', 192.5, 160.5, tint=(.84, .8, .94))
+put_hi('sude_notebook', 190.6, 160.5, tint=(.94, .92, 1.0))     # in the purple of her knit (recolor_notebook.py)
 put_hi('challenger_card', 209.6, 156.5, tint=(.84, .8, .94))
 put_hi('ipad_rear', 194.0, 143.6, tint=(.86, .84, .96))      # Sude's iPad + Magic Keyboard, back to the viewer, on the desk
 if 'mvp' not in NEW: big.alpha_composite(Image.new('RGBA', (int(4.6 * S), int(4.6 * S)), (255, 224, 102, 255)), (int(209.2 * S), int(130.2 * S)))   # 'Önce MVP' sticky note on its back
@@ -744,7 +744,7 @@ if '--site' in sys.argv:
             dict(id='torii', r=[305, 50, 314, 58], tr='Tokyo torii hatırası', en='Tokyo torii souvenir'),
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
-            dict(id='girconote', r=[192, 155, 203, 159], tr='Girişimciler Co. defteri', en='Girişimciler Co. notebook'),
+            dict(id='girconote', r=[190, 144, 202, 161], tr='Sude\'nin defteri · Girişimciler Co.', en='Sude\'s notebook · Girişimciler Co.'),
             dict(id='bookstack', r=[160, 138, 192, 160], tr='Hamster çay partisi kitapları', en='Hamster tea-party books'),
             dict(id='monster', r=[126, 139, 132, 153], tr='Monster Energy Zero Ultra', en='Monster Energy Zero Ultra'),
             dict(id='redbull-sf', r=[132, 143, 137, 155], tr='Red Bull Sugarfree', en='Red Bull Sugarfree'),
