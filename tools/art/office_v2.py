@@ -641,7 +641,7 @@ else: put_hi('jacket_on_pouf', 294.5, 117)           # the pouf with the Boğazi
 put_hi('tokyo_torii', 304.6, 58.6)
 put_hi('redbull_trophy', 308.2, 82.2)
 put_hi('study_books', 261.6, 82.4)
-put_hi('gleb_notebook', 141.5, 159.5, tint=(1.0, .97, .94))    # the same notebook, small, in silver glitter
+put_hi('gleb_notebook', 142, 159.5, tint=(1.0, .97, .94))    # the same notebook, small, in silver glitter
 put_hi('sude_notebook', 190.6, 160.5, tint=(.94, .92, 1.0))     # in the purple of her knit (recolor_notebook.py)
 put_hi('challenger_card', 209.6, 156.5, tint=(.84, .8, .94))
 put_hi('ipad_rear', 194.0, 143.6, tint=(.86, .84, .96))      # Sude's iPad + Magic Keyboard, back to the viewer, on the desk
@@ -696,7 +696,7 @@ if '--site' in sys.argv:
         **({'signup': PLACED['sign']} if 'sign' in PLACED else {}),   # the content-creator sandwich board
         captions=dict(gleb=[60, 8, 'Africa/Cairo', 'DAHAB'], sude=[176, 6, 'Europe/Istanbul', 'İSTANBUL']),
         pins=[[205, 55], [236, 59], [270, 24], [279, 23], [296, 21], [305, 30], [309, 23]],
-        glitter=[[143, 149], [149, 151], [146, 154.5], [149.5, 157]], stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
+        glitter=[[143.5, 150], [148.5, 151.5], [145.5, 154], [148.5, 156]], stars=[[176, 16], [200, 11], [226, 19], [244, 8], [188, 24], [238, 28]],
         leds=[[263, 61, 315, 61], [MID + 1, TF + 6, TX1 - 1, TF + 6]],
         eggs=[
             dict(id='backpack', r=[60, 166, 88, 199], tr='Gleb\'in sipariş roll-top çantası · iki laptop için', en='Gleb\'s custom roll-top backpack · fits two laptops'),
@@ -745,8 +745,8 @@ if '--site' in sys.argv:
             dict(id='torii', r=[305, 50, 314, 58], tr='Tokyo torii hatırası', en='Tokyo torii souvenir'),
             dict(id='redbull', r=[308, 70, 316, 82], tr='Red Bull Basement · Tokyo kupası', en='Red Bull Basement · Tokyo trophy'),
             dict(id='books', r=[262, 71, 272, 82], tr='Satış, pazarlama, büyüme, ekonomi kitapları', en='Sales, marketing, growth, economics books'),
-            dict(id='gleb-notebook', r=[141, 147, 151, 160], tr='Gleb\'in defteri · gümüş simli', en='Gleb\'s notebook · silver glitter'),
-            dict(id='girconote', r=[190, 144, 202, 161], tr='Sude\'nin defteri', en='Sude\'s notebook'),
+            dict(id='gleb-notebook', r=[141, 148, 151, 160], tr='Gleb\'in defteri · gümüş simli', en='Gleb\'s notebook · silver glitter'),
+            dict(id='girconote', r=[190, 146, 202, 161], tr='Sude\'nin defteri', en='Sude\'s notebook'),
             dict(id='bookstack', r=[160, 138, 192, 160], tr='Hamster çay partisi kitapları', en='Hamster tea-party books'),
             dict(id='monster', r=[126, 139, 132, 153], tr='Monster Energy Zero Ultra', en='Monster Energy Zero Ultra'),
             dict(id='redbull-sf', r=[132, 143, 137, 155], tr='Red Bull Sugarfree', en='Red Bull Sugarfree'),
