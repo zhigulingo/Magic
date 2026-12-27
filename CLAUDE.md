@@ -13,6 +13,7 @@
 - Live log: `python3 tools/office.py ...` edits `data/office.json`.
 - The site is called **Karne** (subtitle "Founders Dashboard" in both languages, never "Report Card"; the metrics are shared by both co-founders). Achievements need a public proof link:
   `python3 tools/dashboard.py win`.
+- Weekly report pages `/hafta/`, `/en/week/`: `tools/week.py` (automatic, never edit by hand).
 - Panel data: `python3 tools/dashboard.py metric|post|news` edits `data/metrics.json`, `data/posts.json`,
   `data/news.json`; team settings live in `data/team.json`.
 - Tasks on the site come from this repository's issues labelled `office` (`tools/tasks.py`): veiled, general titles only, never

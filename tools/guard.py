@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-FOLDERS = {".github", "assets", "data", "drift", "en", "mail", "src", "telegram", "tools", "wa"}
+FOLDERS = {".github", "assets", "data", "drift", "en", "hafta", "mail", "src", "telegram", "tools", "wa"}
 FILES = {".editorconfig", ".gitignore", ".prettierrc.json", "404.html", "AGENTS.md", "CLAUDE.md", "CNAME", "README.md",
          "_config.yml", "apple-touch-icon.png", "favicon.ico", "index.html", "package-lock.json", "package.json",
          "robots.txt", "sitemap.xml"}

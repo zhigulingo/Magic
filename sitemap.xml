@@ -2,4 +2,6 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url><loc>https://girisimciler.zgo.design/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://girisimciler.zgo.design/"/><xhtml:link rel="alternate" hreflang="en" href="https://girisimciler.zgo.design/en/"/></url>
   <url><loc>https://girisimciler.zgo.design/en/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://girisimciler.zgo.design/"/><xhtml:link rel="alternate" hreflang="en" href="https://girisimciler.zgo.design/en/"/></url>
+  <url><loc>https://girisimciler.zgo.design/hafta/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://girisimciler.zgo.design/hafta/"/><xhtml:link rel="alternate" hreflang="en" href="https://girisimciler.zgo.design/en/week/"/></url>
+  <url><loc>https://girisimciler.zgo.design/en/week/</loc><xhtml:link rel="alternate" hreflang="tr" href="https://girisimciler.zgo.design/hafta/"/><xhtml:link rel="alternate" hreflang="en" href="https://girisimciler.zgo.design/en/week/"/></url>
 </urlset>

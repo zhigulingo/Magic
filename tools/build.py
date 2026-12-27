@@ -21,6 +21,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import karne  # noqa: E402
+import week
 import newyear  # noqa: E402
 import office  # noqa: E402
 import dashboard  # noqa: E402
@@ -54,7 +55,9 @@ CSP = "; ".join([
 # posts to Romeo's endpoint on the comments server (double opt-in there; the site stores nothing).
 # The board is clickable whenever Graphic Magic's sprite is in the scene (objects/sign.png); until the
 # endpoint answers ("live") it opens a short "the list opens soon" note that points to the comments.
-SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": True}   # Romeo's endpoint is live (Magic #6)
+SIGNUP = {"api": "https://comments.zgo.design/subscribe", "live": True,   # Romeo's endpoint is live (Magic #6)
+          # GET -> {"total": N} confirmed addresses; the form shows it from count_min on, nothing before that or without an answer
+          "count": "https://comments.zgo.design/subscribe/stats", "count_min": 20}
 CSP_BASE = CSP                                       # /telegram/ does not call the comments API
 # Comments: the GirCo API, plus commenters' public GitHub profiles (api.github.com) and avatars.
 CSP = (CSP.replace("connect-src 'self'", "connect-src 'self' https://comments.zgo.design https://api.github.com")
@@ -230,6 +233,8 @@ SIGNUP_T = {
                tooFast="Çok hızlı denedin, biraz bekle.", failed="Şu an gönderilemedi. Biraz sonra tekrar dene.",
                soon="Haber listesi çok yakında açılıyor. O zamana kadar yorumlara bir selam bırak, ilk sana yazalım.",
                toComments="Yorumlara git", want="Sen de Karne ister misin?", karne_title="Kendi Karne'n olsun mu?",
+               perks=["Bütün rakamların tek yerde", "Her gün kendiliğinden güncellenir", "Kendi odan ve kendi piksel karakterin"],
+               count="{n} kişi şimdiden sırada",
                karne_lead="Şimdilik yalnızca kendi panelimizi yapıyoruz. Başkalarına da açtığımızda ilk sana haber verelim.",
                karne_consent="Karne ve Magic haberleri için bana e-posta gönderilmesini kabul ediyorum. İstediğim zaman tek tıkla çıkabilirim."),
     "en": dict(title="Are you a content creator?", lead="We'll email you Magic's first news.",
@@ -241,6 +246,8 @@ SIGNUP_T = {
                tooFast="Too fast, wait a moment.", failed="Couldn't send right now. Please try again in a bit.",
                soon="The news list opens soon. Until then, say hi in the comments and we'll write to you first.",
                toComments="Go to comments", want="Want your own Karne?", karne_title="A Karne of your own?",
+               perks=["All your numbers in one place", "Updated every day by itself", "Your own room and your own pixel character"],
+               count="{n} people are already waiting",
                karne_lead="For now we are building only our own dashboard. When we open it to others, you'll be the first to know.",
                karne_consent="I agree to receive emails with Karne and Magic news. I can unsubscribe at any time with one click."),
 }
@@ -269,6 +276,8 @@ def signup(lang, on_scene):
     <button type="button" class="signup-x" data-signup-close aria-label="{esc(t['close'])}">×</button>
     <h2 id="signup-title" class="signup-title">{esc(t['title'])}</h2>
     <p class="signup-lead">{esc(t['lead'])}</p>
+    <ul class="signup-perks" hidden>{''.join(f'<li>{esc(x)}</li>' for x in t['perks'])}</ul>
+    <p class="signup-count" data-count-api="{esc(SIGNUP['count'])}" data-min="{SIGNUP['count_min']}" data-text="{esc(t['count'])}" hidden></p>
     <label class="signup-label" for="signup-email">{esc(t['email'])}</label>
     <input class="signup-input" id="signup-email" name="email" type="email" required autocomplete="email" inputmode="email" maxlength="254" placeholder="{esc(t['ph'])}">
     <label class="signup-consent"><input type="checkbox" name="consent" required> <span>{esc(t['consent'])}</span></label>
@@ -389,7 +398,7 @@ def page(lang, a, data, *, static_card=False):
   </div>
 </dialog>
 {signup(lang, bool(office.meta().get("signup")))}
-{karne.dialog(lang)}
+{karne.dialog(lang, "/" + week.PATHS[lang] if week.weeks() else "")}
 {newyear.dialog(lang)}
 <script type="module" data-girco-drift src="/drift/drift.js"></script>
 <script type="application/json" id="app-config">{cfg}</script>
@@ -438,6 +447,7 @@ ENTRIES = {
     "src/scripts/main.js": "app.js", "src/styles/site.css": "site.css",
     "src/scripts/telegram/main.js": "telegram.js", "src/scripts/telegram/boot.js": "telegram-boot.js",
     "src/styles/telegram.css": "telegram.css",
+    "src/scripts/week/main.js": "week.js", "src/styles/week.css": "week.css",
 }
 
 
@@ -449,6 +459,7 @@ def bundle():
         str(BIN / "esbuild"), "app=src/scripts/main.js", "site=src/styles/site.css",
         "telegram=src/scripts/telegram/main.js", "telegram-boot=src/scripts/telegram/boot.js",
         "telegram=src/styles/telegram.css",
+        "week=src/scripts/week/main.js", "week=src/styles/week.css",
         "--bundle", "--minify", "--legal-comments=none", "--target=es2019,safari13",
         "--outdir=assets", "--entry-names=[name].[hash]", "--asset-names=[name].[hash]",
         "--loader:.woff2=file", "--loader:.png=file", f"--metafile={meta}", "--log-level=warning",
@@ -476,6 +487,7 @@ def images(urls):
     for f in sorted(identity.glob("star-*.png")):
         urls[f.name] = hashed(f, f.read_bytes())
     urls["wordmark.png"] = hashed(identity / "wordmark.png", (identity / "wordmark.png").read_bytes())
+    urls["wordmark-xl.png"] = hashed(identity / "wordmark-xl.png", (identity / "wordmark-xl.png").read_bytes())   # the weekly card
     urls["favicon.png"] = urls["star-48.png"]
     shutil.copyfile(identity / "favicon.ico", ROOT / "favicon.ico")
     shutil.copyfile(identity / "star-180.png", ROOT / "apple-touch-icon.png")
@@ -554,12 +566,16 @@ def main():
     write("en/wa/index.html", page("en", a, data, static_card=True))
     write("404.html", not_found(a))
     write("telegram/index.html", telegram(a))
+    for lang in week.PATHS.values():                            # finished weeks only; leftovers of a changed list go
+        shutil.rmtree(ROOT / lang, ignore_errors=True)
+    public = ["", "en/", *week.build(a, SITE_URL, CSP_BASE, write)]
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}sitemap.xml\n", minify=False)
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n'
           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
           + "".join(f'  <url><loc>{SITE_URL}{path}</loc>'
-                    f'<xhtml:link rel="alternate" hreflang="tr" href="{SITE_URL}"/>'
-                    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}en/"/></url>\n' for path in ("", "en/"))
+                    f'<xhtml:link rel="alternate" hreflang="tr" href="{SITE_URL}{pair[0]}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="en" href="{SITE_URL}{pair[1]}"/></url>\n'
+                    for pair in zip(public[::2], public[1::2]) for path in pair)
           + "</urlset>\n", minify=False)
     for name in sorted(a):
         print(f"{name:24} {a[name]}")

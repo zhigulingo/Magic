@@ -180,3 +180,8 @@ here with the label `office`, a title "Türkçe | English" that is true but gene
 are public: no product details, names, dates or numbers. The plan tile, the log, the cards in the scene and the agents'
 dialog follow within a few minutes. The roadmap (`milestones` in `data/office.json`) holds only the names of the stages
 from the team's Notion, and is changed with `tools/office.py milestone`. Nothing is written to Notion.
+
+## Weekly page
+
+`/hafta/` (TR) and `/en/week/` (EN), built by `tools/week.py`: one page per finished week (Monday to Sunday), added by the
+first build after Sunday's counts are in. The story and post cards are drawn in the browser (`src/scripts/week/card.js`).

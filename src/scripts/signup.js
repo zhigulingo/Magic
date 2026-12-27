@@ -12,12 +12,31 @@ export function initSignup() {
     const el = dialog.querySelector(key === 'consent' ? '.signup-consent span' : `.signup-${key}`);
     return { el, sign: el?.textContent, karne: form?.dataset[`karne${key[0].toUpperCase()}${key.slice(1)}`] };
   });
+  const perks = dialog.querySelector('.signup-perks');
+  const count = dialog.querySelector('.signup-count');
+  let asked = false;
+  /** "N people are already waiting": only a real number from the server, and only once it is worth showing */
+  const showCount = async () => {
+    if (asked || !count?.dataset.countApi) return;
+    asked = true;
+    try {
+      const r = await fetch(count.dataset.countApi, { credentials: 'omit', headers: { Accept: 'application/json' } });
+      const total = r.ok ? Number((await r.json()).total) : 0;
+      if (!Number.isInteger(total) || total < Number(count.dataset.min)) return;
+      count.textContent = count.dataset.text.replace('{n}', total.toLocaleString(document.documentElement.lang));
+      count.hidden = false;
+    } catch {
+      /* no number, no line */
+    }
+  };
   let opener = null;
   let source = 'office-sign';
   const open = (from) => {
     opener = from;
     const karne = from.dataset.signup === 'karne';
     source = karne ? 'karne-header' : 'office-sign';
+    if (perks) perks.hidden = !karne;
+    if (karne) showCount();
     for (const t of texts) if (t.el && t.karne) t.el.textContent = karne ? t.karne : t.sign;
     if (typeof dialog.showModal === 'function') dialog.showModal();
     else dialog.setAttribute('open', '');
@@ -31,6 +50,10 @@ export function initSignup() {
     if (e.target === dialog || e.target.closest('[data-signup-close]')) close();
   });
   dialog.addEventListener('close', () => opener?.focus());
+
+  // the weekly page links here: /#karne
+  const want = document.querySelector('[data-signup="karne"]');
+  if (location.hash === '#karne' && want) open(want);
 
   // the form, once the signup endpoint is live
   const api = form?.dataset.api || '';

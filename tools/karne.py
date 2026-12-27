@@ -8,9 +8,9 @@ import dashboard
 from dashboard import esc, fmt, load
 
 T = {
-    "tr": dict(open="Haftanın karnesini ve başarıları aç", close="Kapat", week="Haftanın karnesi", wins="Başarılar", linkedin="LinkedIn takipçisi", instagram="Instagram takipçisi", posts="yeni gönderi",
+    "tr": dict(open="Haftanın karnesini ve başarıları aç", close="Kapat", card="Haftanın paylaşım kartı →", week="Haftanın karnesi", wins="Başarılar", linkedin="LinkedIn takipçisi", instagram="Instagram takipçisi", posts="yeni gönderi",
                commits="site güncellemesi", total="toplam", followers="takipçi", engagement="Gönderilerde {} tepki ve yorum", both="Gleb + Sude"),
-    "en": dict(open="Open this week's numbers and achievements", close="Close", week="This week", wins="Achievements", linkedin="LinkedIn followers", instagram="Instagram followers", posts="new posts",
+    "en": dict(open="Open this week's numbers and achievements", close="Close", card="This week's share card →", week="This week", wins="Achievements", linkedin="LinkedIn followers", instagram="Instagram followers", posts="new posts",
                commits="site updates", total="total", followers="followers", engagement="{} reactions and comments on our posts", both="Gleb + Sude"),
 }
 day = lambda d: f"{d[8:10]}.{d[5:7]}"
@@ -82,10 +82,13 @@ def milestones(lang):
     return out
 
 
-def wins_html(lang):
-    t, people = T[lang], load("team")["people"]
+def wins(lang):
     items = [dict(w, title=w["title"][lang]) for w in load("wins").get("wins", [])] + milestones(lang)
-    items.sort(key=lambda w: w["date"], reverse=True)
+    return sorted(items, key=lambda w: w["date"], reverse=True)
+
+
+def wins_html(lang):
+    t, people, items = T[lang], load("team")["people"], wins(lang)
     if not items: return ""
     row = lambda w: (f'<li><time datetime="{w["date"]}">{day(w["date"])}</time><span><b>{esc(people[w["who"]][lang])}</b> '
                      + (f'<a href="{esc(w["url"])}" target="_blank" rel="noopener noreferrer">{esc(w["title"])} <i aria-hidden="true">↗</i></a>' if w["url"] else esc(w["title"]))
@@ -100,8 +103,10 @@ def button(lang):
             '<span aria-hidden="true">+</span></button>')
 
 
-def dialog(lang):
+def dialog(lang, card=""):
+    """`card`: address of the weekly page with the share cards (tools/week.py), once there is one."""
     body = week_html(lang) + wins_html(lang)
+    if body and card: body += f'<a class="signup-send signup-go" href="{esc(card)}">{esc(T[lang]["card"])}</a>'
     if not body: return ""
     return (f'<dialog class="signup karne-dialog" aria-labelledby="karne-week"><div class="signup-box">'
             f'<button type="button" class="signup-x" data-karne-close aria-label="{esc(T[lang]["close"])}">×</button>'

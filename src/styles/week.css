@@ -1,0 +1,230 @@
+/* the weekly page: telegram.css (the page it borrows its look from) plus the share card and the lists */
+@font-face {
+  font-family: 'Karne Pixel'; /* tools/art/digits.py: readable 2, 5 and 7 */
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/karne-pixel-700.woff2') format('woff2');
+}
+.wk-skip {
+  position: absolute;
+  left: -9999px;
+}
+.wk-skip:focus {
+  left: 12px;
+  top: 12px;
+  z-index: 9;
+  padding: 10px 14px;
+  background: #fff;
+}
+.wk-lang {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 42px;
+  border-radius: 10px;
+  background: #f0f1f5;
+  font-weight: 650;
+  font-size: 13px;
+}
+.week .options {
+  margin-top: 28px;
+}
+.week .primary .textlink svg {
+  transform: none;
+  width: 20px;
+}
+.week .textlink {
+  min-height: 44px;
+}
+[data-format='story'] .status,
+[data-format='story'] .chatbar,
+[data-format='story'] .thread,
+[data-format='story'] .composer,
+[data-format='post'] .wk-story,
+[data-format='post'] .wk-bar {
+  display: none;
+}
+[data-format='story'] .theme {
+  display: none;
+}
+.wk-story,
+.wk-post {
+  display: block;
+  width: 100%;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.is-drawn .wk-story,
+.is-drawn .wk-post {
+  opacity: 1;
+}
+.week .glass {
+  background-color: #0a0908;
+}
+[data-format='post'] .glass {
+  background-color: var(--ui);
+}
+.wk-story {
+  margin: auto 0;
+}
+[data-format='story'] .gesture {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: #fff;
+}
+.wk-bar {
+  position: absolute;
+  inset: 14px 14px auto;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+}
+.wk-bar > i {
+  display: block;
+  height: 3px;
+  margin-bottom: 10px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #fff 62%, #ffffff59 62%);
+}
+.wk-bar span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.wk-bar img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #201b39;
+}
+.wk-post {
+  border-radius: 10px;
+}
+.week .msg {
+  width: 88%;
+}
+.week .thread {
+  overflow: hidden;
+}
+.week .msg p {
+  margin: 7px 3px 0;
+}
+.wk-num,
+.wk-list,
+.wk-weeks {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.wk-num,
+.wk-list {
+  margin-top: 14px;
+}
+.week .wk-num li,
+.week .wk-list li,
+.week .wk-weeks li {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.week .wk-num li:before,
+.week .wk-list li:before,
+.week .wk-weeks li:before {
+  content: none;
+}
+.week .wk-num li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  color: var(--ink);
+  font-weight: 600;
+}
+.wk-num b {
+  font-size: 19px;
+  text-align: right;
+}
+.wk-num [data-dir='up'] {
+  color: #17803d;
+}
+.wk-num [data-dir='down'] {
+  color: #c22f3a;
+}
+.week .wk-list li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 10px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.45;
+}
+.wk-list time {
+  color: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+.wk-list span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.wk-list a {
+  text-decoration: underline;
+  text-decoration-color: #c5c6d0;
+  text-underline-offset: 3px;
+}
+.wk-list a:hover {
+  color: var(--blue);
+}
+.wk-list i {
+  font-style: normal;
+}
+.wk-wins {
+  margin-top: 26px;
+}
+.wk-none {
+  margin-top: 14px;
+  color: var(--soft);
+}
+.wk-weeks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+}
+.wk-weeks a {
+  display: block;
+  padding: 18px 20px;
+  border: 1px solid #dddde3;
+  border-radius: 16px;
+  background: #fff;
+}
+.wk-weeks a:hover,
+.wk-weeks [aria-current] {
+  border-color: var(--blue);
+}
+.wk-want {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
+  padding: 34px 36px;
+  border-radius: 24px;
+  background: #edf3ff;
+}
+.wk-want h2 {
+  font-size: clamp(26px, 2.6vw, 34px);
+}
+.wk-want p {
+  margin-top: 10px;
+  color: #545565;
+}
+@media (max-width: 530px) {
+  .wk-want {
+    padding: 26px 22px;
+  }
+}
