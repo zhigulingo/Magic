@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-27T13:06:25Z",
+ "fetched": "2026-12-27T19:42:15Z",
  "items": [
   {
    "id": "51011848",
@@ -16,7 +16,7 @@
    "title": "Firecracker vs. GVisor for AI Agent Sandboxes",
    "url": "https://e2b.dev/resources/firecracker-vs-gvisor-for-ai-agent-sandboxes",
    "points": 220,
-   "comments": 109,
+   "comments": 110,
    "at": "2026-12-23T19:56:25Z",
    "topic": "AI agents"
   },
