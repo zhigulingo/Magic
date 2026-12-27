@@ -177,7 +177,7 @@ def cofounders(lang):
             f'<p class="cof-tip" id="cof-tip" role="tooltip"><b>{head}</b> {text}</p></div>')
 
 
-def scene(lang, img_url, urls=None, launch=""):
+def scene(lang, img_url, urls=None, launch="", launched=""):
     """The office scene on the page: the lit image, live text and motion on top.
 
     The frame spans the whole 320x200 art. Phones show a 208-px-wide window onto it that pans
@@ -222,9 +222,9 @@ def scene(lang, img_url, urls=None, launch=""):
     x0, y0, x1, y1 = m["clock"]; w, h, side, up, down = x1 - x0, y1 - y0, 12, 26, 8   # stars rising around the clock (stardust.js)
     o.append(f'<canvas class="stardust" data-clock="{side},{up},{w},{h}" width="{(w + side * 2) * 2}" height="{(h + up + down) * 2}" aria-hidden="true" '
              f'style="--x:{x0 - side};--y:{y0 - up};--w:{w + side * 2};--h:{h + up + down}"></canvas>')
-    if launch:                                                  # "LAUNCH · 01.01.2027" on the timer, centred above it
+    if launch:                                                  # "LAUNCH · 01.01.2027" above the clock; countdown.js swaps it for data-live at zero
         x0, y0, x1, _ = m["clock"]
-        o.append(f'<span class="scene-cap scene-launch" style="--x:{(x0 + x1) / 2};--y:{y0 - 1}">{html.escape(launch)}</span>')
+        o.append(f'<span class="scene-cap scene-launch" data-live="{html.escape(launched)}" style="--x:{(x0 + x1) / 2};--y:{y0 - 1}">{html.escape(launch)}</span>')
     for who, (x, y, tz, city) in m.get("captions", {}).items():   # comic caption boxes with live local time
         o.append(f'<span class="scene-cap scene-cap-{who}" style="--x:{x};--y:{y}" data-tz="{tz}"><b>{html.escape(city)}</b> <time>--:--</time></span>')
     for z, (x, y) in m["tags"].items():

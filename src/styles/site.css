@@ -2447,6 +2447,18 @@ a.girco-author:hover {
   background-position: 0 100%;
   animation: ny-fire 24s infinite;
 }
+/* launch day: one volley after another */
+.is-launch-day .ny-fire {
+  animation: ny-fire-day 8s infinite steps(83, end);
+}
+@keyframes ny-fire-day {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 100%;
+  }
+}
 @keyframes ny-fire {
   0% {
     background-position: 0 0;
@@ -2493,7 +2505,8 @@ a.girco-author:hover {
   .ny-shadow,
   .ny-glow,
   .ny-tree,
-  .ny-fire {
+  .ny-fire,
+  .is-launch-day .ny-fire {
     animation: none;
   }
 }

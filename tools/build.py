@@ -66,7 +66,7 @@ T = {
         html_lang="tr", title="Karne | Gleb ve Sude'nin founders dashboard'u",
         desc="İki kurucunun ortak dashboard'u: takipçiler, gönderiler, başarılar ve Magic'in yapımı, her gün güncel.",
         logo=["Karne", "Founders Dashboard"], other="EN", other_label="English", other_href="en/",
-        ask="Bize sor", kick="LANSMAN · 01.01.2027",
+        ask="Bize sor", kick="LANSMAN · 01.01.2027", kick_live="KARNE YAYINDA",
         h1=[("İnşa ediyoruz… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("Hedefimiz… ", "Büyük rakamlar"),
         hook="Sıradakini merak mı ediyorsun?", hook2="Bizi takip et",
@@ -77,7 +77,7 @@ T = {
         talk_lead="Ofisi birlikte kuruyoruz. Fikrini, sorunu ya da bir selamı bırak, okuyoruz ve cevaplıyoruz.",
         live_sub="Ofisten haberler ve yorumların, tek akışta",
         units=["gün", "saat", "dakika", "saniye"],
-        timer="1 Ocak 2027'ye geri sayım",
+        timer="1 Ocak 2027'ye geri sayım", timer_live="Karne yayında",
         live="1 Ocak 2027 geldi. Karne yayında.",
         foot="Karne: okul karnesi gibi, ama kurucular için. Rakamlar herkese açık hesaplarımızdan, her gün güncelleniyor.",
         skip="İçeriğe geç",
@@ -88,7 +88,7 @@ T = {
         html_lang="en", title="Karne | Gleb and Sude's founders dashboard",
         desc="Two founders, one dashboard: followers, posts, achievements and the making of Magic, updated daily.",
         logo=["Karne", "Founders Dashboard"], other="TR", other_label="Türkçe", other_href="../",
-        ask="Ask us", kick="LAUNCH · 01.01.2027",
+        ask="Ask us", kick="LAUNCH · 01.01.2027", kick_live="KARNE IS LIVE",
         h1=[("We are building… ", None), ("✨", "sparkle"), ("Magic?", "em")],
         h1_alt=("We are making… ", "Big numbers"),
         hook="Want to know what is next?", hook2="Follow us",
@@ -99,7 +99,7 @@ T = {
         talk_lead="We are building the office in the open. Leave an idea, a question or just a hello; we read and reply.",
         live_sub="News from the office and your comments, in one stream",
         units=["days", "hours", "minutes", "seconds"],
-        timer="Countdown to 1 January 2027",
+        timer="Countdown to 1 January 2027", timer_live="Karne has been live for",
         live="1 January 2027 is here. Karne is live.",
         foot="Karne is a dashboard for founders: numbers from our public accounts, updated daily.",
         skip="Skip to content",
@@ -294,8 +294,8 @@ def page(lang, a, data, *, static_card=False):
     h1_label = esc("".join(x for x, kind in t["h1"] if kind != "sparkle"))
     h1_attrs = f'aria-label="{h1_label}" data-alt-lead="{esc(t["h1_alt"][0])}" data-alt-em="{esc(t["h1_alt"][1])}"'
     chat = CHAT[lang]
-    scene = office.scene(lang, p + a["office.webp"], {**a, "_base": p}, launch=t["kick"])
-    cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "chat": CHAT, "base": p,
+    scene = office.scene(lang, p + a["office.webp"], {**a, "_base": p}, launch=t["kick"], launched=t["kick_live"])
+    cfg = json.dumps({"launch": LAUNCH_MS, "units": t["units"], "timer": t["timer"], "timerLive": t["timer_live"], "chat": CHAT, "base": p,
                       "office": data}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="{t['html_lang']}">
