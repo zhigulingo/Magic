@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-28T01:01:24Z",
+ "fetched": "2026-12-28T11:18:12Z",
  "items": [
   {
    "id": "51011848",
@@ -21,15 +21,6 @@
    "topic": "AI agents"
   },
   {
-   "id": "50984133",
-   "title": "OpenAI halts AI experiment after agents begin pursuing own goals",
-   "url": "https://www.reuters.com/business/openai-halts-ai-experiment-after-agents-begin-pursuing-own-goals-2026-12-21/",
-   "points": 194,
-   "comments": 137,
-   "at": "2026-12-21T01:45:19Z",
-   "topic": "AI agents"
-  },
-  {
    "id": "51028795",
    "title": "Anthropic's \"shadow company\" of AI agents",
    "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
@@ -39,21 +30,21 @@
    "topic": "AI agents"
   },
   {
-   "id": "50988148",
-   "title": "Epic Games prohibits AI models to train on their content",
-   "url": "https://legal.epicgames.com/epicgames/tos/preview",
-   "points": 63,
-   "comments": 65,
-   "at": "2026-12-21T09:38:13Z",
-   "topic": "AI content"
-  },
-  {
    "id": "50996897",
    "title": "Anthropic Just Exposed the Whole AI Shitshow [video]",
    "url": "https://www.youtube.com/watch?v=-x8V1sE9WLc",
    "points": 53,
    "comments": 3,
    "at": "2026-12-21T20:35:49Z",
+   "topic": "AI video"
+  },
+  {
+   "id": "51071978",
+   "title": "PlayStation's new policy allows AI training on player-data and no opt out [video",
+   "url": "https://www.youtube.com/watch?v=ILOnf8ZRgcY",
+   "points": 26,
+   "comments": 5,
+   "at": "2026-12-27T09:10:31Z",
    "topic": "AI video"
   }
  ]
