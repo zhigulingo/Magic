@@ -2,6 +2,8 @@ Demek içerik üreticisisin
 
 Piksel ofisimizdeki tabelanın önünde durdun. E-postanı onayla, Magic'in ilk haberlerini sana gönderelim.
 
+Confirm your email and we'll send you Magic's first news.
+
 E-postamı onayla:
 {{link}}
 

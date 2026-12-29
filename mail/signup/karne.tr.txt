@@ -2,6 +2,8 @@ Bir tık kaldı
 
 Karne başka kuruculara açıldığında sana haber vermemizi istedin. E-postanı onayla, ilk sana yazalım.
 
+Confirm your email and you'll be the first to know when Karne opens to other founders.
+
 E-postamı onayla:
 {{link}}
 

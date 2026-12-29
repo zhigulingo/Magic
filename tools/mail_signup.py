@@ -51,6 +51,13 @@ LETTERS = {
                        "Bağlantı bir kez, 15 dakika boyunca çalışır. Sen istemediysen bu e-postayı görmezden gel."),
     },
 }
+# a quiet English line under the Turkish text: the site opens in Turkish, so visitors who do not read it get Turkish letters too
+ENGLISH = {
+    "karne": "Confirm your email and you'll be the first to know when Karne opens to other founders.",
+    "creator": "Confirm your email and we'll send you Magic's first news.",
+    "login": "Press the button to sign in. The link works once, for 15 minutes.",
+    "login-news": "Press the button to sign in and to confirm that you want Magic's news by email. The link works once, for 15 minutes.",
+}
 PAGES = {
     "en": {"confirmed": ("You're", "in", "Your email is confirmed. We'll write when there is real news."),
            "unsubscribed": ("You're", "out", "We won't write to you any more. You are always welcome back in the office."),
@@ -81,6 +88,7 @@ def letter(lang, kind):
     size = Image.open(OUT / f"{hero}.jpg").size
     p = f"margin:0;font-family:{FONT};"
     leave = f'<br><a href="{{{{unsubscribe}}}}" style="color:{SOFT};">{esc(w["out"])}</a>' if kind in ("karne", "creator") else ""
+    english = f'<p lang="en" style="{p}padding:0 0 26px;font-size:13px;line-height:1.5;color:#737480;">{esc(ENGLISH[kind])}</p>\n' if lang != "en" else ""
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -98,8 +106,8 @@ def letter(lang, kind):
 <a href="{home(lang)}"><img src="{BASE}{hero}.jpg" width="598" height="{round(598 * size[1] / size[0])}" alt="{esc(w['alt'])}" border="0" style="display:block;width:100%;height:auto;border-radius:21px 21px 0 0;"></a>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="padding:32px 30px 34px;">
 <h1 style="{p}font-size:40px;line-height:1.05;letter-spacing:-1.5px;font-weight:800;color:{INK};">{esc(head)} <span style="color:{BLUE};">{esc(blue)}</span></h1>
-<p style="{p}padding:16px 0 26px;font-size:17px;line-height:1.5;color:{INK};">{esc(text)}</p>
-<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BLUE}" style="background:{BLUE};border-radius:12px;"><a href="{{{{link}}}}" style="display:inline-block;padding:15px 26px;font-family:{FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">{esc(button)}</a></td></tr></table>
+<p style="{p}padding:16px 0 {8 if english else 26}px;font-size:17px;line-height:1.5;color:{INK};">{esc(text)}</p>
+{english}<table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="{BLUE}" style="background:{BLUE};border-radius:12px;"><a href="{{{{link}}}}" style="display:inline-block;padding:15px 26px;font-family:{FONT};font-size:16px;font-weight:700;color:#ffffff;text-decoration:none;">{esc(button)}</a></td></tr></table>
 <p style="{p}padding:26px 0 0;font-size:14px;line-height:1.5;color:{SOFT};">{esc(small)}</p>
 <p style="{p}padding:14px 0 0;font-size:12px;line-height:1.5;color:{SOFT};word-break:break-all;">{esc(w['fallback'])}<br><a href="{{{{link}}}}" style="color:{SOFT};">{{{{link}}}}</a></p>
 </td></tr></table>
@@ -115,7 +123,8 @@ def letter(lang, kind):
 def plain(lang, kind):
     _, _, _, head, blue, text, button, small = LETTERS[lang][kind]
     w = WORDS[lang]
-    out = f"{head} {blue}\n\n{text}\n\n{button}:\n{{{{link}}}}\n\n{small}\n\nKarne\n{home(lang)}\n"
+    english = f"{ENGLISH[kind]}\n\n" if lang != "en" else ""
+    out = f"{head} {blue}\n\n{text}\n\n{english}{button}:\n{{{{link}}}}\n\n{small}\n\nKarne\n{home(lang)}\n"
     return out + (f"\n{w['out']}: {{{{unsubscribe}}}}\n" if kind in ("karne", "creator") else "")
 
 

@@ -2,6 +2,8 @@
 
 Düğmeye bas, girişin tamam: ofis sohbetine yazabilirsin. Magic haberlerini e-postayla almak istediğini de onaylamış olursun.
 
+Press the button to sign in and to confirm that you want Magic's news by email. The link works once, for 15 minutes.
+
 Giriş yap:
 {{link}}
 

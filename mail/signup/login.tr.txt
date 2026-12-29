@@ -2,6 +2,8 @@
 
 Düğmeye bas, girişin tamam: ofis sohbetine yazabilirsin.
 
+Press the button to sign in. The link works once, for 15 minutes.
+
 Giriş yap:
 {{link}}
 
