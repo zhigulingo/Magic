@@ -185,3 +185,8 @@ from the team's Notion, and is changed with `tools/office.py milestone`. Nothing
 
 `/hafta/` (TR) and `/en/week/` (EN), built by `tools/week.py`: one page per finished week (Monday to Sunday), added by the
 first build after Sunday's counts are in. The story and post cards are drawn in the browser (`src/scripts/week/card.js`).
+
+## Letters of the sign-up form
+
+`python3 tools/mail_signup.py` writes `mail/signup/`: the confirmation letters (Karne, creators), the sign-in letters, their subjects,
+and the pages the server redirects to after a click. The server on `comments.zgo.design` fills `{{link}}` and `{{unsubscribe}}` and sends them.

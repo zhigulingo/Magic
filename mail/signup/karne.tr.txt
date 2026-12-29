@@ -1,0 +1,13 @@
+Bir tık kaldı
+
+Karne başka kuruculara açıldığında sana haber vermemizi istedin. E-postanı onayla, ilk sana yazalım.
+
+E-postamı onayla:
+{{link}}
+
+Bunu sen istemediysen bu e-postayı görmezden gel, sana yazmayız.
+
+Karne
+https://girisimciler.zgo.design/
+
+Listeden çık: {{unsubscribe}}

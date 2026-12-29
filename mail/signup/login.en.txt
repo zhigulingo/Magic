@@ -1,0 +1,11 @@
+Come on in
+
+Press the button and you're signed in: you can write in the office chat.
+
+Sign in:
+{{link}}
+
+The link works once, for 15 minutes. Didn't ask for it? Just ignore this email.
+
+Karne
+https://girisimciler.zgo.design/en/

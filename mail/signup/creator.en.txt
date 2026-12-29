@@ -1,0 +1,13 @@
+So you are a creator
+
+You stopped at the sign in our pixel office. Confirm your email and we'll send you Magic's first news.
+
+Confirm my email:
+{{link}}
+
+Didn't ask for this? Just ignore this email and we won't write to you.
+
+Karne
+https://girisimciler.zgo.design/en/
+
+Unsubscribe: {{unsubscribe}}

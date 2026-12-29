@@ -1,0 +1,11 @@
+İçeri gel
+
+Düğmeye bas, girişin tamam: ofis sohbetine yazabilirsin. Magic haberlerini e-postayla almak istediğini de onaylamış olursun.
+
+Giriş yap:
+{{link}}
+
+Bağlantı bir kez, 15 dakika boyunca çalışır. Sen istemediysen bu e-postayı görmezden gel.
+
+Karne
+https://girisimciler.zgo.design/

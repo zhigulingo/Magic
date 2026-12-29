@@ -1,0 +1,13 @@
+One click to go
+
+You asked us to tell you when Karne opens to other founders. Confirm your email and you'll be the first to know.
+
+Confirm my email:
+{{link}}
+
+Didn't ask for this? Just ignore this email and we won't write to you.
+
+Karne
+https://girisimciler.zgo.design/en/
+
+Unsubscribe: {{unsubscribe}}

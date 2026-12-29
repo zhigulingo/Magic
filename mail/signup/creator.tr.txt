@@ -1,0 +1,13 @@
+Demek içerik üreticisisin
+
+Piksel ofisimizdeki tabelanın önünde durdun. E-postanı onayla, Magic'in ilk haberlerini sana gönderelim.
+
+E-postamı onayla:
+{{link}}
+
+Bunu sen istemediysen bu e-postayı görmezden gel, sana yazmayız.
+
+Karne
+https://girisimciler.zgo.design/
+
+Listeden çık: {{unsubscribe}}
