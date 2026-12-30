@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-29T23:30:45Z",
+ "fetched": "2026-12-30T06:11:32Z",
  "items": [
   {
    "id": "51028083",
@@ -21,10 +21,19 @@
    "topic": "AI agents"
   },
   {
+   "id": "51102137",
+   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+   "url": "https://github.com/colombo-77/trapman",
+   "points": 89,
+   "comments": 12,
+   "at": "2026-12-29T11:30:35Z",
+   "topic": "AI agents"
+  },
+  {
    "id": "51106096",
    "title": "Niels Provos on bcrypt, honeypots, AI agents, and imagining how things go wrong",
    "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
-   "points": 40,
+   "points": 44,
    "comments": 0,
    "at": "2026-12-29T16:35:56Z",
    "topic": "AI agents"
