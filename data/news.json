@@ -1,6 +1,6 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-30T06:11:32Z",
+ "fetched": "2026-12-30T14:12:41Z",
  "items": [
   {
    "id": "51028083",
@@ -12,21 +12,21 @@
    "topic": "AI agents"
   },
   {
+   "id": "51102137",
+   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+   "url": "https://github.com/colombo-77/trapman",
+   "points": 155,
+   "comments": 42,
+   "at": "2026-12-29T11:30:35Z",
+   "topic": "AI agents"
+  },
+  {
    "id": "51028795",
    "title": "Anthropic's \"shadow company\" of AI agents",
    "url": "https://the-decoder.com/anthropics-shadow-company-of-ai-agents-shows-just-how-weird-the-future-of-work-could-get/",
    "points": 102,
    "comments": 93,
    "at": "2026-12-23T20:58:30Z",
-   "topic": "AI agents"
-  },
-  {
-   "id": "51102137",
-   "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
-   "url": "https://github.com/colombo-77/trapman",
-   "points": 89,
-   "comments": 12,
-   "at": "2026-12-29T11:30:35Z",
    "topic": "AI agents"
   },
   {
