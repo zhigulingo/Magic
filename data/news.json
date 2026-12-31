@@ -1,13 +1,13 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-31T06:10:20Z",
+ "fetched": "2026-12-31T14:25:44Z",
  "items": [
   {
    "id": "51102137",
    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
    "url": "https://github.com/colombo-77/trapman",
-   "points": 191,
-   "comments": 52,
+   "points": 195,
+   "comments": 54,
    "at": "2026-12-29T11:30:35Z",
    "topic": "AI agents"
   },
@@ -24,8 +24,8 @@
    "id": "51123829",
    "title": "AI Memorized the Internet. That's Not Intelligence. – Yann LeCun [video]",
    "url": "https://www.youtube.com/watch?v=HjKRaty1dU4",
-   "points": 41,
-   "comments": 24,
+   "points": 43,
+   "comments": 29,
    "at": "2026-12-30T20:20:51Z",
    "topic": "AI video"
   },
