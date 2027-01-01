@@ -1,12 +1,12 @@
 {
  "source": "Hacker News",
- "fetched": "2026-12-31T21:22:13Z",
+ "fetched": "2027-01-01T06:44:49Z",
  "items": [
   {
    "id": "51102137",
    "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
    "url": "https://github.com/colombo-77/trapman",
-   "points": 200,
+   "points": 202,
    "comments": 60,
    "at": "2026-12-29T11:30:35Z",
    "topic": "AI agents"
@@ -15,8 +15,8 @@
    "id": "51137617",
    "title": "Google treated consent as a 'speed bump' in the AI race – a $1B miscalculation",
    "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
-   "points": 57,
-   "comments": 24,
+   "points": 98,
+   "comments": 36,
    "at": "2026-12-31T19:27:22Z",
    "topic": "AI content"
   },
@@ -34,7 +34,7 @@
    "title": "AI Memorized the Internet. That's Not Intelligence. – Yann LeCun [video]",
    "url": "https://www.youtube.com/watch?v=HjKRaty1dU4",
    "points": 44,
-   "comments": 32,
+   "comments": 33,
    "at": "2026-12-30T20:20:51Z",
    "topic": "AI video"
   },
